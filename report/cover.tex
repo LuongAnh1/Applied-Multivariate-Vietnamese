@@ -1,0 +1,32 @@
+% !TeX root = main.tex
+\thispagestyle{empty}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+  % Tọa độ tính từ góc trên trái, theo tỉ lệ chiều rộng và chiều cao trang.
+  \begin{scope}[shift={(current page.north west)},x=\paperwidth,y=-\paperheight]
+    \fill[fami,opacity=.75] (0,0) -- (.8,0) -- (0,.25) -- cycle;
+    \fill[fami,opacity=.75] (0,.95) -- (.7,.75) -- (1,.8) -- (1,1) -- (0,1) -- cycle;
+    \node[anchor=east,inner sep=0pt] at (.94,.145)
+      {\includegraphics[width=.47\paperwidth]{assets/logotile.png}};
+    \node[anchor=east] at (.535,.22) {\includegraphics[height=.061\paperheight]{assets/fami.png}};
+    \node[anchor=west,align=left,text=FamiBlue,font=\sffamily] at (.54,.22)
+      {\large\bfseries KHOA TOÁN -- TIN\\Faculty of Mathematics and Informatics};
+    \node[text=fami,font=\large\bfseries] at (.5,.30) {\MakeUppercase{\HocPhan} -- \MaHocPhan};
+    \node[text=fami,font=\Huge\bfseries] at (.5,.36) {BÁO CÁO NHÓM \Nhom};
+    \node[align=center,text width=.94\paperwidth] at (.5,.49) {
+      {\fontsize{18}{22}\selectfont\bfseries CHAPTER 5\par}
+      \vspace{8pt}
+      {\fontsize{27}{32}\selectfont\bfseries\MakeUppercase{\DeTaiTiengAnh}\par}
+      \vspace{8pt}
+      {\fontsize{20}{24}\selectfont\itshape \DeTai\par}
+    };
+    \node[font=\Large] at (.5,.65) {
+      \renewcommand{\arraystretch}{1.35}
+      \begin{tabular}{@{}l@{\hspace{1.25em}}l@{}}
+        \textbf{Giảng viên hướng dẫn} & \GiangVien \\
+        \textbf{Mã lớp} & \MaLop
+      \end{tabular}
+    };
+    \node[anchor=east,text=white,font=\large\bfseries] at (.94,.92) {\NgayNop};
+  \end{scope}
+\end{tikzpicture}

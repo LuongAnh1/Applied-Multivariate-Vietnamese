@@ -1,0 +1,33 @@
+% !TeX root = main.tex
+\usepackage[margin=2.5cm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+\usepackage{amsmath,amssymb,booktabs,graphicx,indentfirst,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{fancyhdr,titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\DeTai},pdfauthor={Nhóm \Nhom}}
+
+\definecolor{fami}{RGB}{1,90,143}
+\definecolor{FamiBlue}{RGB}{2,105,171}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\HocPhan}
+\fancyhead[R]{Nhóm \Nhom}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{1pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{fami}}
+  {\tikz[baseline=(number.base)]\node[regular polygon,regular polygon sides=6,
+    shape border rotate=30,fill=fami,text=white,inner sep=2pt,minimum size=9mm,
+    font=\large\sffamily] (number) {\thesection};}
+  {0.6em}{}
