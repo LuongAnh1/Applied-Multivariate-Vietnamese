@@ -195,7 +195,274 @@ Vectơ \(\mathbf{e}_1 \approx \tfrac{1}{\sqrt{2}}[1,\ 1]'\), nên trục lớn c
 
 % BẮT ĐẦU — Vũ Công Hiệp
 \subsection{Khoảng tin cậy đồng thời và khoảng tin cậy cho từng thành phần}
-% Từ tổ hợp tuyến tính và Kết quả 5.3 đến Ví dụ 5.4–5.5 và so sánh hai loại khoảng.
+
+Elip tin cậy (5-18) mô tả chính xác các giá trị hợp lý của cả vectơ \(\boldsymbol{\mu}\). Tuy vậy, khi báo cáo kết quả, ta thường vẫn cần những phát biểu riêng về từng trung bình \(\mu_i\), hoặc về một hiệu \(\mu_i - \mu_k\). Yêu cầu đặt ra là mọi phát biểu ấy phải \emph{cùng đúng} với một xác suất cao định trước. Các khoảng thỏa mãn yêu cầu này được gọi là \emph{khoảng tin cậy đồng thời} (\emph{simultaneous confidence intervals}). Mục này xây dựng các khoảng đó từ thống kê \(T^2\), rồi so sánh chúng với các khoảng \(t\) tính riêng cho từng thành phần.
+
+\subsubsection{Khoảng tin cậy cho một tổ hợp tuyến tính}
+
+Mỗi trung bình thành phần hay hiệu hai trung bình đều có dạng \(\mathbf{a}'\boldsymbol{\mu}\) với một vectơ hệ số \(\mathbf{a} \ne \mathbf{0}\) thích hợp, nên ta xét chung tổ hợp tuyến tính
+\begin{equation*}
+Z = a_1X_1 + a_2X_2 + \dots + a_pX_p = \mathbf{a}'\mathbf{X}.
+\end{equation*}
+Nếu \(\mathbf{X} \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) thì \(Z \sim N(\mathbf{a}'\boldsymbol{\mu},\ \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a})\). Từ mẫu \(\mathbf{X}_1, \dots, \mathbf{X}_n\), ta có mẫu một chiều \(Z_j = \mathbf{a}'\mathbf{X}_j\), với trung bình và phương sai mẫu
+\begin{equation*}
+\bar{z} = \mathbf{a}'\bar{\mathbf{x}}, \qquad s_Z^2 = \mathbf{a}'\mathbf{S}\mathbf{a}.
+\end{equation*}
+
+Khi \(\mathbf{a}\) \emph{cố định} và \(\sigma_Z^2\) chưa biết, bài toán trở về trường hợp một biến. Tỉ số
+\begin{equation}
+t = \frac{\bar{z} - \mu_Z}{s_Z/\sqrt{n}} = \frac{\sqrt{n}\,(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})}{\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}}} \tag{5-20}
+\end{equation}
+có phân phối Student với \(n-1\) bậc tự do, từ đó có khoảng tin cậy \(100(1-\alpha)\%\) cho \(\mathbf{a}'\boldsymbol{\mu}\):
+\begin{equation}
+\mathbf{a}'\bar{\mathbf{x}} - t_{n-1}(\alpha/2)\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}
+\le \mathbf{a}'\boldsymbol{\mu} \le
+\mathbf{a}'\bar{\mathbf{x}} + t_{n-1}(\alpha/2)\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}, \tag{5-21}
+\end{equation}
+trong đó \(t_{n-1}(\alpha/2)\) là phân vị trên mức \(100(\alpha/2)\%\). Chẳng hạn, \(\mathbf{a}' = [1, 0, \dots, 0]\) cho \(\mathbf{a}'\boldsymbol{\mu} = \mu_1\), \(\mathbf{a}'\mathbf{S}\mathbf{a} = s_{11}\), và (5-21) là khoảng \(t\) quen thuộc cho \(\mu_1\).
+
+Thay đổi \(\mathbf{a}\), ta lập được nhiều khoảng, mỗi khoảng có độ tin cậy \(1-\alpha\). Thế nhưng độ tin cậy của \emph{tất cả} các khoảng xét cùng nhau nói chung không còn là \(1-\alpha\). Muốn giữ được độ tin cậy chung này, ta phải chấp nhận các khoảng rộng hơn.
+
+\subsubsection{Khoảng \texorpdfstring{\(T^2\)}{T2} đồng thời}
+
+Khoảng (5-21) chính là tập các giá trị \(\mathbf{a}'\boldsymbol{\mu}\) thỏa mãn
+\begin{equation}
+t^2 = \frac{n\bigl(\mathbf{a}'(\bar{\mathbf{x}} - \boldsymbol{\mu})\bigr)^2}{\mathbf{a}'\mathbf{S}\mathbf{a}} \le t_{n-1}^2(\alpha/2). \tag{5-22}
+\end{equation}
+Để phát biểu đúng đồng thời với mọi \(\mathbf{a}\), ta thay \(t_{n-1}^2(\alpha/2)\) bằng một hằng số \(c^2\) lớn hơn, sao cho \(t^2 \le c^2\) với \emph{mọi} \(\mathbf{a}\). Điều này tương đương với việc giá trị lớn nhất của \(t^2\) theo \(\mathbf{a}\) không vượt quá \(c^2\). Theo bổ đề cực đại hóa (công thức (2-50) của giáo trình),
+\begin{equation}
+\max_{\mathbf{a}} \frac{n\bigl(\mathbf{a}'(\bar{\mathbf{x}} - \boldsymbol{\mu})\bigr)^2}{\mathbf{a}'\mathbf{S}\mathbf{a}}
+= n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) = T^2, \tag{5-23}
+\end{equation}
+và cực đại đạt được khi \(\mathbf{a}\) tỉ lệ với \(\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu})\). Như vậy, \(T^2\) là giá trị \(t^2\) lớn nhất trong số mọi tổ hợp tuyến tính, và phân phối đã biết của \(T^2\) cho ta ngay hằng số \(c^2\).
+
+\begin{center}
+\fcolorbox{fami}{fami!4}{\begin{minipage}{0.92\linewidth}
+\textbf{Kết quả 5.3.} Cho \(\mathbf{X}_1, \dots, \mathbf{X}_n\) là mẫu ngẫu nhiên từ tổng thể \(N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) với \(\boldsymbol{\Sigma}\) xác định dương. Khi đó, với xác suất \(1-\alpha\), khoảng
+\begin{equation*}
+\mathbf{a}'\bar{\mathbf{X}} \pm \sqrt{\frac{p(n-1)}{n-p}\, F_{p,\,n-p}(\alpha)}\;\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}
+\end{equation*}
+chứa \(\mathbf{a}'\boldsymbol{\mu}\) \emph{đồng thời với mọi} \(\mathbf{a}\).
+\end{minipage}}
+\end{center}
+
+\noindent\textit{Chứng minh.} Theo (5-23), \(T^2 \le c^2\) khi và chỉ khi với mọi \(\mathbf{a}\),
+\begin{equation*}
+\frac{n(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})^2}{\mathbf{a}'\mathbf{S}\mathbf{a}} \le c^2,
+\quad\text{tức là}\quad
+\mathbf{a}'\bar{\mathbf{x}} - c\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}} \le \mathbf{a}'\boldsymbol{\mu} \le \mathbf{a}'\bar{\mathbf{x}} + c\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}.
+\end{equation*}
+Chọn \(c^2 = \frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)\) thì \(P[T^2 \le c^2] = 1-\alpha\), nên các khoảng trên cùng đúng với xác suất \(1-\alpha\). \hfill\(\blacksquare\)
+
+\medskip
+Các khoảng này được gọi là \emph{khoảng \(T^2\)}, vì xác suất bao phủ của chúng do phân phối của \(T^2\) quyết định. Từ đây đến hết mục, ta viết gọn \(c = \sqrt{\frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)}\). Một số trường hợp riêng thường dùng là:
+\begin{itemize}
+  \item \textbf{Từng trung bình thành phần.} Lần lượt chọn \(\mathbf{a}\) là các vectơ đơn vị, ta có
+  \begin{equation}
+  \bar{x}_i - c\sqrt{\frac{s_{ii}}{n}} \le \mu_i \le \bar{x}_i + c\sqrt{\frac{s_{ii}}{n}}, \qquad i = 1, 2, \dots, p. \tag{5-24}
+  \end{equation}
+  \item \textbf{Hiệu hai trung bình.} Chọn \(a_i = 1\), \(a_k = -1\) và các hệ số còn lại bằng 0 thì \(\mathbf{a}'\mathbf{S}\mathbf{a} = s_{ii} - 2s_{ik} + s_{kk}\), do đó
+  \begin{equation}
+  \mu_i - \mu_k \ \text{thuộc khoảng}\ (\bar{x}_i - \bar{x}_k) \pm c\sqrt{\frac{s_{ii} - 2s_{ik} + s_{kk}}{n}}. \tag{5-25}
+  \end{equation}
+  \item \textbf{Cặp trung bình.} Theo Phụ lục 5A của giáo trình, ta còn có thể bổ sung phát biểu rằng \((\mu_i, \mu_k)\) thuộc elip
+  \begin{equation}
+  n\,[\,\bar{x}_i - \mu_i,\ \bar{x}_k - \mu_k\,]
+  \begin{bmatrix} s_{ii} & s_{ik} \\ s_{ik} & s_{kk} \end{bmatrix}^{-1}
+  \begin{bmatrix} \bar{x}_i - \mu_i \\ \bar{x}_k - \mu_k \end{bmatrix} \le c^2. \tag{5-26}
+  \end{equation}
+\end{itemize}
+Toàn bộ các phát biểu (5-24), (5-25) và (5-26) cùng đúng với độ tin cậy ít nhất \(1-\alpha\), vì tất cả đều được suy ra từ một biến cố duy nhất \(T^2 \le c^2\). Nhờ vậy, khoảng \(T^2\) phù hợp với việc \emph{dò quét dữ liệu} (\emph{data snooping}): ta được phép xem dữ liệu trước, rồi mới chọn những tổ hợp \(\mathbf{a}'\boldsymbol{\mu}\) đáng quan tâm mà không làm giảm độ tin cậy.
+
+\paragraph{Ý nghĩa hình học.}
+Khoảng \(T^2\) cho \(\mu_i\) là \emph{hình chiếu}, hay \emph{bóng}, của ellipsoid tin cậy (5-18) lên trục \(\mu_i\). Thật vậy, theo chứng minh trên, mọi \(\boldsymbol{\mu}\) thuộc ellipsoid đều có \(\mathbf{a}'\boldsymbol{\mu}\) nằm trong khoảng \(T^2\). Hai đầu mút của khoảng đạt được tại hai điểm
+\begin{equation*}
+\boldsymbol{\mu} = \bar{\mathbf{x}} \pm \frac{c}{\sqrt{n\,\mathbf{a}'\mathbf{S}\mathbf{a}}}\,\mathbf{S}\mathbf{a}
+\end{equation*}
+nằm trên biên ellipsoid. Ví dụ sau minh họa điều này với \(p = 2\).
+
+\subsubsection{Ví dụ 5.4: Khoảng đồng thời là hình chiếu của elip tin cậy}
+
+Xét lại dữ liệu bức xạ lò vi sóng ở Ví dụ 5.3, với \(n = 42\), \(p = 2\) và \(c^2 = \frac{2(41)}{40}(3.23) = 6.62\). Theo (5-24), các khoảng \(T^2\) đồng thời 95\% cho hai trung bình là
+\begin{align*}
+\mu_1\colon\quad & 0.564 \pm \sqrt{6.62}\,\sqrt{\frac{0.0144}{42}} = 0.564 \pm 0.048, \quad\text{hay}\quad (0.516,\ 0.612),\\
+\mu_2\colon\quad & 0.603 \pm \sqrt{6.62}\,\sqrt{\frac{0.0146}{42}} = 0.603 \pm 0.048, \quad\text{hay}\quad (0.555,\ 0.651).
+\end{align*}
+Ở Hình~\ref{fig:hiep-hinh-chieu-5-4}, các đường gạch đứt tiếp xúc với elip tin cậy và cắt hai trục đúng tại đầu mút của hai khoảng này.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=55cm, y=55cm, >=stealth, font=\small]
+  % Elip: x = x̄1 + w1 cos t, y = x̄2 + w2 (r cos t + sqrt(1-r^2) sin t)
+  % w1 = 0.0476, w2 = 0.0480 (nửa độ dài khoảng T^2), r = 0.807
+  \draw[->] (0.495,0.535) -- (0.635,0.535) node[right] {\(\mu_1\)};
+  \draw[->] (0.495,0.535) -- (0.495,0.672) node[above] {\(\mu_2\)};
+  \fill[fami!10] plot[domain=0:360, samples=120, variable=\t]
+    ({0.564+0.0476*cos(\t)},{0.603+0.0480*(0.807*cos(\t)+0.5906*sin(\t))}) -- cycle;
+  \draw[thick, fami] plot[domain=0:360, samples=120, variable=\t]
+    ({0.564+0.0476*cos(\t)},{0.603+0.0480*(0.807*cos(\t)+0.5906*sin(\t))}) -- cycle;
+  % Khoảng T^2
+  \draw[dashed] (0.5164,0.535) -- (0.5164,0.651) -- (0.6116,0.651) -- (0.6116,0.535);
+  \draw[dashed] (0.495,0.555) -- (0.6116,0.555) (0.495,0.651) -- (0.5164,0.651);
+  \draw[very thick, fami] (0.5164,0.535) -- (0.6116,0.535) (0.495,0.555) -- (0.495,0.651);
+  \node[below] at (0.5164,0.533) {\(0.516\)};
+  \node[below] at (0.6116,0.533) {\(0.612\)};
+  \node[left] at (0.494,0.555) {\(0.555\)};
+  \node[left] at (0.494,0.651) {\(0.651\)};
+  % Hình chữ nhật từ hai khoảng t
+  \draw[densely dotted, thick] (0.5266,0.5653) rectangle (0.6014,0.6407);
+  \fill (0.564,0.603) circle (1.3pt) node[above left] {\(\bar{\mathbf{x}}\)};
+  \draw[fill=white] (0.595,0.572) circle (1.6pt) node[left] {\(A\)};
+\end{tikzpicture}
+\caption{Elip tin cậy 95\% cho \(\boldsymbol{\mu}\) và hình chiếu của nó lên hai trục (dữ liệu bức xạ lò vi sóng). Đường gạch đứt: các khoảng \(T^2\). Hình chữ nhật chấm: hai khoảng \(t\) 95\% riêng lẻ. Điểm \(A\) nằm trong cả hai hình chữ nhật nhưng nằm ngoài elip.}
+\label{fig:hiep-hinh-chieu-5-4}
+\end{figure}
+
+\paragraph{Nhận xét.}
+Hai khoảng \(T^2\) tạo thành hình chữ nhật chứa trọn elip, nhưng không thay thế được elip. Xét điểm \(A = (0.595,\ 0.572)\): từng tọa độ của \(A\) đều thuộc khoảng \(T^2\) tương ứng, song dùng \(\mathbf{S}^{-1}\) ở Ví dụ 5.3 ta tính được
+\begin{multline*}
+T^2 = 42\bigl[203.018(-0.031)^2 + 200.228(0.031)^2 \\
+ - 2(163.391)(-0.031)(0.031)\bigr] = 29.5 > 6.62,
+\end{multline*}
+nên \(A\) không phải là giá trị hợp lý của \(\boldsymbol{\mu}\). Do hai biến tương quan dương mạnh, dữ liệu không ủng hộ khả năng \(\mu_1\) cao đồng thời \(\mu_2\) thấp. Các khoảng riêng cho \(\mu_1\) và \(\mu_2\) không cho thấy điều này.
+
+\subsubsection{Ví dụ 5.5: Khoảng đồng thời và elip tin cậy cho điểm kiểm tra đại học}
+
+Dữ liệu gồm điểm của \(n = 87\) sinh viên ở ba bài kiểm tra (Bảng 5.2 của giáo trình): \(X_1\) là khoa học xã hội và lịch sử, \(X_2\) là ngôn ngữ, \(X_3\) là khoa học. Ta có\footnote{Giáo trình in \(\bar{x}_1 = 526.29\). Tính lại từ 87 quan sát của Bảng 5.2 cho \(\bar{x}_1 = 526.59\). Giá trị này cũng khớp với khoảng \((503.06,\ 550.12)\) mà giáo trình đưa ra, nên báo cáo dùng \(526.59\).}
+\begin{equation*}
+\bar{\mathbf{x}} = \begin{bmatrix} 526.59 \\ 54.69 \\ 25.13 \end{bmatrix}, \qquad
+\mathbf{S} = \begin{bmatrix} 5808.06 & 597.84 & 222.03 \\ 597.84 & 126.05 & 23.39 \\ 222.03 & 23.39 & 23.11 \end{bmatrix}.
+\end{equation*}
+Theo giáo trình, các đồ thị Q--Q và biểu đồ phân tán không cho thấy sai lệch nghiêm trọng so với phân phối chuẩn, có thể trừ điểm ngôn ngữ. Hơn nữa, cỡ mẫu 87 đủ lớn để áp dụng phương pháp ngay cả khi dữ liệu không hoàn toàn chuẩn (xem mục 5 của báo cáo).
+
+\paragraph{Khoảng cho từng trung bình.}
+Với \(p = 3\) và \(F_{3,\,84}(0.05) = 2.7\), ta có \(c^2 = \frac{3(86)}{84}(2.7) = 8.29\). Theo (5-24), các khoảng \(T^2\) đồng thời 95\% là
+\begin{align*}
+\mu_1\colon\quad & 526.59 \pm \sqrt{8.29}\,\sqrt{\frac{5808.06}{87}} = 526.59 \pm 23.53, & \text{hay}\quad & (503.06,\ 550.12),\\
+\mu_2\colon\quad & 54.69 \pm \sqrt{8.29}\,\sqrt{\frac{126.05}{87}} = 54.69 \pm 3.47, & \text{hay}\quad & (51.22,\ 58.16),\\
+\mu_3\colon\quad & 25.13 \pm \sqrt{8.29}\,\sqrt{\frac{23.11}{87}} = 25.13 \pm 1.48, & \text{hay}\quad & (23.65,\ 26.61).
+\end{align*}
+
+\paragraph{Khoảng cho một hiệu.}
+Với cùng độ tin cậy 95\%, ta có thể xét thêm hiệu \(\mu_2 - \mu_3\). Theo (5-25),
+\begin{equation*}
+(54.69 - 25.13) \pm \sqrt{8.29}\,\sqrt{\frac{126.05 + 23.11 - 2(23.39)}{87}} = 29.56 \pm 3.12,
+\end{equation*}
+hay \((26.44,\ 32.68)\). Khoảng này hẹp hơn khoảng \((24.61,\ 34.51)\) nhận được khi trừ trực tiếp các đầu mút của hai khoảng cho \(\mu_2\) và \(\mu_3\), vì (5-25) dùng trực tiếp độ lệch chuẩn của hiệu \(X_2 - X_3\), trong đó có tính đến hiệp phương sai dương \(s_{23}\).
+
+\paragraph{Elip cho từng cặp trung bình.}
+Với cặp \((\mu_2, \mu_3)\), bất đẳng thức (5-26) trở thành
+\begin{multline*}
+0.850(54.69 - \mu_2)^2 + 4.635(25.13 - \mu_3)^2 \\
+- 2(0.860)(54.69 - \mu_2)(25.13 - \mu_3) \le 8.29.
+\end{multline*}
+Hình~\ref{fig:hiep-elip-5-5} vẽ elip này cùng hai elip của các cặp còn lại. Hình chiếu của mỗi elip lên các trục chính là các khoảng \(T^2\) vừa tính. Cặp \((\mu_1, \mu_2)\) có elip dẹt nhất, ứng với hệ số tương quan mẫu lớn nhất \(r_{12} = 0.70\), còn \(r_{13} = 0.61\) và \(r_{23} = 0.43\).
+
+\begin{figure}[htbp]
+\centering
+% Mỗi trục được co giãn theo nửa độ dài khoảng T^2, nên elip chỉ phụ thuộc r:
+% x = cos t, y = r cos t + sqrt(1-r^2) sin t
+\newcommand{\hiepelip}[9]{%
+  \begin{scope}[xshift=#1]
+    \draw[->] (-1.45,-1.45) -- (1.5,-1.45) node[below] {\(#4\)};
+    \draw[->] (-1.45,-1.45) -- (-1.45,1.5) node[above] {\(#5\)};
+    \draw[dashed] (-1,-1.45) -- (-1,1) (1,-1.45) -- (1,1) (-1.45,-1) -- (1,-1) (-1.45,1) -- (1,1);
+    \filldraw[thick, draw=fami, fill=fami!10] plot[domain=0:360, samples=100, variable=\t]
+      ({cos(\t)},{#2*cos(\t)+#3*sin(\t)}) -- cycle;
+    \fill (0,0) circle (1.3pt);
+    \node[below] at (-1,-1.45) {\(#6\)};
+    \node[below] at (0.85,-1.45) {\(#7\)};
+    \node[left] at (-1.45,-1) {\(#8\)};
+    \node[left] at (-1.45,1) {\(#9\)};
+  \end{scope}}
+\begin{tikzpicture}[x=1.22cm, y=1.22cm, >=stealth, font=\footnotesize]
+  \hiepelip{0cm}{0.699}{0.715}{\mu_1}{\mu_2}{503.06}{550.12}{51.22}{58.16}
+  \hiepelip{5.2cm}{0.606}{0.795}{\mu_1}{\mu_3}{503.06}{550.12}{23.65}{26.61}
+  \hiepelip{10.4cm}{0.433}{0.901}{\mu_2}{\mu_3}{51.22}{58.16}{23.65}{26.61}
+\end{tikzpicture}
+\caption{Elip tin cậy 95\% cho từng cặp trung bình và các khoảng \(T^2\) đồng thời (dữ liệu điểm kiểm tra đại học). Tỉ lệ trên các trục được chọn riêng để dễ quan sát.}
+\label{fig:hiep-elip-5-5}
+\end{figure}
+
+\subsubsection{So sánh với khoảng tin cậy cho từng thành phần}
+
+Một cách làm khác là xét riêng từng trung bình, bỏ qua cấu trúc hiệp phương sai của \(p\) biến. Áp dụng (5-21) cho từng \(\mu_i\), ta được các khoảng \(t\)
+\begin{equation}
+\bar{x}_i - t_{n-1}(\alpha/2)\sqrt{\frac{s_{ii}}{n}} \le \mu_i \le \bar{x}_i + t_{n-1}(\alpha/2)\sqrt{\frac{s_{ii}}{n}}, \qquad i = 1, 2, \dots, p. \tag{5-27}
+\end{equation}
+Khoảng (5-27) có cùng tâm và cùng sai số chuẩn \(\sqrt{s_{ii}/n}\) với khoảng (5-24). Hai loại khoảng chỉ khác nhau ở hệ số nhân, là \(t_{n-1}(\alpha/2)\) hoặc \(c\).
+
+\paragraph{Độ tin cậy chung của các khoảng \texorpdfstring{\(t\)}{t}.}
+Trước khi lấy mẫu, mỗi khoảng (5-27) chứa \(\mu_i\) tương ứng với xác suất \(1-\alpha\). Xác suất để \emph{tất cả} cùng đúng thì phụ thuộc vào \(\boldsymbol{\Sigma}\) và nói chung nhỏ hơn \(1-\alpha\). Trong trường hợp đặc biệt \(\boldsymbol{\Sigma}\) là ma trận đường chéo, các biến độc lập với nhau nên
+\begin{equation*}
+P[\,\text{mọi khoảng } t \text{ trong (5-27) đều chứa } \mu_i \text{ tương ứng}\,] = (1-\alpha)^p.
+\end{equation*}
+Với \(1-\alpha = 0.95\) và \(p = 6\), xác suất này chỉ còn \((0.95)^6 \approx 0.74\). Nói cách khác, khả năng có ít nhất một khoảng sai là khoảng 26\%, chứ không phải 5\%.
+
+\paragraph{Cái giá của độ tin cậy đồng thời.}
+Để bảo đảm độ tin cậy chung, khoảng \(T^2\) phải rộng hơn khoảng \(t\). Chẳng hạn, với \(1-\alpha = 0.95\), \(n = 15\) và \(p = 4\), hai hệ số nhân là
+\begin{equation*}
+c = \sqrt{\frac{4(14)}{11}\,F_{4,\,11}(0.05)} = \sqrt{\frac{4(14)}{11}\,(3.357)} = 4.13
+\qquad\text{và}\qquad t_{14}(0.025) = 2.145,
+\end{equation*}
+nên khoảng \(T^2\) rộng hơn khoảng \(t\) khoảng \(100\,(4.13 - 2.145)/2.145 \approx 93\%\). Bảng~\ref{tab:hiep-he-so-nhan} cho thấy mức chênh lệch này tăng theo \(p\) khi \(n\) cố định và giảm theo \(n\) khi \(p\) cố định. Tuy vậy, ngay cả khi \(n \to \infty\), chênh lệch vẫn không mất đi, vì \(c \to \sqrt{\chi^2_p(0.05)}\), lớn hơn \(1.960\) khi \(p \ge 2\).
+
+\begin{table}[htbp]
+\centering
+\caption{Hệ số nhân của \(\sqrt{s_{ii}/n}\) trong khoảng \(t\) riêng lẻ và khoảng \(T^2\) đồng thời, với \(1-\alpha = 0.95\). Trong ngoặc là mức rộng hơn so với khoảng \(t\).}
+\label{tab:hiep-he-so-nhan}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+ & Khoảng \(t\) & \multicolumn{2}{c}{Khoảng \(T^2\): \(\sqrt{\frac{p(n-1)}{n-p}F_{p,\,n-p}(0.05)}\)} \\
+\cmidrule(l){3-4}
+\(n\) & \(t_{n-1}(0.025)\) & \(p = 4\) & \(p = 10\) \\
+\midrule
+15 & 2.145 & 4.13 (93\%) & 11.51 (437\%) \\
+25 & 2.064 & 3.60 (75\%) & 6.38 (209\%) \\
+50 & 2.010 & 3.31 (65\%) & 5.04 (151\%) \\
+100 & 1.984 & 3.19 (61\%) & 4.62 (133\%) \\
+\(\infty\) & 1.960 & 3.08 (57\%) & 4.28 (118\%) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.88\linewidth}\footnotesize
+\textit{Ghi chú.} Các hệ số được tính lại theo Bảng 5.3 của giáo trình. Giáo trình ghi \(t_{99}(0.025) = 1.970\), giá trị đúng là \(1.984\). Một vài hệ số \(T^2\) lệch 0.01 do làm tròn.
+\end{minipage}
+\end{table}
+
+Áp dụng cho hai ví dụ trên, với \(t_{41}(0.025) = 2.020\) và \(t_{86}(0.025) = 1.988\), ta có Bảng~\ref{tab:hiep-so-sanh-vi-du}. Khoảng \(T^2\) rộng hơn khoảng \(t\) khoảng 27\% khi \(p = 2\), \(n = 42\) và khoảng 45\% khi \(p = 3\), \(n = 87\).
+
+\begin{table}[htbp]
+\centering
+\caption{Khoảng \(t\) 95\% riêng lẻ và khoảng \(T^2\) 95\% đồng thời trong Ví dụ 5.4 và 5.5}
+\label{tab:hiep-so-sanh-vi-du}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Ví dụ & Trung bình & Khoảng \(t\) & Khoảng \(T^2\) & \(T^2\) rộng hơn \\
+\midrule
+5.4 & \(\mu_1\) & \((0.527,\ 0.601)\) & \((0.516,\ 0.612)\) & 27\% \\
+    & \(\mu_2\) & \((0.565,\ 0.641)\) & \((0.555,\ 0.651)\) & 27\% \\
+\midrule
+5.5 & \(\mu_1\) & \((510.35,\ 542.83)\) & \((503.06,\ 550.12)\) & 45\% \\
+    & \(\mu_2\) & \((52.30,\ 57.08)\) & \((51.22,\ 58.16)\) & 45\% \\
+    & \(\mu_3\) & \((24.11,\ 26.15)\) & \((23.65,\ 26.61)\) & 45\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Nên dùng loại khoảng nào?}
+So sánh theo độ rộng chưa thật công bằng, vì hai loại khoảng bảo đảm hai điều khác nhau.
+\begin{itemize}
+  \item \textbf{Khoảng \(t\) riêng lẻ} ngắn hơn và phù hợp khi ta chỉ cần suy luận về \emph{một} trung bình đã chọn từ trước. Nếu dùng cho cả \(p\) trung bình, chúng quá ngắn để giữ độ tin cậy chung \(1-\alpha\). Một số tác giả vẫn dùng chúng sau khi kiểm định \(T^2\) đã bác bỏ \(H_0\).
+  \item \textbf{Khoảng \(T^2\)} giữ độ tin cậy chung cho \emph{mọi} tổ hợp tuyến tính, kể cả những tổ hợp được chọn sau khi xem dữ liệu. Nếu chỉ quan tâm đến \(p\) trung bình thành phần, chúng lại rộng hơn mức cần thiết. Ở Hình~\ref{fig:hiep-hinh-chieu-5-4}, elip đã có xác suất bao phủ 95\%, nên hình chữ nhật chứa elip có xác suất bao phủ lớn hơn 95\%.
+\end{itemize}
+Vậy khi chỉ cần một số ít phát biểu định trước, ta có thể tìm những khoảng ngắn hơn khoảng \(T^2\) mà vẫn bảo đảm độ tin cậy chung. Phương pháp Bonferroni ở mục tiếp theo được xây dựng cho mục đích này.
+
 % KẾT THÚC — Vũ Công Hiệp
 
 % BẮT ĐẦU — Nguyễn Minh Đức
