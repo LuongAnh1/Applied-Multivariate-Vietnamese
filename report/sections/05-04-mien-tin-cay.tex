@@ -4,82 +4,116 @@
 % BẮT ĐẦU — Nguyễn Xuân Cường
 \subsection{Miền tin cậy cho vectơ trung bình}
 
-Kiểm định \(T^2\) ở mục trước trả lời câu hỏi: một giá trị cụ thể \(\boldsymbol{\mu}_0\) có phù hợp với dữ liệu hay không. Khi suy luận về vectơ trung bình, ta thường muốn biết nhiều hơn, đó là \emph{toàn bộ} tập các giá trị của \(\boldsymbol{\mu}\) còn phù hợp với dữ liệu. Với một biến, tập này là khoảng tin cậy. Với nhiều biến, ta mở rộng khoảng tin cậy thành \emph{miền tin cậy} (\emph{confidence region}).
+Ở mức ý nghĩa \(\alpha\), với những giá trị nào của \(\boldsymbol{\mu}_0\)
+thì kiểm định Hotelling \(T^2\) không bác bỏ giả thuyết
+\(H_0\colon\boldsymbol{\mu}=\boldsymbol{\mu}_0\)? Tập hợp các giá trị ấy tạo thành một
+\emph{miền tin cậy} cho vectơ trung bình \(\boldsymbol{\mu}\). Đây là cách
+mở rộng khái niệm khoảng tin cậy từ một biến sang nhiều biến.
 
 \subsubsection{Khái niệm miền tin cậy}
 
-Gọi \(\boldsymbol{\theta}\) là vectơ các tham số chưa biết của tổng thể và \(\Theta\) là tập mọi giá trị có thể có của \(\boldsymbol{\theta}\) (không gian tham số). Miền tin cậy là một tập con của \(\Theta\), được xác định từ dữ liệu và gồm những giá trị của \(\boldsymbol{\theta}\) được coi là hợp lý. Ta ký hiệu miền này là \(R(\mathbf{X})\), trong đó \(\mathbf{X} = [\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n]'\) là ma trận dữ liệu.
-
-Miền \(R(\mathbf{X})\) được gọi là \emph{miền tin cậy \(100(1-\alpha)\%\)} cho \(\boldsymbol{\theta}\) nếu, trước khi lấy mẫu,
+Gọi \(\boldsymbol{\theta}\) là vectơ tham số của tổng thể, \(\Theta\) là
+không gian tham số và \(\mathbf X=[\mathbf X_1,\ldots,\mathbf X_n]'\) là ma trận
+dữ liệu. Theo định nghĩa trong giáo trình~\cite[tr.~220]{johnson-wichern},
+tập \(R(\mathbf X)\subseteq\Theta\) là miền tin cậy \(100(1-\alpha)\%\)
+cho \(\boldsymbol{\theta}\) nếu
 \begin{equation}
-P\bigl[\, R(\mathbf{X}) \text{ chứa giá trị thật của } \boldsymbol{\theta} \,\bigr] = 1 - \alpha. \tag{5-17}
+  P_{\boldsymbol{\theta}}\bigl\{\boldsymbol{\theta}\in R(\mathbf X)\bigr\}
+  =1-\alpha,\qquad \forall\,\boldsymbol{\theta}\in\Theta.
+  \tag{5-17}\label{eq:cuong-do-phu}
 \end{equation}
-Xác suất này được tính theo giá trị thật (chưa biết) của \(\boldsymbol{\theta}\).
+Trong \eqref{eq:cuong-do-phu}, \(\boldsymbol{\theta}\) là một vectơ cố định,
+còn \(R(\mathbf X)\) thay đổi theo mẫu. Nếu ta lấy mẫu độc lập nhiều lần và
+mỗi lần đều dựng miền theo cùng một quy tắc, tỉ lệ các miền chứa
+\(\boldsymbol{\theta}\) tiến tới \(1-\alpha\) khi số lần lặp tăng lên.
+Với mẫu đã quan sát, ta thu được một miền cố định \(R(\mathbf x)\).
+Miền này hoặc chứa hoặc không chứa giá trị thật của \(\boldsymbol{\theta}\).
 
-Cần lưu ý rằng yếu tố ngẫu nhiên nằm ở miền \(R(\mathbf{X})\), còn \(\boldsymbol{\theta}\) là một hằng số. Khi đã có một mẫu cụ thể, miền tin cậy trở thành một tập cố định, và tập đó hoặc chứa, hoặc không chứa \(\boldsymbol{\theta}\). Con số \(1-\alpha\) là tỉ lệ các miền chứa giá trị thật của \(\boldsymbol{\theta}\) khi ta lặp lại nhiều lần việc lấy mẫu và dựng miền theo cùng một cách.
+\subsubsection{Miền tin cậy cho vectơ trung bình của tổng thể chuẩn}
 
-\subsubsection{Miền tin cậy cho trung bình của tổng thể chuẩn \texorpdfstring{\(p\)}{p} chiều}
+Giả sử \(\mathbf X_1,\ldots,\mathbf X_n\) là mẫu ngẫu nhiên từ tổng thể
+\(N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})\), với \(\boldsymbol{\Sigma}\)
+xác định dương và \(n>p\). Khi đó ma trận hiệp phương sai mẫu \(\mathbf S\)
+xác định dương với xác suất \(1\). Theo \eqref{eq:vu-T2-F}, ta có
+\[
+  \frac{n-p}{(n-1)p}\,n(\bar{\mathbf X}-\boldsymbol{\mu})'
+  \mathbf S^{-1}(\bar{\mathbf X}-\boldsymbol{\mu})\sim F_{p,n-p}.
+\]
+Đặt \(c^2=\frac{p(n-1)}{n-p}F_{p,n-p}(\alpha)\), với \(c>0\).
+Từ \eqref{eq:vu-T2-prob}, ta suy ra
+\[
+  P\bigl\{n(\bar{\mathbf X}-\boldsymbol{\mu})'\mathbf S^{-1}
+    (\bar{\mathbf X}-\boldsymbol{\mu})\le c^2\bigr\}=1-\alpha.
+\]
+Vì \(\mathbf S/n\) ước lượng ma trận hiệp phương sai của \(\bar{\mathbf X}\),
+dạng toàn phương trong dấu ngoặc là bình phương khoảng cách Mahalanobis
+từ \(\bar{\mathbf X}\) đến \(\boldsymbol{\mu}\) tính theo \(\mathbf S/n\).
+Khoảng cách này tính đến cả mức biến động của từng biến lẫn mối liên hệ
+giữa các biến.
 
-Giả sử \(\mathbf{X}_1, \dots, \mathbf{X}_n\) là mẫu ngẫu nhiên từ phân phối chuẩn \(N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\). Theo công thức (5-6) của giáo trình (xem mục 2 của báo cáo), thống kê \(T^2 = n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})\) có phân phối \(\frac{(n-1)p}{n-p}F_{p,\,n-p}\). Do đó, trước khi lấy mẫu,
-\begin{equation*}
-P\left[\, n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu}) \le \frac{(n-1)p}{n-p}\, F_{p,\,n-p}(\alpha) \right] = 1 - \alpha,
-\end{equation*}
-và đẳng thức này đúng với mọi giá trị chưa biết của \(\boldsymbol{\mu}\) và \(\boldsymbol{\Sigma}\).
-
-Đại lượng \(n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})\) là \emph{bình phương khoảng cách thống kê} giữa \(\bar{\mathbf{X}}\) và \(\boldsymbol{\mu}\). Khác với khoảng cách Euclid thông thường, khoảng cách này được đo theo ma trận \(n\mathbf{S}^{-1}\): mỗi hướng được chia theo độ biến động của dữ liệu theo hướng đó. Vì vậy, đẳng thức trên có thể phát biểu như sau: \emph{với xác suất \(1-\alpha\), khoảng cách thống kê từ \(\bar{\mathbf{X}}\) đến \(\boldsymbol{\mu}\) không vượt quá}
-\begin{equation*}
-\sqrt{\frac{(n-1)p}{n-p}\, F_{p,\,n-p}(\alpha)}\,.
-\end{equation*}
-
-Khi đã có một mẫu cụ thể, ta tính được \(\bar{\mathbf{x}}\) và \(\mathbf{S}\). Nếu coi \(\boldsymbol{\mu}\) là biến, bất đẳng thức
-\begin{equation*}
-n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) \le \frac{(n-1)p}{n-p}\, F_{p,\,n-p}(\alpha)
-\end{equation*}
-xác định một miền trong không gian các giá trị có thể có của \(\boldsymbol{\mu}\). Khi \(n > p\), ma trận \(\mathbf{S}\) (và do đó \(\mathbf{S}^{-1}\)) xác định dương, nên miền này là một \emph{ellipsoid} có tâm tại \(\bar{\mathbf{x}}\). Khi \(p = 2\), ellipsoid này là một elip.
-
-Một miền tin cậy \(100(1-\alpha)\%\) cho trung bình của phân phối chuẩn \(p\) chiều là ellipsoid gồm mọi \(\boldsymbol{\mu}\) thỏa mãn
+Với mẫu đã quan sát, ta thay \(\bar{\mathbf X}\) bằng \(\bar{\mathbf x}\)
+và dùng ma trận \(\mathbf S\) tính từ mẫu. Theo \eqref{eq:cuong-do-phu},
+miền tin cậy \(100(1-\alpha)\%\) cho \(\boldsymbol{\mu}\) gồm các điểm thỏa mãn
 \begin{equation}
-n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) \le \frac{(n-1)p}{n-p}\, F_{p,\,n-p}(\alpha), \tag{5-18}
+  n(\bar{\mathbf x}-\boldsymbol{\mu})'\mathbf S^{-1}
+    (\bar{\mathbf x}-\boldsymbol{\mu})
+  \le \frac{p(n-1)}{n-p}\,F_{p,n-p}(\alpha).
+  \tag{5-18}\label{eq:cuong-mien-tin-cay}
 \end{equation}
-trong đó \(\mathbf{x}_1, \dots, \mathbf{x}_n\) là các quan sát mẫu,
-\(\displaystyle \bar{\mathbf{x}} = \frac{1}{n}\sum_{j=1}^{n}\mathbf{x}_j\) và
-\(\displaystyle \mathbf{S} = \frac{1}{n-1}\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'\).
-
-Để biết một vectơ \(\boldsymbol{\mu}_0\) cho trước có thuộc miền tin cậy hay không, tức có phải là giá trị hợp lý của \(\boldsymbol{\mu}\) hay không, ta tính bình phương khoảng cách tổng quát \(n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)\) và so sánh với \(\frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)\). Nếu bình phương khoảng cách lớn hơn ngưỡng này thì \(\boldsymbol{\mu}_0\) nằm ngoài miền tin cậy. Đây cũng chính là quy tắc bác bỏ của kiểm định \(H_0\colon \boldsymbol{\mu} = \boldsymbol{\mu}_0\) với đối thuyết \(H_1\colon \boldsymbol{\mu} \ne \boldsymbol{\mu}_0\) ở mức ý nghĩa \(\alpha\) (công thức (5-7) của giáo trình). Do đó, miền tin cậy (5-18) gồm đúng những vectơ \(\boldsymbol{\mu}_0\) mà kiểm định \(T^2\) \emph{không bác bỏ} \(H_0\) ở mức \(\alpha\). Nói cách khác, một miền tin cậy tóm tắt cùng lúc kết quả của tất cả các kiểm định như vậy.
+Do \(\mathbf S^{-1}\) xác định dương, miền này là một ellipsoid có tâm
+\(\bar{\mathbf x}\). Khi \(p=2\), ta được một elip. So sánh
+\eqref{eq:cuong-mien-tin-cay} với quy tắc \eqref{eq:vu-T2-reject}, ta thấy
+\(\boldsymbol{\mu}_0\) nằm ngoài miền tin cậy khi và chỉ khi kiểm định
+\(T^2\) bác bỏ \(H_0\colon\boldsymbol{\mu}=\boldsymbol{\mu}_0\) ở mức ý nghĩa
+\(\alpha\).
 
 \subsubsection{Hướng và độ dài các trục của ellipsoid tin cậy}
 
-Khi \(p \ge 4\), ta không thể vẽ miền tin cậy cho \(\boldsymbol{\mu}\). Tuy vậy, ta vẫn tính được hướng và độ dài của các trục, từ đó hình dung được hình dạng của ellipsoid. Đặt
-\begin{equation*}
-c^2 = \frac{p(n-1)}{n-p}\, F_{p,\,n-p}(\alpha),
-\end{equation*}
-và gọi \(\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p > 0\) là các trị riêng của \(\mathbf{S}\), với các vectơ riêng chuẩn hóa tương ứng \(\mathbf{e}_1, \dots, \mathbf{e}_p\), tức là \(\mathbf{S}\mathbf{e}_i = \lambda_i \mathbf{e}_i\).
+Ta có thể xác định hình dạng của ellipsoid ngay cả khi số chiều lớn hơn ba.
+Gọi \(\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_p>0\) là các trị riêng của
+\(\mathbf S\). Vì \(\mathbf S\) đối xứng, ta chọn được một hệ vectơ riêng
+trực chuẩn tương ứng \(\mathbf e_1,\ldots,\mathbf e_p\).
+Theo mỗi hướng \(\mathbf e_i\) đã chọn, ta chuẩn hóa độ lệch của trung bình mẫu
+bằng cách chia cho sai số chuẩn ước lượng \(\sqrt{\mathbf e_i'\mathbf S\mathbf e_i/n}=\sqrt{\lambda_i/n}\).
 
-Ma trận \(\mathbf{S}^{-1}\) có cùng các vectơ riêng \(\mathbf{e}_i\), với trị riêng \(1/\lambda_i\). Xét điểm \(\boldsymbol{\mu} = \bar{\mathbf{x}} + t\,\mathbf{e}_i\) nằm trên đường thẳng đi qua tâm \(\bar{\mathbf{x}}\) theo hướng \(\mathbf{e}_i\). Khi đó
-\begin{equation*}
-n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) = n t^2\, \mathbf{e}_i'\mathbf{S}^{-1}\mathbf{e}_i = \frac{n t^2}{\lambda_i}.
-\end{equation*}
-Điểm này nằm trên biên của ellipsoid khi \(n t^2/\lambda_i = c^2\), tức \(t = \pm\sqrt{\lambda_i}\,c/\sqrt{n}\). Như vậy, từ tâm \(\bar{\mathbf{x}}\), các trục của ellipsoid tin cậy là
+Xét điểm \(\boldsymbol{\mu}=\bar{\mathbf x}+t\mathbf e_i\) trên đường thẳng
+qua tâm theo hướng \(\mathbf e_i\). Do
+\(\mathbf S^{-1}\mathbf e_i=\mathbf e_i/\lambda_i\), ta có
+\[
+  n(\bar{\mathbf x}-\boldsymbol{\mu})'\mathbf S^{-1}
+  (\bar{\mathbf x}-\boldsymbol{\mu})
+  =nt^2\mathbf e_i'\mathbf S^{-1}\mathbf e_i
+  =\frac{nt^2}{\lambda_i}.
+\]
+Trên biên của \eqref{eq:cuong-mien-tin-cay}, ta có \(nt^2/\lambda_i=c^2\),
+suy ra \(t=\pm c\sqrt{\lambda_i/n}\). Vậy hai vectơ nối tâm với hai đầu mút
+của trục thứ \(i\) là~\cite[tr.~221]{johnson-wichern}
 \begin{equation}
-\pm \sqrt{\lambda_i}\, \sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)}\;\mathbf{e}_i, \qquad \text{trong đó } \mathbf{S}\mathbf{e}_i = \lambda_i \mathbf{e}_i,\quad i = 1, 2, \dots, p. \tag{5-19}
+  \pm a_i\mathbf e_i
+  =\pm\sqrt{\lambda_i}\,
+    \sqrt{\frac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)}\,\mathbf e_i,
+  \qquad i=1,\ldots,p.
+  \tag{5-19}\label{eq:cuong-ban-truc}
 \end{equation}
-Nói cách khác, trục thứ \(i\) nằm theo hướng \(\mathbf{e}_i\) và có bán trục dài \(\sqrt{\lambda_i}\,c/\sqrt{n}\).
+Hai đầu mút có tọa độ \(\bar{\mathbf x}\pm a_i\mathbf e_i\).
+Bán trục có độ dài \(a_i=c\sqrt{\lambda_i/n}\), còn toàn trục dài \(2a_i\).
 
-Từ (5-19) có thể rút ra hai nhận xét:
-\begin{itemize}
-  \item Độ dài các bán trục tỉ lệ với \(\sqrt{\lambda_i}\). Tỉ số \(\sqrt{\lambda_i/\lambda_k}\) cho biết ellipsoid dài theo trục \(i\) gấp bao nhiêu lần theo trục \(k\). Tỉ số này không phụ thuộc vào \(n\) hay \(\alpha\).
-  \item Khi \(n\) tăng, \(c^2\) tiến dần đến \(\chi^2_p(\alpha)\) nên \(c/\sqrt{n} \to 0\): ellipsoid co lại quanh \(\bar{\mathbf{x}}\), nghĩa là ước lượng \(\boldsymbol{\mu}\) ngày càng chính xác.
-\end{itemize}
+Với cùng một mẫu, tỉ số \(a_i/a_k=\sqrt{\lambda_i/\lambda_k}\) không phụ
+thuộc vào mức tin cậy vì thừa số \(c/\sqrt n\) triệt tiêu. Khi thêm quan sát,
+các trị riêng của \(\mathbf S\) có thể thay đổi.
+
+Với \(p\) và \(\alpha\) cố định, khi cỡ mẫu tăng, \(\mathbf S\) hội tụ về
+\(\boldsymbol{\Sigma}\) và \(c^2\) tiến tới \(\chi^2_p(\alpha)\). Do đó,
+độ dài các bán trục tiến về \(0\), còn tâm \(\bar{\mathbf x}\) tiến tới
+\(\boldsymbol{\mu}\).
 
 \begin{viduBaoCao}{5.3}{Elip tin cậy cho dữ liệu bức xạ lò vi sóng}
 
-Dữ liệu (đã giới thiệu ở Ví dụ 4.10 và 4.17 của giáo trình) gồm mức bức xạ đo được ở \(n = 42\) lò vi sóng, mỗi lò đo hai lần: khi cửa đóng và khi cửa mở (Bảng~\ref{tab:buc-xa-lo-vi-song}). Vì dữ liệu gốc lệch phải, ta lấy căn bậc bốn để phân phối gần chuẩn hơn:
-\begin{equation*}
-x_1 = \sqrt[4]{\text{bức xạ đo được khi cửa đóng}}, \qquad
-x_2 = \sqrt[4]{\text{bức xạ đo được khi cửa mở}}.
-\end{equation*}
+Bảng~\ref{tab:buc-xa-lo-vi-song} trình bày hai số đo bức xạ của mỗi lò
+trong mẫu 42 lò vi sóng. Nhóm ghép các số đo của J.~D.~Cryer theo số hiệu lò
+từ Bảng~4.1 và Bảng~4.5 của giáo trình~\cite[tr.~180, 198]{johnson-wichern}.
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering
 \caption{Mức bức xạ của 42 lò vi sóng khi cửa đóng (Đ) và khi cửa mở (M)}
 \label{tab:buc-xa-lo-vi-song}
@@ -106,81 +140,134 @@ Lò & Đ & M & Lò & Đ & M & Lò & Đ & M \\
 \end{tabular}
 \end{table}
 
-Từ \(n = 42\) cặp quan sát đã biến đổi, ta tính được
-\begin{equation*}
-\bar{\mathbf{x}} = \begin{bmatrix} 0{,}564 \\ 0{,}603 \end{bmatrix}, \qquad
-\mathbf{S} = \begin{bmatrix} 0{,}0144 & 0{,}0117 \\ 0{,}0117 & 0{,}0146 \end{bmatrix}, \qquad
-\mathbf{S}^{-1} = \begin{bmatrix} 203{,}018 & -163{,}391 \\ -163{,}391 & 200{,}228 \end{bmatrix}.
-\end{equation*}
-Các trị riêng và vectơ riêng chuẩn hóa của \(\mathbf{S}\) là
-\begin{equation*}
-\lambda_1 = 0{,}026, \quad \mathbf{e}_1' = [0{,}704;\ 0{,}710]; \qquad
-\lambda_2 = 0{,}002, \quad \mathbf{e}_2' = [-0{,}710;\ 0{,}704].
-\end{equation*}
+Gọi \(Y_1\) và \(Y_2\) lần lượt là mức bức xạ khi cửa đóng và khi cửa mở.
+Phép biến đổi \(X_1=Y_1^{1/4}\) và \(X_2=Y_2^{1/4}\) giúp các phân phối biên
+gần chuẩn hơn~\cite[tr.~197--198]{johnson-wichern}. Ta giả sử 42 cặp số đo
+sau biến đổi là mẫu ngẫu nhiên từ một tổng thể chuẩn hai chiều. Mục tiêu là
+dựng elip tin cậy \(95\%\) cho \(\boldsymbol{\mu}=[\mu_1;\,\mu_2]'\), với
+\(\mu_j=E(Y_j^{1/4})\). Nói chung, \(\mu_j^4\ne E(Y_j)\).
 
-Với \(p = 2\), \(n = 42\) và \(F_{2,\,40}(0{,}05) = 3{,}23\), ta có \(c^2 = \frac{2(41)}{40}(3{,}23) = 6{,}62\). Elip tin cậy 95\% cho \(\boldsymbol{\mu}\) gồm mọi \((\mu_1, \mu_2)\) thỏa mãn
-\begin{equation*}
-42\,[\,0{,}564 - \mu_1;\ 0{,}603 - \mu_2\,]
-\begin{bmatrix} 203{,}018 & -163{,}391 \\ -163{,}391 & 200{,}228 \end{bmatrix}
-\begin{bmatrix} 0{,}564 - \mu_1 \\ 0{,}603 - \mu_2 \end{bmatrix}
-\le \frac{2(41)}{40}\, F_{2,\,40}(0{,}05),
-\end{equation*}
-hay, sau khi khai triển,
-\begin{multline*}
-42(203{,}018)(0{,}564 - \mu_1)^2 + 42(200{,}228)(0{,}603 - \mu_2)^2 \\
-- 84(163{,}391)(0{,}564 - \mu_1)(0{,}603 - \mu_2) \le 6{,}62.
-\end{multline*}
+Để tính \(\bar{\mathbf x}\) và \(\mathbf S\), ta lấy căn bậc bốn của từng số đo
+trong Bảng~\ref{tab:buc-xa-lo-vi-song} rồi tính hiệp phương sai mẫu với mẫu số
+\(n-1=41\). Kết quả là
+\[
+  \bar{\mathbf x}\approx
+    \begin{bmatrix}0{,}564258\\0{,}602981\end{bmatrix},\qquad
+  \mathbf S\approx
+    \begin{bmatrix}0{,}01435023&0{,}01171547\\
+                    0{,}01171547&0{,}01454530\end{bmatrix}.
+\]
+Dùng ma trận hiệp phương sai chưa làm tròn, ta thu được
+\[
+  \mathbf S^{-1}\approx
+    \begin{bmatrix}203{,}49815&-163{,}90694\\
+                    -163{,}90694&200{,}76907\end{bmatrix}.
+\]
+Với \(p=2\), \(n=42\) và \(\alpha=0{,}05\), ngưỡng trong
+\eqref{eq:cuong-mien-tin-cay} là
+\[
+  c^2=\frac{2\cdot41}{40}F_{2,40}(0{,}05)\approx6{,}62504.
+\]
+Đặt \(d_1=\bar x_1-\mu_1\), \(d_2=\bar x_2-\mu_2\) và
+\(\mathbf d=[d_1;\,d_2]'\). Khai triển \(T^2=42\mathbf d'\mathbf S^{-1}\mathbf d\)
+với các hệ số đã làm tròn, ta được phương trình gần đúng của đường biên elip
+\[
+  42\bigl(203{,}49815\,d_1^2-2\cdot163{,}90694\,d_1d_2
+      +200{,}76907\,d_2^2\bigr)=6{,}62504.
+\]
+Miền tin cậy gồm đường biên và các điểm bên trong elip.
 
-Để xét xem \(\boldsymbol{\mu}_0' = [0{,}562;\ 0{,}589]\) có thuộc miền tin cậy hay không, ta thay vào vế trái:
-\begin{multline*}
-42(203{,}018)(0{,}564 - 0{,}562)^2 + 42(200{,}228)(0{,}603 - 0{,}589)^2 \\
-- 84(163{,}391)(0{,}564 - 0{,}562)(0{,}603 - 0{,}589) = 1{,}30 \le 6{,}62.
-\end{multline*}
-Vậy \(\boldsymbol{\mu}_0\) nằm trong elip tin cậy 95\%. Theo mối liên hệ đã nêu, điều này tương đương với việc kiểm định \(T^2\) \emph{không bác bỏ} \(H_0\colon \boldsymbol{\mu} = [0{,}562;\ 0{,}589]'\) với đối thuyết \(H_1\colon \boldsymbol{\mu} \ne [0{,}562;\ 0{,}589]'\) ở mức \(\alpha = 0{,}05\).
+Xét \(\boldsymbol{\mu}_0=[0{,}562;\,0{,}589]'\) như trong Ví dụ~5.3
+của giáo trình~\cite[tr.~222]{johnson-wichern}. Với
+\(\mathbf d_0=\bar{\mathbf x}-\boldsymbol{\mu}_0\), ta có
+\[
+  T^2_{\mathrm{obs}}=42\mathbf d_0'\mathbf S^{-1}\mathbf d_0
+  \approx 1{,}25730 < 6{,}62504.
+\]
+Vậy \(\boldsymbol{\mu}_0\) nằm trong elip tin cậy \(95\%\).
+Ở mức ý nghĩa \(5\%\), ta chưa đủ bằng chứng để bác bỏ
+\(H_0\colon\boldsymbol{\mu}=\boldsymbol{\mu}_0\).
+Khi dùng trung bình mẫu và ma trận nghịch đảo in ở trang 222 của giáo trình,
+ta được \(T^2_{\mathrm{obs}}\approx1{,}30\) và đi đến cùng kết luận.
 
-Elip tin cậy được vẽ ở Hình~\ref{fig:elip-tin-cay-5-3}. Tâm của elip là \(\bar{\mathbf{x}}' = [0{,}564;\ 0{,}603]\). Theo (5-19), bán trục lớn và bán trục nhỏ lần lượt dài
-\begin{align*}
-\sqrt{\lambda_1}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)} &= \sqrt{0{,}026}\,\sqrt{\frac{2(41)}{42(40)}\,(3{,}23)} = 0{,}064,\\
-\sqrt{\lambda_2}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)} &= \sqrt{0{,}002}\,\sqrt{\frac{2(41)}{42(40)}\,(3{,}23)} = 0{,}018.
-\end{align*}
-Hai trục nằm theo hướng \(\mathbf{e}_1' = [0{,}704;\ 0{,}710]\) và \(\mathbf{e}_2' = [-0{,}710;\ 0{,}704]\) khi đặt gốc của các vectơ này tại \(\bar{\mathbf{x}}\). Mức độ kéo dài của elip được đo bằng tỉ số giữa độ dài trục lớn và trục nhỏ:
-\begin{equation*}
-\frac{\sqrt{\lambda_1}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)}}{\sqrt{\lambda_2}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)}}
-= \frac{\sqrt{\lambda_1}}{\sqrt{\lambda_2}} = \frac{0{,}161}{0{,}045} = 3{,}6.
-\end{equation*}
-Như vậy, trục lớn dài gấp khoảng 3{,}6 lần trục nhỏ.
+Các trị riêng và vectơ riêng trực chuẩn tương ứng của \(\mathbf S\) là
+\[
+  \begin{aligned}
+    \lambda_1&\approx0{,}02616364,&
+    \mathbf e_1'&\approx[0{,}70416;\,0{,}71004],\\
+    \lambda_2&\approx0{,}00273190,&
+    \mathbf e_2'&\approx[-0{,}71004;\,0{,}70416].
+  \end{aligned}
+\]
+Theo \eqref{eq:cuong-ban-truc}, độ dài hai bán trục và tỉ số của chúng là
+\[
+  a_1=c\sqrt{\frac{\lambda_1}{42}}\approx0{,}06424,\qquad
+  a_2=c\sqrt{\frac{\lambda_2}{42}}\approx0{,}02076,\qquad
+  \frac{a_1}{a_2}=\sqrt{\frac{\lambda_1}{\lambda_2}}\approx3{,}09.
+\]
+Giáo trình dùng hai trị riêng \(0{,}026\) và \(0{,}002\) nên thu được
+tỉ số khoảng \(3{,}6\)~\cite[tr.~222--223]{johnson-wichern}.
+Để vẽ elip trong Hình~\ref{fig:elip-tin-cay-5-3}, nhóm tính độ dài hai bán trục
+từ các trị riêng chưa làm tròn.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=55cm, y=55cm, >=stealth, font=\small]
-  % Hệ trục
-  \draw[->] (0.50,0.54) -- (0.635,0.54) node[right] {\(\mu_1\)};
-  \draw[->] (0.50,0.54) -- (0.50,0.675) node[above] {\(\mu_2\)};
-  \foreach \x in {0.52,0.56,0.60}
-    \draw (\x,0.54) -- ++(0,-0.002) node[below] {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\x}};
+\begin{tikzpicture}[x=57cm,y=57cm,>=stealth,font=\small]
+  \draw[->] (0.50,0.535) -- (0.665,0.535) node[right] {\(\mu_1\)};
+  \draw[->] (0.50,0.535) -- (0.50,0.671) node[above] {\(\mu_2\)};
+  \foreach \x in {0.52,0.56,0.60,0.64}
+    \draw (\x,0.535) -- ++(0,-0.0017) node[below]
+      {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\x}};
   \foreach \y in {0.56,0.60,0.64}
-    \draw (0.50,\y) -- ++(-0.002,0) node[left] {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\y}};
-  % Elip tin cậy 95%: tâm x̄, bán trục 0.064 và 0.018, quay arctan(0.710/0.704) ≈ 45.24 độ
-  \coordinate (C) at (0.564,0.603);
-  \begin{scope}[rotate around={45.24:(C)}]
-    \fill[fami!10] (C) ellipse [x radius=0.064, y radius=0.018];
-    \draw[thick, fami] (C) ellipse [x radius=0.064, y radius=0.018];
-    \draw[thin, dashed] (0.564-0.064,0.603) -- (0.564+0.064,0.603) node[pos=1, above right=-1pt] {\(\mathbf{e}_1\)};
-    \draw[thin, dashed] (0.564,0.603-0.018) -- (0.564,0.603+0.018) node[pos=1, above left=-1pt] {\(\mathbf{e}_2\)};
+    \draw (0.50,\y) -- ++(-0.0017,0) node[left]
+      {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\y}};
+  \draw[black!65,densely dotted,thick] (0.535,0.535) -- (0.658,0.658)
+    node[pos=0.72,sloped,below=2pt,text=black] {\(\mu_1=\mu_2\)};
+  % Các giá trị dùng để vẽ được tính từ 42 cặp sau biến đổi, cùng tỉ lệ hai trục.
+  \coordinate (C) at (0.564258,0.602981);
+  \def\banTrucLon{0.064242}
+  \def\banTrucNho{0.020759}
+  \begin{scope}[shift={(C)},rotate=45.23849]
+    \draw[thick,fami,fill=fami!10] (0,0)
+      ellipse [x radius=\banTrucLon,y radius=\banTrucNho];
+    \draw[dashed] (-\banTrucLon,0) -- (\banTrucLon,0)
+      node[above right=-1pt] {\(\mathbf e_1\)};
+    \draw[dashed] (0,-\banTrucNho) -- (0,\banTrucNho)
+      node[above left=-1pt] {\(\mathbf e_2\)};
   \end{scope}
-  \fill (C) circle (1.3pt) node[right=3pt] {\(\bar{\mathbf{x}}\)};
-  % Điểm mu_0 được kiểm tra trong ví dụ
-  \draw (0.562,0.589) circle (1.6pt) node[below right=1pt] {\(\boldsymbol{\mu}_0\)};
+  \coordinate (M) at (0.562,0.589);
+  \draw[thin] (C) -- (0.525,0.602981) node[left] {\(\bar{\mathbf x}\)};
+  \draw[thin] (M) -- (0.598,0.575) node[right] {\(\boldsymbol{\mu}_0\)};
+  \fill (C) circle (1.5pt);
+  \draw[fill=white,semithick] (M) circle (2pt);
 \end{tikzpicture}
-\caption{Elip tin cậy 95\% cho \(\boldsymbol{\mu}\) từ dữ liệu bức xạ lò vi sóng đã biến đổi. Trục lớn dài gấp khoảng 3{,}6 lần trục nhỏ. Điểm \(\boldsymbol{\mu}_0' = [0{,}562;\ 0{,}589]\) nằm trong elip.}
+\caption{Elip tin cậy \(95\%\) cho vectơ trung bình trên thang căn bậc bốn.
+Nhóm vẽ lại từ Bảng~\ref{tab:buc-xa-lo-vi-song} theo Hình~5.1 của giáo trình
+\cite[tr.~223]{johnson-wichern}.}
 \label{fig:elip-tin-cay-5-3}
 \end{figure}
 
-Vì \(\mathbf{e}_1 \approx \tfrac{1}{\sqrt{2}}[1;\ 1]'\), trục lớn của elip gần như nằm trên đường chéo \(\mu_1 = \mu_2\). Hai biến có hệ số tương quan mẫu
+Trục lớn đi qua \(\bar{\mathbf x}\) và gần song song với đường
+\(\mu_1=\mu_2\). Toàn bộ elip nằm phía trên đường này. Vì thế, mọi điểm
+trong miền tin cậy đều thỏa mãn \(\mu_2>\mu_1\). Ví dụ~5.4 sẽ cho biết
+khoảng giá trị của hiệu \(\mu_2-\mu_1\).
+
+Hai biến sau biến đổi có hệ số tương quan mẫu
+\(r_{12}=s_{12}/\sqrt{s_{11}s_{22}}\approx0{,}81\).
+Hướng của hiệu gần trùng với trục nhỏ, còn hướng của tổng gần trùng với
+trục lớn. Sai số chuẩn ước lượng của hai đại lượng tương ứng là
 \[
-  r_{12} = \frac{0{,}0117}{\sqrt{0{,}0144 \times 0{,}0146}} \approx 0{,}81.
+  \begin{aligned}
+    \widehat{\mathrm{SE}}(\bar X_2-\bar X_1)
+      &=\sqrt{\frac{s_{11}+s_{22}-2s_{12}}{42}}\approx0{,}01141,\\
+    \widehat{\mathrm{SE}}(\bar X_1+\bar X_2)
+      &=\sqrt{\frac{s_{11}+s_{22}+2s_{12}}{42}}\approx0{,}03530.
+  \end{aligned}
 \]
-Các lò có mức bức xạ cao khi cửa đóng thường cũng có mức bức xạ cao khi cửa mở. Hệ quả là dữ liệu cho phép ước lượng hiệu \(\mu_2 - \mu_1\) (theo hướng \(\mathbf{e}_2\), elip hẹp) chính xác hơn nhiều so với tổng \(\mu_1 + \mu_2\) (theo hướng \(\mathbf{e}_1\), elip dài). Đây là thông tin mà hai khoảng tin cậy riêng lẻ cho \(\mu_1\) và \(\mu_2\) không thể hiện được.
+Vì \(s_{12}>0\), hiệp phương sai làm giảm sai số chuẩn của hiệu và tăng
+sai số chuẩn của tổng. Do đó ta ước lượng \(\mu_2-\mu_1\) chính xác hơn
+\(\mu_1+\mu_2\). Hai khoảng tin cậy riêng lẻ cho \(\mu_1\) và \(\mu_2\)
+không thể hiện được sự khác biệt này.
 \end{viduBaoCao}
 
 % KẾT THÚC — Nguyễn Xuân Cường
