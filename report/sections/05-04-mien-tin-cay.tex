@@ -877,142 +877,278 @@ Vậy khi chỉ cần một số ít phát biểu định trước, ta có thể
 % BẮT ĐẦU — Nguyễn Minh Đức
 \subsection{Phương pháp so sánh bội Bonferroni}
 
-Các khoảng \(T^2\) đồng thời có mức tin cậy chung \(1-\alpha\) cho mọi tổ hợp tuyến tính \(\mathbf{a}'\boldsymbol{\mu}\). Nếu chỉ dùng chúng cho \(p\) trung bình thành phần thì sự bảo đảm này rộng hơn mức cần thiết. Chẳng hạn với \(p=2\), hai khoảng \(T^2\) cho \(\mu_1\) và \(\mu_2\) tạo thành một hình chữ nhật chứa toàn bộ elip tin cậy. Riêng elip đã có xác suất \(1-\alpha\) chứa \(\boldsymbol{\mu}\), nên xác suất để hình chữ nhật chứa \(\boldsymbol{\mu}\) lớn hơn \(1-\alpha\).
-
-Trong thực tế, ta thường chỉ quan tâm đến một số nhỏ \(m\) phát biểu đã định trước. Khi đó có thể dựng các khoảng đồng thời ngắn hơn, tức là chính xác hơn, bằng phương pháp Bonferroni. Tên gọi này xuất phát từ bất đẳng thức xác suất làm cơ sở cho phương pháp.
+Khi chỉ cần ước lượng một số tổ hợp tuyến tính đã chọn trước, ta có thể
+dùng phương pháp Bonferroni để kiểm soát xác suất có ít nhất một khoảng
+không chứa giá trị cần ước lượng. Mức tin cậy chung phụ thuộc vào cách
+phân bổ mức sai số cho các khoảng.
 
 \subsubsection{Bất đẳng thức Bonferroni}
 
-Giả sử trước khi thu thập dữ liệu, ta đã chọn \(m\) tổ hợp tuyến tính \(\mathbf{a}_1'\boldsymbol{\mu}, \mathbf{a}_2'\boldsymbol{\mu}, \dots, \mathbf{a}_m'\boldsymbol{\mu}\) cần ước lượng. Gọi \(C_i\) là phát biểu tin cậy về \(\mathbf{a}_i'\boldsymbol{\mu}\), với \(P[C_i \text{ đúng}] = 1-\alpha_i\), \(i = 1, 2, \dots, m\). Biến cố ``ít nhất một \(C_i\) sai'' là hợp của các biến cố ``\(C_i\) sai'', mà xác suất của một hợp không vượt quá tổng các xác suất. Do đó
-\begin{align}
-P[\text{tất cả } C_i \text{ đều đúng}]
-&= 1 - P[\text{ít nhất một } C_i \text{ sai}] \notag\\
-&\ge 1 - \sum_{i=1}^{m} P(C_i \text{ sai})
- = 1 - \sum_{i=1}^{m} \bigl(1 - P(C_i \text{ đúng})\bigr) \notag\\
-&= 1 - (\alpha_1 + \alpha_2 + \dots + \alpha_m). \tag{5-28}
-\end{align}
+Gọi \(p\) là số biến và \(m\) là số tổ hợp tuyến tính
+\(\mathbf a_1'\boldsymbol{\mu},\ldots,\mathbf a_m'\boldsymbol{\mu}\)
+được chọn trước khi thu thập dữ liệu. Nếu chỉ xét các trung bình thành phần
+thì \(m\le p\). Khi xét thêm các tổng hoặc hiệu, \(m\) có thể lớn hơn \(p\).
 
-Lập luận trên không dùng đến tính độc lập. Vì vậy, (5-28) cho phép kiểm soát tỷ lệ sai số chung qua tổng \(\alpha_1 + \dots + \alpha_m\), bất kể cấu trúc tương quan giữa các phát biểu. Ta cũng có thể phân bổ tổng này không đều, chẳng hạn chọn \(\alpha_i\) nhỏ hơn cho những phát biểu quan trọng và lớn hơn cho những phát biểu còn lại.
+Gọi \(C_i\) là biến cố khoảng thứ \(i\) chứa \(\mathbf a_i'\boldsymbol{\mu}\),
+với \(P(C_i)=1-\alpha_i\). Vì xác suất của một hợp các biến cố không vượt
+quá tổng xác suất của chúng, ta có~\cite[tr.~232]{johnson-wichern}
+\begin{equation}
+  P\left(\bigcap_{i=1}^m C_i\right)
+  =1-P\left(\bigcup_{i=1}^m C_i^{\,c}\right)
+  \ge 1-\sum_{i=1}^m P(C_i^{\,c})
+  =1-\sum_{i=1}^m\alpha_i.
+  \tag{5-28}\label{eq:duc-bonferroni}
+\end{equation}
+Theo \eqref{eq:duc-bonferroni}, chỉ cần chọn trước các \(\alpha_i\) sao cho
+\(\sum_{i=1}^m\alpha_i\le\alpha\) để mức tin cậy chung đạt ít nhất
+\(1-\alpha\). Lập luận này không đòi hỏi các biến cố \(C_i\) độc lập.
+Ta có thể chia đều mức sai số hoặc chọn \(\alpha_i\) nhỏ hơn cho một
+đại lượng cần độ tin cậy cao hơn. Với cùng dữ liệu, giảm \(\alpha_i\)
+sẽ làm khoảng tin cậy tương ứng rộng hơn.
 
 \subsubsection{Khoảng tin cậy đồng thời Bonferroni}
 
-Xét các trung bình thành phần \(\mu_i\). Khi không có thông tin về tầm quan trọng tương đối của chúng, ta chia đều sai số, tức là chọn \(\alpha_i = \alpha/m\). Với mẫu từ phân phối chuẩn, khoảng \(t\) cho từng thành phần thỏa mãn
-\begin{equation*}
-P\left[\, \bar{X}_i \pm t_{n-1}\!\left(\frac{\alpha}{2m}\right)\sqrt{\frac{S_{ii}}{n}} \ \text{ chứa } \mu_i \right] = 1 - \frac{\alpha}{m}, \qquad i = 1, 2, \dots, m.
-\end{equation*}
-Áp dụng (5-28), ta được
-\begin{equation*}
-P\left[\, \bar{X}_i \pm t_{n-1}\!\left(\frac{\alpha}{2m}\right)\sqrt{\frac{S_{ii}}{n}} \ \text{ chứa } \mu_i \text{ với mọi } i \right]
-\ge 1 - \underbrace{\left(\frac{\alpha}{m} + \dots + \frac{\alpha}{m}\right)}_{m \text{ số hạng}} = 1 - \alpha.
-\end{equation*}
-Lấy \(m = p\), ta được các khoảng tin cậy đồng thời Bonferroni cho \(p\) trung bình thành phần, với mức tin cậy chung ít nhất \(1-\alpha\):
-\begin{equation}
-\bar{x}_i - t_{n-1}\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{s_{ii}}{n}} \le \mu_i \le \bar{x}_i + t_{n-1}\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{s_{ii}}{n}}, \qquad i = 1, 2, \dots, p. \tag{5-29}
-\end{equation}
+Giả sử \(\mathbf X_1,\ldots,\mathbf X_n\) là mẫu ngẫu nhiên từ tổng thể
+\(N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})\), với \(n\ge 2\) và
+\(\boldsymbol{\Sigma}\) xác định dương. Với mỗi vectơ \(\mathbf a_i\ne\mathbf 0\)
+đã chọn, các giá trị \(\mathbf a_i'\mathbf X_j\), \(j=1,\ldots,n\), tạo thành
+một mẫu chuẩn một biến có trung bình \(\mathbf a_i'\boldsymbol{\mu}\).
+Trung bình và phương sai mẫu của tổ hợp này lần lượt là
+\(\mathbf a_i'\bar{\mathbf X}\) và \(\mathbf a_i'\mathbf S\mathbf a_i\).
+Vì vậy, thống kê
+\[
+  \frac{\mathbf a_i'\bar{\mathbf X}-\mathbf a_i'\boldsymbol{\mu}}
+       {\sqrt{\mathbf a_i'\mathbf S\mathbf a_i/n}}
+  \sim t_{n-1}.
+\]
+Khi chia đều mức sai số, ta chọn \(\alpha_i=\alpha/m\) và dành
+\(\alpha/(2m)\) cho mỗi đuôi của phân phối \(t\). Khoảng tin cậy
+\(100(1-\alpha/m)\%\) cho tổ hợp thứ \(i\) là
+\[
+  \mathbf a_i'\bar{\mathbf x}
+  \ \pm\ t_{n-1}\!\left(\frac{\alpha}{2m}\right)
+  \sqrt{\frac{\mathbf a_i'\mathbf S\mathbf a_i}{n}},
+  \qquad i=1,\ldots,m.
+\]
+Theo \eqref{eq:duc-bonferroni}, xác suất bao phủ đồng thời ít nhất bằng
+\(1-m(\alpha/m)=1-\alpha\).
 
-Các khoảng này có cùng cấu trúc với các khoảng \(T^2\) trong công thức (5-24) của giáo trình. Điểm khác duy nhất là giá trị tới hạn \(t_{n-1}(\alpha/2p)\) thay cho \(\sqrt{\frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)}\).
+Để ước lượng đồng thời cả \(p\) trung bình thành phần, ta lấy \(m=p\)
+và chọn \(\mathbf a_i\) là vectơ đơn vị thứ \(i\) của hệ tọa độ chuẩn.
+Khi đó \(\mathbf a_i'\mathbf S\mathbf a_i=s_{ii}\), nên các khoảng
+Bonferroni có dạng~\cite[tr.~232]{johnson-wichern}
+\begin{equation}
+  \bar x_i-t_{n-1}\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{s_{ii}}{n}}
+  \le\mu_i\le
+  \bar x_i+t_{n-1}\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{s_{ii}}{n}},
+  \qquad i=1,\ldots,p.
+  \tag{5-29}\label{eq:duc-khoang-thanh-phan}
+\end{equation}
+Khi \(n>p\), ta có thể so sánh \eqref{eq:duc-khoang-thanh-phan} với các
+khoảng \(T^2\) trong công thức \mbox{(5-24)} của giáo trình~\cite[tr.~233]{johnson-wichern}.
+Hai phương pháp dùng cùng trung bình mẫu và sai số chuẩn, chỉ khác hệ số
+nhân với sai số chuẩn.
 
 \begin{viduBaoCao}{5.6}{Khoảng Bonferroni cho dữ liệu bức xạ lò vi sóng}
 
-Ta trở lại dữ liệu ở Ví dụ 5.3, với \(x_1\) và \(x_2\) là căn bậc bốn của mức bức xạ khi cửa đóng và khi cửa mở. Cần tìm các khoảng đồng thời Bonferroni 95\% cho \(\mu_1\) và \(\mu_2\). Ở đây \(n = 42\), \(m = p = 2\) và \(\alpha_i = 0{,}05/2\), nên giá trị tới hạn là \(t_{41}(0{,}05/4) = t_{41}(0{,}0125) = 2{,}327\). Sử dụng \(\bar{\mathbf{x}}\) và \(\mathbf{S}\) đã tính ở Ví dụ 5.3, ta có
-\begin{align*}
-\bar{x}_1 \pm t_{41}(0{,}0125)\sqrt{\frac{s_{11}}{n}} &= 0{,}564 \pm 2{,}327\sqrt{\frac{0{,}0144}{42}} \quad\text{hay}\quad 0{,}521 \le \mu_1 \le 0{,}607,\\
-\bar{x}_2 \pm t_{41}(0{,}0125)\sqrt{\frac{s_{22}}{n}} &= 0{,}603 \pm 2{,}327\sqrt{\frac{0{,}0146}{42}} \quad\text{hay}\quad 0{,}560 \le \mu_2 \le 0{,}646.
-\end{align*}
+Ta cần ước lượng đồng thời hai trung bình \(\mu_1\) và \(\mu_2\) của căn bậc
+bốn mức bức xạ khi cửa lò đóng và khi cửa lò mở, với mức tin cậy chung
+ít nhất \(95\%\)~\cite[tr.~233--234]{johnson-wichern}.
+Với \(n=42\), \(m=p=2\) và \(\alpha=0{,}05\), mức sai số của mỗi khoảng
+là \(\alpha_i=0{,}025\). Do đó, hệ số tới hạn là
+\(t_{41}(0{,}0125)\approx2{,}326723\).
 
-Bảng~\ref{tab:ba-loai-khoang-5-6} đặt kết quả này cạnh khoảng \(t\) riêng lẻ, có giá trị tới hạn \(t_{41}(0{,}025) = 2{,}020\), và khoảng \(T^2\) ở Ví dụ 5.4, có giá trị tới hạn \(\sqrt{\frac{2(41)}{40}(3{,}23)} = 2{,}573\).
+Từ 42 cặp số đo trong Bảng~\ref{tab:buc-xa-lo-vi-song} sau khi lấy căn bậc
+bốn như ở Ví dụ~5.3, ta tính được sai số chuẩn ước lượng của hai trung bình
+\[
+  \sqrt{\frac{s_{11}}{42}}\approx0{,}01848438,\qquad
+  \sqrt{\frac{s_{22}}{42}}\approx0{,}01860958.
+\]
+Thay vào \eqref{eq:duc-khoang-thanh-phan}, ta được
+\[
+  \begin{aligned}
+    \mu_1\colon\quad
+    \bar x_1\pm t_{41}(0{,}0125)\sqrt{s_{11}/42}
+    &\approx0{,}564258\pm0{,}043008,\\
+    \mu_2\colon\quad
+    \bar x_2\pm t_{41}(0{,}0125)\sqrt{s_{22}/42}
+    &\approx0{,}602981\pm0{,}043299.
+  \end{aligned}
+\]
+Để so sánh với khoảng Bonferroni, ta giữ nguyên trung bình mẫu và sai số
+chuẩn trong biểu thức \(\bar x_i\pm k\sqrt{s_{ii}/n}\). Với khoảng \(t\)
+riêng lẻ ở mức \(95\%\), hệ số \(k\) là \(t_{41}(0{,}025)\approx2{,}019541\).
+Với khoảng \(T^2\) đồng thời, ta dùng
+\[
+  k=\sqrt{\frac{2\cdot41}{40}F_{2,40}(0{,}05)}\approx2{,}573915.
+\]
 
-\begin{table}[!htb]
-\centering
-\caption{Ba loại khoảng tin cậy cho \(\mu_1\) và \(\mu_2\), dữ liệu bức xạ lò vi sóng (\(\alpha = 0{,}05\))}
-\label{tab:ba-loai-khoang-5-6}
-\small
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Loại khoảng & Giá trị tới hạn & Khoảng cho \(\mu_1\) & Khoảng cho \(\mu_2\) & Độ dài & Mức tin cậy chung \\
-\midrule
-\(t\) riêng lẻ & 2{,}020 & \((0{,}527;\ 0{,}601)\) & \((0{,}565;\ 0{,}641)\) & 0{,}075; 0{,}075 & chỉ bảo đảm \(\ge 0{,}90\) \\
-Bonferroni & 2{,}327 & \((0{,}521;\ 0{,}607)\) & \((0{,}560;\ 0{,}646)\) & 0{,}086; 0{,}087 & \(\ge 0{,}95\) \\
-\(T^2\) & 2{,}573 & \((0{,}516;\ 0{,}612)\) & \((0{,}555;\ 0{,}651)\) & 0{,}095; 0{,}096 & \(> 0{,}95\) \\
-\bottomrule
-\end{tabular}
+Bảng~\ref{tab:ba-loai-khoang-5-6} trình bày các đầu mút và độ dài
+\(2k\sqrt{s_{ii}/n}\) tính từ dữ liệu gốc. Nhóm chỉ làm tròn ở bước cuối
+nên một số đầu mút lệch \(0{,}001\) so với kết quả dùng số liệu đã làm tròn
+trong Ví dụ~5.4.
+
+\begin{table}[H]
+  \centering
+  \caption{Ba loại khoảng tin cậy cho hai trung bình trên thang căn bậc bốn
+    (\(\alpha=0{,}05\))}
+  \label{tab:ba-loai-khoang-5-6}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Phương pháp & \(k\) & Khoảng cho \(\mu_1\) & Khoảng cho \(\mu_2\)
+      & \shortstack{Độ dài theo thứ tự\\\(\mu_1\) và \(\mu_2\)}
+      & \shortstack{Mức tin cậy\\chung} \\
+    \midrule
+    \(t\) riêng lẻ & \(2{,}020\) & \([0{,}527;\,0{,}602]\) & \([0{,}565;\,0{,}641]\)
+      & \(0{,}075;\,0{,}075\) & \(\ge 90\%\) \\
+    Bonferroni & \(2{,}327\) & \([0{,}521;\,0{,}607]\) & \([0{,}560;\,0{,}646]\)
+      & \(0{,}086;\,0{,}087\) & \(\ge 95\%\) \\
+    \(T^2\) & \(2{,}574\) & \([0{,}517;\,0{,}612]\) & \([0{,}555;\,0{,}651]\)
+      & \(0{,}095;\,0{,}096\) & \(\ge 95\%\) \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
-Với mỗi trung bình thành phần, khoảng Bonferroni nằm trong khoảng \(T^2\) và ngắn hơn khoảng 10\%. Vì thế, hình chữ nhật tạo bởi hai khoảng Bonferroni nằm trong hình chữ nhật tạo bởi hai khoảng \(T^2\) (Hình~\ref{fig:bonferroni-5-6}). Khoảng \(t\) riêng lẻ còn ngắn hơn nữa, nhưng không bảo đảm mức tin cậy chung 95\%: theo (5-28), cận dưới của mức này chỉ là \(1 - 2(0{,}05) = 0{,}90\).
+Với hai khoảng \(t\) riêng lẻ ở mức \(95\%\), bất đẳng thức
+\eqref{eq:duc-bonferroni} cho cận dưới \(1-2(0{,}05)=0{,}90\) của mức
+tin cậy chung. Độ bao phủ thực tế có thể cao hơn cận này.
 
-\begin{figure}[!htb]
-\centering
-\begin{tikzpicture}[x=55cm, y=55cm, >=stealth, font=\small]
-  % Hệ trục
-  \draw[->] (0.50,0.54) -- (0.635,0.54) node[right] {\(\mu_1\)};
-  \draw[->] (0.50,0.54) -- (0.50,0.675) node[above] {\(\mu_2\)};
-  \foreach \x in {0.52,0.56,0.60}
-    \draw (\x,0.54) -- ++(0,-0.002) node[below] {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\x}};
-  \foreach \y in {0.56,0.60,0.64}
-    \draw (0.50,\y) -- ++(-0.002,0) node[left] {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\y}};
-  % Elip 95%: bán trục 0.0642 và 0.0208 tính từ dữ liệu gốc (không làm tròn trị riêng),
-  % nhờ đó elip tiếp xúc đúng với các cạnh của hình chữ nhật T^2.
-  \coordinate (C) at (0.564,0.603);
-  \begin{scope}[rotate around={45.24:(C)}]
-    \draw[thick, fami, fill=fami!10] (C) ellipse [x radius=0.0642, y radius=0.0208];
-  \end{scope}
-  \draw[thick, densely dotted] (0.516,0.555) rectangle (0.612,0.651);
-  \draw[thick, dashed, red!70!black] (0.521,0.560) rectangle (0.607,0.646);
-  \fill (C) circle (1.3pt) node[right=3pt] {\(\bar{\mathbf{x}}\)};
-  % Chú giải
-  \begin{scope}[shift={(0.645,0.640)}]
-    \draw[thick, fami] (0,0) -- (0.014,0) node[right, black] {Elip tin cậy 95\%};
-    \draw[thick, densely dotted] (0,-0.011) -- (0.014,-0.011) node[right] {Khoảng \(T^2\)};
-    \draw[thick, dashed, red!70!black] (0,-0.022) -- (0.014,-0.022) node[right, black] {Khoảng Bonferroni};
-  \end{scope}
-\end{tikzpicture}
-\caption{Các khoảng đồng thời 95\% theo phương pháp \(T^2\) và Bonferroni cho dữ liệu bức xạ lò vi sóng. Hình chữ nhật \(T^2\) ngoại tiếp elip tin cậy; hình chữ nhật Bonferroni nằm bên trong hình chữ nhật này.}
-\label{fig:bonferroni-5-6}
+Với mỗi trung bình, khi chuyển từ khoảng \(T^2\) sang khoảng Bonferroni,
+độ dài giảm theo cùng một tỉ lệ
+\[
+  1-\frac{t_{41}(0{,}0125)}{\sqrt{(82/40)F_{2,40}(0{,}05)}}
+  \approx 1-\frac{2{,}326723}{2{,}573915}\approx9{,}60\%.
+\]
+
+Hình~\ref{fig:bonferroni-5-6} cho thấy hình chữ nhật Bonferroni nằm trong
+hình chữ nhật tạo bởi hai khoảng \(T^2\). Hình chữ nhật \(T^2\) ngoại tiếp
+elip tin cậy \(95\%\) nên có độ bao phủ ít nhất \(95\%\).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=67cm,y=67cm,>=stealth,font=\small,
+      khoangT/.style={thick,densely dotted},
+      khoangB/.style={thick,dashed,red!70!black}]
+    \draw[->] (0.50,0.54) -- (0.633,0.54) node[right] {\(\mu_1\)};
+    \draw[->] (0.50,0.54) -- (0.50,0.667) node[above] {\(\mu_2\)};
+    \foreach \x in {0.52,0.56,0.60}
+      \draw (\x,0.54) -- ++(0,-0.0015) node[below]
+        {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\x}};
+    \foreach \y in {0.56,0.60,0.64}
+      \draw (0.50,\y) -- ++(-0.0015,0) node[left]
+        {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\y}};
+    % Cùng tâm và bán trục với Ví dụ 5.3. Vẽ các cạnh từ các đầu mút trước khi làm tròn trong bảng.
+    \coordinate (tam) at (0.564258,0.602981);
+    \begin{scope}[shift={(tam)},rotate=45.23849]
+      \draw[thick,fami,fill=fami!10] (0,0) ellipse [x radius=0.064242,y radius=0.020759];
+    \end{scope}
+    \draw[khoangT] (0.516680,0.555082) rectangle (0.611835,0.650881);
+    \draw[khoangB] (0.521249,0.559682) rectangle (0.607266,0.646281);
+    \fill (tam) circle (1.5pt) node[right=2pt] {\(\bar{\mathbf x}\)};
+    \fill (0.525,0.640) circle (1.5pt) node[right=1pt] {\(B\)};
+    \draw[thin] (0.608,0.647) -- (0.618,0.657) node[right] {\(C\)};
+    \fill (0.608,0.647) circle (1.15pt);
+    \begin{scope}[shift={(0.625,0.615)}]
+      \draw[thick,fami] (0,0) -- (0.012,0) node[right,black] {Elip tin cậy \(95\%\)};
+      \draw[khoangT] (0,-0.010) -- (0.012,-0.010) node[right] {Khoảng \(T^2\)};
+      \draw[khoangB] (0,-0.020) -- (0.012,-0.020) node[right,black] {Khoảng Bonferroni};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Elip tin cậy và hai hình chữ nhật tạo bởi các khoảng đồng thời.
+    Nhóm vẽ lại từ Bảng~\ref{tab:buc-xa-lo-vi-song} theo Hình~5.4 của giáo trình
+    \cite[tr.~233]{johnson-wichern} và bổ sung hai điểm \(B\), \(C\).}
+  \label{fig:bonferroni-5-6}
 \end{figure}
 
-Hình~\ref{fig:bonferroni-5-6} cũng cho thấy hai cách tiếp cận trả lời hai câu hỏi khác nhau. Nếu chỉ quan tâm đến từng trung bình thành phần, khoảng Bonferroni cho ước lượng chính xác hơn. Nếu cần biết những cặp giá trị \((\mu_1, \mu_2)\) nào là hợp lý, ta phải dùng elip, vì elip phản ánh tương quan giữa hai biến. Chẳng hạn, các điểm gần góc trên bên trái của hình chữ nhật Bonferroni có từng tọa độ đều hợp lý, nhưng cả cặp lại nằm ngoài elip.
+Hình chữ nhật Bonferroni và elip đều là miền tin cậy chung cho hai trung bình,
+nhưng mỗi miền có những điểm nằm ngoài miền kia. Chẳng hạn,
+\(B=(0{,}525;\,0{,}640)\) thuộc hình chữ nhật Bonferroni, còn
+\(C=(0{,}608;\,0{,}647)\) nằm ngoài hình chữ nhật này.
+Thay lần lượt hai điểm vào vế trái của \eqref{eq:cuong-mien-tin-cay},
+ta được \(T^2(B)\approx44{,}74\) và \(T^2(C)\approx6{,}18\).
+Vì \(6{,}18<6{,}62504<44{,}74\), elip chứa \(C\) và loại \(B\).
+Khi xét một cặp giá trị, elip tính đến cả hiệp phương sai giữa hai biến.
 \end{viduBaoCao}
 
 \subsubsection{So sánh độ dài khoảng Bonferroni và khoảng \texorpdfstring{\(T^2\)}{T2}}
 
-Với một tổ hợp tuyến tính \(\mathbf{a}'\boldsymbol{\mu}\) bất kỳ, cả hai loại khoảng đều có dạng
-\begin{equation*}
-\mathbf{a}'\bar{\mathbf{X}} \pm (\text{giá trị tới hạn})\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}.
-\end{equation*}
-Khi lập tỷ số độ dài, thừa số \(\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}/n}\) triệt tiêu. Do đó, nếu \(\alpha_i = \alpha/m\) thì
+Xét một trong \(m\) tổ hợp tuyến tính \(\mathbf a'\boldsymbol{\mu}\) đã chọn
+trước, với \(\mathbf a\ne\mathbf 0\) và \(n>p\). Độ dài của cả hai khoảng
+đều bằng \(2\sqrt{\mathbf a'\mathbf S\mathbf a/n}\) nhân với hệ số tới hạn
+tương ứng. Khi phân bổ đều \(\alpha_i=\alpha/m\), ta giản ước thừa số chung
+và thu được~\cite[tr.~234]{johnson-wichern}
 \begin{equation}
-\frac{\text{Độ dài khoảng Bonferroni}}{\text{Độ dài khoảng } T^2}
-= \frac{t_{n-1}(\alpha/2m)}{\sqrt{\dfrac{p(n-1)}{n-p}\,F_{p,\,n-p}(\alpha)}}. \tag{5-30}
+  \frac{\text{Độ dài khoảng Bonferroni}}{\text{Độ dài khoảng }T^2}
+  =\frac{t_{n-1}\!\left(\dfrac{\alpha}{2m}\right)}
+      {\sqrt{\dfrac{p(n-1)}{n-p}\,F_{p,n-p}(\alpha)}}.
+  \tag{5-30}\label{eq:duc-ti-so-do-dai}
 \end{equation}
-Tỷ số này không phụ thuộc vào \(\bar{\mathbf{X}}\) và \(\mathbf{S}\), nên có thể tính trước khi có dữ liệu. Bảng~\ref{tab:ty-so-do-dai-5-4} cho giá trị của tỷ số khi \(m = p\).
+Khoảng Bonferroni ngắn hơn khi tỉ số trong \eqref{eq:duc-ti-so-do-dai}
+nhỏ hơn \(1\). Vì tỉ số này chỉ phụ thuộc vào \(n,p,m\) và \(\alpha\),
+ta có thể so sánh độ dài trước khi lấy mẫu.
 
-\begin{table}[!htb]
-\centering
-\caption{Tỷ số độ dài khoảng Bonferroni và khoảng \(T^2\) với \(1-\alpha = 0{,}95\), \(\alpha_i = 0{,}05/m\) (Bảng 5.4 của giáo trình)}
-\label{tab:ty-so-do-dai-5-4}
-\small
-\begin{tabular}{@{}cccc@{}}
-\toprule
- & \multicolumn{3}{c}{\(m = p\)} \\
-\cmidrule(l){2-4}
-\(n\) & 2 & 4 & 10 \\
-\midrule
-15 & 0{,}88 & 0{,}69 & 0{,}29 \\
-25 & 0{,}90 & 0{,}75 & 0{,}48 \\
-50 & 0{,}91 & 0{,}78 & 0{,}58 \\
-100 & 0{,}91 & 0{,}80 & 0{,}62 \\
-\(\infty\) & 0{,}91 & 0{,}81 & 0{,}66 \\
-\bottomrule
-\end{tabular}
+Bảng~\ref{tab:ty-so-do-dai-5-4} trình bày tỉ số nhóm tính theo
+\eqref{eq:duc-ti-so-do-dai} khi xét cả \(p\) trung bình thành phần.
+Khi \(n\) tăng và \(p,m,\alpha\) cố định, phân vị của phân phối
+\(t\) tiến tới phân vị chuẩn tắc tương ứng, còn bình phương mẫu số trong
+\eqref{eq:duc-ti-so-do-dai} tiến tới \(\chi^2_p(\alpha)\).
+Do đó, tỉ số ở hàng cuối bằng
+\(z_{\alpha/(2m)}/\sqrt{\chi^2_p(\alpha)}\), với các phân vị lấy ở đuôi phải.
+
+\begin{table}[H]
+  \centering
+  \caption{Tỉ số độ dài khoảng Bonferroni trên độ dài khoảng \(T^2\)
+    khi \(m=p\) và \(\alpha=0{,}05\)}
+  \label{tab:ty-so-do-dai-5-4}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}cccc@{}}
+    \toprule
+    \(n\) & \(p=2\) & \(p=4\) & \(p=10\) \\
+    \midrule
+    15  & 0{,}88 & 0{,}69 & 0{,}29 \\
+    25  & 0{,}89 & 0{,}75 & 0{,}48 \\
+    50  & 0{,}91 & 0{,}78 & 0{,}58 \\
+    100 & 0{,}91 & 0{,}80 & 0{,}62 \\
+    \(\infty\) & 0{,}92 & 0{,}81 & 0{,}66 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
-Mọi tỷ số trong bảng đều nhỏ hơn 1, tức là khoảng Bonferroni luôn ngắn hơn trong các trường hợp này. Lợi thế càng rõ khi \(p\) lớn và \(n\) nhỏ: với \(n = 15\), \(p = 10\), khoảng Bonferroni chỉ dài bằng 29\% khoảng \(T^2\).
+Trong cột \(p=2\), Bảng~5.4 của giáo trình~\cite[tr.~234]{johnson-wichern}
+ghi \(0{,}90\) ở hàng \(n=25\) và \(0{,}91\) ở hàng \(n=\infty\).
+Khi giữ đủ chữ số ở các bước trung gian, nhóm tính được hai tỉ số
+xấp xỉ \(0{,}894675\) và \(0{,}915700\), tương ứng với \(0{,}89\) và
+\(0{,}92\) trong bảng trên.
 
-Tuy nhiên, lợi thế này chỉ có khi \(m\) nhỏ. Giá trị \(t_{n-1}(\alpha/2m)\) tăng theo \(m\), trong khi giá trị tới hạn của \(T^2\) không phụ thuộc vào \(m\). Với \(n = 42\), \(p = 2\) như ở Ví dụ 5.6, ta tính được \(t_{41}(0{,}05/6) = 2{,}496\) khi \(m = 3\) và \(t_{41}(0{,}05/8) = 2{,}613\) khi \(m = 4\), so với \(2{,}573\) của \(T^2\). Như vậy, từ \(m = 4\) phát biểu trở lên, khoảng \(T^2\) lại ngắn hơn.
+Trong tất cả các trường hợp ở Bảng~\ref{tab:ty-so-do-dai-5-4}, khoảng
+Bonferroni đều ngắn hơn. Chẳng hạn, với \(n=15\) và \(p=m=10\), độ dài
+khoảng Bonferroni chỉ bằng khoảng \(29\%\) độ dài khoảng \(T^2\).
+
+Khi \(n,p,\alpha\) cố định, hệ số Bonferroni tăng theo \(m\), còn hệ số
+\(T^2\) giữ nguyên. Chẳng hạn, với dữ liệu của Ví dụ~5.6, giả sử ta chọn
+trước hai trung bình và hiệu \(\mu_2-\mu_1\) thì \(m=3\).
+Nếu chọn thêm tổng \(\mu_1+\mu_2\) thì \(m=4\). Ta có
+\[
+  t_{41}(0{,}05/6)\approx2{,}496
+  < \sqrt{\frac{82}{40}F_{2,40}(0{,}05)}
+  < t_{41}(0{,}05/8)\approx2{,}613.
+\]
+Do đó, với \(n=42\), \(p=2\), \(\alpha=0{,}05\) và mức sai số chia đều,
+khoảng \(T^2\) ngắn hơn kể từ \(m=4\).
 
 \subsubsection{Kết luận}
 
-Phương pháp Bonferroni dễ áp dụng và cho các khoảng ngắn hơn khoảng \(T^2\) khi chỉ cần một số nhỏ phát biểu đã định trước. Vì vậy, đây thường là lựa chọn phù hợp để ước lượng các trung bình thành phần. Khoảng \(T^2\) thích hợp hơn khi cần xét nhiều tổ hợp tuyến tính, hoặc khi các tổ hợp được chọn sau khi đã xem dữ liệu.
+Nếu chỉ cần mức tin cậy riêng cho từng đại lượng đã chọn trước, ta có thể
+dùng các khoảng \(t\) riêng lẻ. Khi cần bảo đảm mức tin cậy chung cho
+một nhóm hữu hạn các tổ hợp đã định trước, ta có thể dùng \eqref{eq:duc-bonferroni}
+và so sánh độ dài hai loại khoảng bằng \eqref{eq:duc-ti-so-do-dai}.
 
-Nếu cần đánh giá đồng thời các thành phần của \(\boldsymbol{\mu}\) và tính đến tương quan giữa các biến, ta dùng miền tin cậy (5-18). Các khoảng \(t\) riêng lẻ chỉ nên dùng khi đó là suy luận duy nhất cần thực hiện, vì mức tin cậy chung của nhiều khoảng có thể thấp hơn \(1-\alpha\) đáng kể.
+Các khoảng \(T^2\) bảo đảm đồng thời cho mọi tổ hợp tuyến tính nên vẫn
+dùng được khi ta chọn hướng sau khi xem dữ liệu. Nếu cần xác định tập
+các vectơ trung bình mà kiểm định Hotelling không bác bỏ ở mức \(\alpha\),
+ta dùng ellipsoid trong \eqref{eq:cuong-mien-tin-cay}.
 % KẾT THÚC — Nguyễn Minh Đức
