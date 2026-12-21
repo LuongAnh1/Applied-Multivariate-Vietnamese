@@ -200,5 +200,142 @@ Vectơ \(\mathbf{e}_1 \approx \tfrac{1}{\sqrt{2}}[1,\ 1]'\), nên trục lớn c
 
 % BẮT ĐẦU — Nguyễn Minh Đức
 \subsection{Phương pháp so sánh bội Bonferroni}
-% Trình bày Ví dụ 5.6, so sánh độ dài các khoảng và kết luận mục 5.4.
+
+Các khoảng \(T^2\) đồng thời có mức tin cậy chung \(1-\alpha\) cho mọi tổ hợp tuyến tính \(\mathbf{a}'\boldsymbol{\mu}\). Nếu chỉ dùng chúng cho \(p\) trung bình thành phần thì sự bảo đảm này rộng hơn mức cần thiết. Chẳng hạn với \(p=2\), hai khoảng \(T^2\) cho \(\mu_1\) và \(\mu_2\) tạo thành một hình chữ nhật chứa toàn bộ elip tin cậy. Riêng elip đã có xác suất \(1-\alpha\) chứa \(\boldsymbol{\mu}\), nên xác suất để hình chữ nhật chứa \(\boldsymbol{\mu}\) lớn hơn \(1-\alpha\).
+
+Trong thực tế, ta thường chỉ quan tâm đến một số nhỏ \(m\) phát biểu đã định trước. Khi đó có thể dựng các khoảng đồng thời ngắn hơn, tức là chính xác hơn, bằng phương pháp Bonferroni. Tên gọi này xuất phát từ bất đẳng thức xác suất làm cơ sở cho phương pháp.
+
+\subsubsection{Bất đẳng thức Bonferroni}
+
+Giả sử trước khi thu thập dữ liệu, ta đã chọn \(m\) tổ hợp tuyến tính \(\mathbf{a}_1'\boldsymbol{\mu}, \mathbf{a}_2'\boldsymbol{\mu}, \dots, \mathbf{a}_m'\boldsymbol{\mu}\) cần ước lượng. Gọi \(C_i\) là phát biểu tin cậy về \(\mathbf{a}_i'\boldsymbol{\mu}\), với \(P[C_i \text{ đúng}] = 1-\alpha_i\), \(i = 1, 2, \dots, m\). Biến cố ``ít nhất một \(C_i\) sai'' là hợp của các biến cố ``\(C_i\) sai'', mà xác suất của một hợp không vượt quá tổng các xác suất. Do đó
+\begin{align}
+P[\text{tất cả } C_i \text{ đều đúng}]
+&= 1 - P[\text{ít nhất một } C_i \text{ sai}] \notag\\
+&\ge 1 - \sum_{i=1}^{m} P(C_i \text{ sai})
+ = 1 - \sum_{i=1}^{m} \bigl(1 - P(C_i \text{ đúng})\bigr) \notag\\
+&= 1 - (\alpha_1 + \alpha_2 + \dots + \alpha_m). \tag{5-28}
+\end{align}
+
+Lập luận trên không dùng đến tính độc lập. Vì vậy, (5-28) cho phép kiểm soát tỷ lệ sai số chung qua tổng \(\alpha_1 + \dots + \alpha_m\), bất kể cấu trúc tương quan giữa các phát biểu. Ta cũng có thể phân bổ tổng này không đều, chẳng hạn chọn \(\alpha_i\) nhỏ hơn cho những phát biểu quan trọng và lớn hơn cho những phát biểu còn lại.
+
+\subsubsection{Khoảng tin cậy đồng thời Bonferroni}
+
+Xét các trung bình thành phần \(\mu_i\). Khi không có thông tin về tầm quan trọng tương đối của chúng, ta chia đều sai số, tức là chọn \(\alpha_i = \alpha/m\). Với mẫu từ phân phối chuẩn, khoảng \(t\) cho từng thành phần thỏa mãn
+\begin{equation*}
+P\left[\, \bar{X}_i \pm t_{n-1}\!\left(\frac{\alpha}{2m}\right)\sqrt{\frac{S_{ii}}{n}} \ \text{ chứa } \mu_i \right] = 1 - \frac{\alpha}{m}, \qquad i = 1, 2, \dots, m.
+\end{equation*}
+Áp dụng (5-28), ta được
+\begin{equation*}
+P\left[\, \bar{X}_i \pm t_{n-1}\!\left(\frac{\alpha}{2m}\right)\sqrt{\frac{S_{ii}}{n}} \ \text{ chứa } \mu_i \text{ với mọi } i \right]
+\ge 1 - \underbrace{\left(\frac{\alpha}{m} + \dots + \frac{\alpha}{m}\right)}_{m \text{ số hạng}} = 1 - \alpha.
+\end{equation*}
+Lấy \(m = p\), ta được các khoảng tin cậy đồng thời Bonferroni cho \(p\) trung bình thành phần, với mức tin cậy chung ít nhất \(1-\alpha\):
+\begin{equation}
+\bar{x}_i - t_{n-1}\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{s_{ii}}{n}} \le \mu_i \le \bar{x}_i + t_{n-1}\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{s_{ii}}{n}}, \qquad i = 1, 2, \dots, p. \tag{5-29}
+\end{equation}
+
+Các khoảng này có cùng cấu trúc với các khoảng \(T^2\) trong công thức (5-24) của giáo trình. Điểm khác duy nhất là giá trị tới hạn \(t_{n-1}(\alpha/2p)\) thay cho \(\sqrt{\frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)}\).
+
+\subsubsection{Ví dụ 5.6: Khoảng Bonferroni cho dữ liệu bức xạ lò vi sóng}
+
+Ta trở lại dữ liệu ở Ví dụ 5.3, với \(x_1\) và \(x_2\) là căn bậc bốn của mức bức xạ khi cửa đóng và khi cửa mở. Cần tìm các khoảng đồng thời Bonferroni 95\% cho \(\mu_1\) và \(\mu_2\). Ở đây \(n = 42\), \(m = p = 2\) và \(\alpha_i = 0.05/2\), nên giá trị tới hạn là \(t_{41}(0.05/4) = t_{41}(0.0125) = 2.327\). Sử dụng \(\bar{\mathbf{x}}\) và \(\mathbf{S}\) đã tính ở Ví dụ 5.3, ta có
+\begin{align*}
+\bar{x}_1 \pm t_{41}(0.0125)\sqrt{\frac{s_{11}}{n}} &= 0.564 \pm 2.327\sqrt{\frac{0.0144}{42}} \quad\text{hay}\quad 0.521 \le \mu_1 \le 0.607,\\
+\bar{x}_2 \pm t_{41}(0.0125)\sqrt{\frac{s_{22}}{n}} &= 0.603 \pm 2.327\sqrt{\frac{0.0146}{42}} \quad\text{hay}\quad 0.560 \le \mu_2 \le 0.646.
+\end{align*}
+
+Bảng~\ref{tab:ba-loai-khoang-5-6} đặt kết quả này cạnh khoảng \(t\) riêng lẻ, có giá trị tới hạn \(t_{41}(0.025) = 2.020\), và khoảng \(T^2\) ở Ví dụ 5.4, có giá trị tới hạn \(\sqrt{\frac{2(41)}{40}(3.23)} = 2.573\).
+
+\begin{table}[!htb]
+\centering
+\caption{Ba loại khoảng tin cậy cho \(\mu_1\) và \(\mu_2\), dữ liệu bức xạ lò vi sóng (\(\alpha = 0.05\))}
+\label{tab:ba-loai-khoang-5-6}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Loại khoảng & Giá trị tới hạn & Khoảng cho \(\mu_1\) & Khoảng cho \(\mu_2\) & Độ dài & Mức tin cậy chung \\
+\midrule
+\(t\) riêng lẻ & 2.020 & \((0.527,\ 0.601)\) & \((0.565,\ 0.641)\) & 0.075; 0.075 & chỉ bảo đảm \(\ge 0.90\) \\
+Bonferroni & 2.327 & \((0.521,\ 0.607)\) & \((0.560,\ 0.646)\) & 0.086; 0.087 & \(\ge 0.95\) \\
+\(T^2\) & 2.573 & \((0.516,\ 0.612)\) & \((0.555,\ 0.651)\) & 0.095; 0.096 & \(> 0.95\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Với mỗi trung bình thành phần, khoảng Bonferroni nằm trong khoảng \(T^2\) và ngắn hơn khoảng 10\%. Vì thế, hình chữ nhật tạo bởi hai khoảng Bonferroni nằm trong hình chữ nhật tạo bởi hai khoảng \(T^2\) (Hình~\ref{fig:bonferroni-5-6}). Khoảng \(t\) riêng lẻ còn ngắn hơn nữa, nhưng không bảo đảm mức tin cậy chung 95\%: theo (5-28), cận dưới của mức này chỉ là \(1 - 2(0.05) = 0.90\).
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=55cm, y=55cm, >=stealth, font=\small]
+  % Hệ trục
+  \draw[->] (0.50,0.54) -- (0.635,0.54) node[right] {\(\mu_1\)};
+  \draw[->] (0.50,0.54) -- (0.50,0.675) node[above] {\(\mu_2\)};
+  \foreach \x in {0.52,0.56,0.60}
+    \draw (\x,0.54) -- ++(0,-0.002) node[below] {\(\x\)};
+  \foreach \y in {0.56,0.60,0.64}
+    \draw (0.50,\y) -- ++(-0.002,0) node[left] {\(\y\)};
+  % Elip 95%: bán trục 0.0642 và 0.0208 tính từ dữ liệu gốc (không làm tròn trị riêng),
+  % nhờ đó elip tiếp xúc đúng với các cạnh của hình chữ nhật T^2.
+  \coordinate (C) at (0.564,0.603);
+  \begin{scope}[rotate around={45.24:(C)}]
+    \draw[thick, fami, fill=fami!10] (C) ellipse [x radius=0.0642, y radius=0.0208];
+  \end{scope}
+  \draw[thick, densely dotted] (0.516,0.555) rectangle (0.612,0.651);
+  \draw[thick, dashed, red!70!black] (0.521,0.560) rectangle (0.607,0.646);
+  \fill (C) circle (1.3pt) node[right=3pt] {\(\bar{\mathbf{x}}\)};
+  % Chú giải
+  \begin{scope}[shift={(0.645,0.640)}]
+    \draw[thick, fami] (0,0) -- (0.014,0) node[right, black] {Elip tin cậy 95\%};
+    \draw[thick, densely dotted] (0,-0.011) -- (0.014,-0.011) node[right] {Khoảng \(T^2\)};
+    \draw[thick, dashed, red!70!black] (0,-0.022) -- (0.014,-0.022) node[right, black] {Khoảng Bonferroni};
+  \end{scope}
+\end{tikzpicture}
+\caption{Các khoảng đồng thời 95\% theo phương pháp \(T^2\) và Bonferroni cho dữ liệu bức xạ lò vi sóng. Hình chữ nhật \(T^2\) ngoại tiếp elip tin cậy; hình chữ nhật Bonferroni nằm bên trong hình chữ nhật này.}
+\label{fig:bonferroni-5-6}
+\end{figure}
+
+Hình~\ref{fig:bonferroni-5-6} cũng cho thấy hai cách tiếp cận trả lời hai câu hỏi khác nhau. Nếu chỉ quan tâm đến từng trung bình thành phần, khoảng Bonferroni cho ước lượng chính xác hơn. Nếu cần biết những cặp giá trị \((\mu_1, \mu_2)\) nào là hợp lý, ta phải dùng elip, vì elip phản ánh tương quan giữa hai biến. Chẳng hạn, các điểm gần góc trên bên trái của hình chữ nhật Bonferroni có từng tọa độ đều hợp lý, nhưng cả cặp lại nằm ngoài elip.
+
+\subsubsection{So sánh độ dài khoảng Bonferroni và khoảng \texorpdfstring{\(T^2\)}{T2}}
+
+Với một tổ hợp tuyến tính \(\mathbf{a}'\boldsymbol{\mu}\) bất kỳ, cả hai loại khoảng đều có dạng
+\begin{equation*}
+\mathbf{a}'\bar{\mathbf{X}} \pm (\text{giá trị tới hạn})\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}.
+\end{equation*}
+Khi lập tỷ số độ dài, thừa số \(\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}/n}\) triệt tiêu. Do đó, nếu \(\alpha_i = \alpha/m\) thì
+\begin{equation}
+\frac{\text{Độ dài khoảng Bonferroni}}{\text{Độ dài khoảng } T^2}
+= \frac{t_{n-1}(\alpha/2m)}{\sqrt{\dfrac{p(n-1)}{n-p}\,F_{p,\,n-p}(\alpha)}}. \tag{5-30}
+\end{equation}
+Tỷ số này không phụ thuộc vào \(\bar{\mathbf{X}}\) và \(\mathbf{S}\), nên có thể tính trước khi có dữ liệu. Bảng~\ref{tab:ty-so-do-dai-5-4} cho giá trị của tỷ số khi \(m = p\).
+
+\begin{table}[!htb]
+\centering
+\caption{Tỷ số độ dài khoảng Bonferroni và khoảng \(T^2\) với \(1-\alpha = 0.95\), \(\alpha_i = 0.05/m\) (Bảng 5.4 của giáo trình)}
+\label{tab:ty-so-do-dai-5-4}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\(m = p\)} \\
+\cmidrule(l){2-4}
+\(n\) & 2 & 4 & 10 \\
+\midrule
+15 & 0.88 & 0.69 & 0.29 \\
+25 & 0.90 & 0.75 & 0.48 \\
+50 & 0.91 & 0.78 & 0.58 \\
+100 & 0.91 & 0.80 & 0.62 \\
+\(\infty\) & 0.91 & 0.81 & 0.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mọi tỷ số trong bảng đều nhỏ hơn 1, tức là khoảng Bonferroni luôn ngắn hơn trong các trường hợp này. Lợi thế càng rõ khi \(p\) lớn và \(n\) nhỏ: với \(n = 15\), \(p = 10\), khoảng Bonferroni chỉ dài bằng 29\% khoảng \(T^2\).
+
+Tuy nhiên, lợi thế này chỉ có khi \(m\) nhỏ. Giá trị \(t_{n-1}(\alpha/2m)\) tăng theo \(m\), trong khi giá trị tới hạn của \(T^2\) không phụ thuộc vào \(m\). Với \(n = 42\), \(p = 2\) như ở Ví dụ 5.6, ta tính được \(t_{41}(0.05/6) = 2.496\) khi \(m = 3\) và \(t_{41}(0.05/8) = 2.613\) khi \(m = 4\), so với \(2.573\) của \(T^2\). Như vậy, từ \(m = 4\) phát biểu trở lên, khoảng \(T^2\) lại ngắn hơn.
+
+\subsubsection{Kết luận}
+
+Phương pháp Bonferroni dễ áp dụng và cho các khoảng ngắn hơn khoảng \(T^2\) khi chỉ cần một số nhỏ phát biểu đã định trước. Vì vậy, đây thường là lựa chọn phù hợp để ước lượng các trung bình thành phần. Khoảng \(T^2\) thích hợp hơn khi cần xét nhiều tổ hợp tuyến tính, hoặc khi các tổ hợp được chọn sau khi đã xem dữ liệu.
+
+Nếu cần đánh giá đồng thời các thành phần của \(\boldsymbol{\mu}\) và tính đến tương quan giữa các biến, ta dùng miền tin cậy (5-18). Các khoảng \(t\) riêng lẻ chỉ nên dùng khi đó là suy luận duy nhất cần thực hiện, vì mức tin cậy chung của nhiều khoảng có thể thấp hơn \(1-\alpha\) đáng kể.
 % KẾT THÚC — Nguyễn Minh Đức
