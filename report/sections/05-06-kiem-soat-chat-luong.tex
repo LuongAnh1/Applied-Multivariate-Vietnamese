@@ -2,10 +2,264 @@
 \section{Biểu đồ kiểm soát chất lượng đa biến}
 
 % BẮT ĐẦU — Trần Lương Anh
-% Mở đầu mục 5.6: mục đích của biểu đồ kiểm soát, biểu đồ đơn biến và Ví dụ 5.8.
+Trong quá trình hàn trục truyền động ô tô, điện áp, cường độ dòng điện,
+tốc độ cấp dây và lưu lượng khí đều dao động giữa các lần đo. Để quyết định
+khi nào cần kiểm tra rô-bốt hàn, kỹ sư phải phân biệt những dao động thường
+gặp với những biến động có thể bắt nguồn từ sự thay đổi của quy trình.
+
+Ngay cả khi quy trình ổn định, kết quả đo vẫn biến động do nhiều
+\emph{nguyên nhân phổ biến} cùng tác động. Biểu đồ kiểm soát giúp xác định
+những thời điểm mà kết quả đo lệch đáng kể so với mức thường thấy.
+Khi xuất hiện tín hiệu này, người vận hành cần tìm hiểu xem có
+\emph{nguyên nhân đặc biệt} nào tác động đến quy trình hay không
+\cite[tr.~239--240]{johnson-wichern}.
+
+Khi theo dõi một đặc trưng, ta biểu diễn các giá trị quan sát hoặc các
+trung bình mẫu con theo thứ tự thời gian. Gọi \(\overline{\bar x}\) là
+trung bình của các giá trị trên biểu đồ và \(s_*\) là độ lệch chuẩn
+ước lượng của các giá trị đó. Theo quy tắc \(3\sigma\), giới hạn kiểm soát
+dưới (LCL), đường trung tâm (CL) và giới hạn kiểm soát trên (UCL) của
+biểu đồ \(\bar X\) lần lượt được xác định bởi
+\[
+  \mathrm{LCL}=\overline{\bar x}-3s_*,
+  \qquad \mathrm{CL}=\overline{\bar x},
+  \qquad \mathrm{UCL}=\overline{\bar x}+3s_*.
+\]
+Đối với các quan sát riêng lẻ, ta dùng độ lệch chuẩn mẫu \(s_*=s\).
+Khi mỗi điểm biểu diễn trung bình của \(m\) quan sát độc lập cùng phân phối,
+ta dùng \(s_*=s/\sqrt m\), trong đó \(s\) ước lượng độ lệch chuẩn của một
+quan sát. Nếu \(X\) có phân phối chuẩn với trung bình \(\mu\) và độ lệch
+chuẩn \(\sigma\), xác suất \(X\) nằm ngoài khoảng
+\([\mu-3\sigma,\mu+3\sigma]\) xấp xỉ \(0{,}27\%\).
+
+\begin{viduBaoCao}{5.8}
+  {Giờ làm thêm để ra tòa}
+
+Sở Cảnh sát thành phố Madison (Wisconsin) ghi nhận năm loại giờ làm thêm
+trong 16 giai đoạn, mỗi giai đoạn gồm 12 kỳ trả lương
+\cite[Bảng~5.8, tr.~240]{johnson-wichern}. Xét số giờ làm thêm để ra tòa
+\(X_1\). Hình~\ref{fig:madison-ra-toa} biểu diễn số giờ này theo từng giai đoạn.
+
+Làm tròn như trong giáo trình, ta có \(\bar x_1\approx3\,558\) giờ và
+\(\sqrt{s_{11}}\approx607\) giờ. Từ đó, ta tính được hai giới hạn kiểm soát
+\[
+  \mathrm{LCL}_1=3\,558-3(607)=1\,737,\qquad
+  \mathrm{UCL}_1=3\,558+3(607)=5\,379.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{assets/fig5-8-gio-lam-them}
+  \caption{Giờ làm thêm để ra tòa tại Madison và hai giới hạn \(3\sigma\) (nét đứt).}
+  \label{fig:madison-ra-toa}
+\end{figure}
+
+Cả 16 giá trị đều nằm trong giới hạn kiểm soát. Ngay ở giai đoạn 12,
+số giờ ra tòa đạt mức cao nhất là \(5\,217\) giờ nhưng vẫn thấp hơn giới hạn
+trên. Theo tiêu chí này, số giờ ra tòa chưa có dấu hiệu bất thường.
+\end{viduBaoCao}
+
+Khi theo dõi nhiều đặc trưng, cần xét cả mối tương quan giữa chúng.
+Chẳng hạn, nếu hai đại lượng thường tăng cùng nhau, một cặp giá trị gồm
+một giá trị cao và một giá trị thấp vẫn có thể bất thường dù từng giá trị
+nằm trong giới hạn riêng. Cách xác định giới hạn chung còn phụ thuộc vào
+việc quan sát cần đánh giá có thuộc mẫu dùng để ước lượng giới hạn hay không.
 
 \subsection{Trường hợp 1. Theo dõi tính ổn định của mẫu đã quan sát}
-% Trình bày biểu đồ elip và biểu đồ T² cho mẫu đã có, đến hết Ví dụ 5.11 về rô-bốt hàn.
+
+\subsubsection{Khoảng cách từ một quan sát đến tâm mẫu}
+
+Giả sử \(\mathbf X_1,\ldots,\mathbf X_n\) độc lập, cùng có phân phối
+\(N_p(\boldsymbol\mu,\boldsymbol\Sigma)\), với \(n>p\) và
+\(\boldsymbol\Sigma\) xác định dương. Mỗi quan sát \(\mathbf X_j\) đều góp phần
+tạo nên trung bình mẫu. Vì vậy
+\[
+  \mathbf X_j-\bar{\mathbf X}
+  =\left(1-\frac1n\right)\mathbf X_j-\frac1n\sum_{i\ne j}\mathbf X_i.
+\]
+Hiệu này có phân phối chuẩn với kỳ vọng \(\mathbf 0\). Do các quan sát độc lập,
+\[
+  \operatorname{Cov}(\mathbf X_j-\bar{\mathbf X})
+  =\left[\left(1-\frac1n\right)^2+\frac{n-1}{n^2}\right]\boldsymbol\Sigma
+  =\frac{n-1}{n}\boldsymbol\Sigma.
+\]
+Nếu biết \(\boldsymbol\Sigma\), ta có
+\[
+  \frac{n}{n-1}(\mathbf X_j-\bar{\mathbf X})'\boldsymbol\Sigma^{-1}
+  (\mathbf X_j-\bar{\mathbf X})\sim\chi^2_p.
+\]
+Khi \(n\) lớn, \(n/(n-1)\) gần bằng \(1\) và ta có thể thay \(\boldsymbol\Sigma\)
+bằng ma trận hiệp phương sai mẫu \(\mathbf S\). Vì \(\mathbf X_j-\bar{\mathbf X}\)
+và \(\mathbf S\) không độc lập, giới hạn thu được chỉ là \emph{xấp xỉ}.
+Ký hiệu \(\chi^2_p(\alpha)\) chỉ phân vị có xác suất đuôi phải bằng \(\alpha\).
+
+\subsubsection{Elip kiểm soát cho hai đặc trưng}
+
+Với \(p=2\), mỗi quan sát được biểu diễn bằng một điểm \((x_{j1},x_{j2})\).
+Elip kiểm soát có tâm \(\bar{\mathbf x}\). Các vectơ riêng của \(\mathbf S\)
+xác định hướng các trục, còn độ dài các bán trục tỉ lệ với căn bậc hai của
+các trị riêng tương ứng. Ở mức \(95\%\), miền kiểm soát gồm những điểm
+\(\mathbf x\) thỏa mãn bất đẳng thức sau \cite[công thức (5-32)]{johnson-wichern}.
+\begin{equation}
+  (\mathbf x-\bar{\mathbf x})'\mathbf S^{-1}(\mathbf x-\bar{\mathbf x})
+  \leq \chi^2_2(0{,}05). \tag{5-32}
+\end{equation}
+Vế trái của (5-32) là bình phương khoảng cách Mahalanobis từ \(\mathbf x\)
+đến tâm mẫu. Khoảng cách này tính đến cả độ phân tán của từng biến lẫn
+tương quan giữa hai biến.
+
+\begin{viduBaoCao}{5.9}
+  {Elip kiểm soát cho hai loại giờ làm thêm}
+
+Xét đồng thời số giờ làm thêm để ra tòa \(X_1\) và số giờ làm thêm để
+xử lý sự kiện bất thường \(X_2\). Từ hai cột đầu của Bảng~5.8 trong giáo trình,
+nhóm tính được
+\[
+ \bar{\mathbf x}\approx\begin{bmatrix}3\,557{,}75\\1\,478{,}44\end{bmatrix},
+ \qquad
+ \mathbf S\approx
+ \begin{bmatrix}
+   367\,884{,}7 & -72\,093{,}8\\
+   -72\,093{,}8 & 1\,399\,053{,}1
+ \end{bmatrix}.
+\]
+Chọn mức \(99\%\), ta thay vế phải của (5-32) bằng \(\chi^2_2(0{,}01)\approx9{,}21\).
+Ở giai đoạn 11, cặp số giờ là \((3\,135\,;\,5\,326)\). Thay vào vế trái của (5-32), ta được
+\[
+  \begin{bmatrix}-422{,}75 & 3\,847{,}56\end{bmatrix}
+  \mathbf S^{-1}
+  \begin{bmatrix}-422{,}75\\3\,847{,}56\end{bmatrix}
+  \approx 10{,}72>9{,}21.
+\]
+Đây là điểm duy nhất nằm ngoài elip. Số giờ ra tòa vẫn trong giới hạn,
+nhưng \(5\,326\) giờ xử lý sự kiện vượt giới hạn trên của \(X_2\),
+\(\mathrm{UCL}_2\approx1\,478+3(1\,183)=5\,027\) giờ. Giới hạn dưới tính theo
+công thức là số âm nên ta lấy bằng \(0\) vì số giờ không thể âm.
+Theo ghi nhận ở Madison, phần lớn số giờ này tập trung trong bốn tuần
+diễn ra các cuộc biểu tình của sinh viên \cite[Ví dụ~5.9]{johnson-wichern}.
+\end{viduBaoCao}
+
+\subsubsection{Biểu đồ \texorpdfstring{\(T^2\)}{T²} theo thời gian}
+
+Trên biểu đồ elip, hai điểm gần nhau có thể thuộc hai giai đoạn cách xa nhau.
+Để theo dõi diễn biến theo thời gian, ta biểu diễn bình phương khoảng cách
+Mahalanobis theo thứ tự quan sát. Cách này áp dụng được cả khi \(p>2\).
+Với quan sát thứ \(j\), đại lượng cần vẽ là
+\begin{equation}
+  T_j^2=(\mathbf x_j-\bar{\mathbf x})'\mathbf S^{-1}
+  (\mathbf x_j-\bar{\mathbf x}),\qquad j=1,\ldots,n. \tag{5-33}
+\end{equation}
+Biểu đồ không có đường trung tâm. Giới hạn dưới bằng \(0\), giới hạn trên
+là \(\mathrm{UCL}=\chi^2_p(\alpha)\), thường với \(\alpha=0{,}05\) hoặc \(0{,}01\).
+
+\begin{viduBaoCao}{5.10}
+  {Biểu đồ \(T^2\) cho giờ làm thêm}
+
+Hình~\ref{fig:madison-elip-t2} biểu diễn 16 cặp số giờ làm thêm ở Ví dụ~5.9
+theo hai cách. Với cùng mức kiểm soát \(99\%\), một điểm nằm ngoài elip
+khi và chỉ khi \(T_j^2>9{,}21\), vì vế trái của (5-32) tại \(\mathbf x_j\)
+chính là \(T_j^2\) trong (5-33).
+
+\begin{figure}[htbp]
+  \centering
+  \input{assets/fig5-10-madison}
+  \caption{Cùng 16 cặp số giờ làm thêm trên elip kiểm soát và biểu đồ
+  \(T^2\). Điểm đánh dấu ở cả hai biểu đồ ứng với giai đoạn 11.}
+  \label{fig:madison-elip-t2}
+\end{figure}
+
+Cả hai biểu đồ đều chỉ ra giai đoạn 11. Giai đoạn 12 có số giờ ra tòa cao
+nhất nhưng \(T_{12}^2\approx7{,}67<9{,}21\). Để xác định biến nào góp phần
+vào tín hiệu ở giai đoạn 11, ta đối chiếu từng \(x_{jk}\) với khoảng
+Bonferroni ở mức \(99\%\) theo giáo trình
+\cite[Ví dụ~5.10]{johnson-wichern}. Khoảng này có dạng
+\[
+  \bar x_k\ \pm\ t_{n-1}\!\left(\frac{0{,}005}{p}\right)\sqrt{s_{kk}},
+  \qquad k=1,\ldots,p.
+\]
+Mỗi đuôi của mỗi biến được phân bổ xác suất \(0{,}01/(2p)\).
+Ở Madison, số giờ xử lý sự kiện trong giai đoạn 11 cao hơn trung bình
+\(3{,}25\) độ lệch chuẩn, còn số giờ ra tòa chỉ thấp hơn trung bình \(0{,}70\)
+độ lệch chuẩn. Với \(t_{15}(0{,}0025)\approx3{,}29\), cả hai vẫn nằm trong
+các khoảng Bonferroni. Như vậy, một điểm có thể vượt ngưỡng đa biến
+dù từng biến đều nằm trong khoảng đã hiệu chỉnh.
+\end{viduBaoCao}
+
+\begin{viduBaoCao}{5.11}
+  {Kiểm soát rô-bốt hàn}
+
+Khi rô-bốt hàn chạc đầu trục vào ống trục truyền động ô tô, kỹ sư đo
+bốn thông số vận hành cứ sau 5 giây. Trong 40 lần đo của Ví dụ~5.11
+\cite[Bảng~5.9]{johnson-wichern}, lần thứ 31 có lưu lượng khí lớn nhất.
+Bảng~\ref{tab:han-31} trình bày các thông số ở lần đo này và hai lần liền kề.
+
+\begin{table}[!htb]
+  \caption{Các thông số hàn trước, trong và sau lần đo thứ 31.}
+  \label{tab:han-31}
+  \centering
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Thông số & Lần 30 & Lần 31 & Lần 32\\
+    \midrule
+    Điện áp \(X_1\) (V) & 21{,}7 & 21{,}9 & 22{,}3\\
+    Cường độ dòng điện \(X_2\) (A) & 283 & 273 & 264\\
+    Tốc độ cấp dây \(X_3\) (in/phút) & 290{,}0 & 288{,}7 & 287{,}0\\
+    Lưu lượng khí trơ \(X_4\) (ft\(^3\)/phút) & 52{,}7 & 55{,}3 & 52{,}0\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Để phân phối của lưu lượng khí gần với phân phối chuẩn hơn, ta đặt
+\(Y=\ln X_4\). Theo giáo trình, các giá trị liên tiếp của từng biến không có
+tự tương quan đáng kể. Từ 40 lần đo của bốn biến \(X_1,X_2,X_3,Y\), nhóm tính
+\(\bar{\mathbf x}\), \(\mathbf S\) và các giá trị \(T_j^2\) theo (5-33).
+
+Giá trị lớn nhất ứng với lần đo thứ 31 và nằm giữa hai ngưỡng kiểm soát
+\[
+  \underbrace{9{,}49}_{\chi^2_4(0{,}05)}
+   < T_{31}^2\approx11{,}99 <
+  \underbrace{13{,}28}_{\chi^2_4(0{,}01)}.
+\]
+Chỉ lần đo thứ 31 vượt ngưỡng \(95\%\). Ở mức \(99\%\), biểu đồ bốn biến
+không phát tín hiệu. Để tìm hiểu nguyên nhân, ta đối chiếu kết quả này với
+biểu đồ của từng cặp biến và từng biến riêng lẻ như trong Hình~\ref{fig:han-31}.
+
+\begin{figure}[!htb]
+  \centering
+  \input{assets/fig5-11-ro-bot-han}
+  \caption{Biểu đồ \(T^2\) của bốn thông số hàn, elip kiểm soát của điện áp
+  và logarit lưu lượng khí, cùng biểu đồ đơn biến của logarit lưu lượng khí.
+  Điểm được đánh dấu ứng với lần đo thứ 31.}
+  \label{fig:han-31}
+\end{figure}
+
+Khi chỉ xét điện áp và logarit lưu lượng khí, ta tính lại vectơ trung bình
+và ma trận hiệp phương sai cho cặp \((X_1,Y)\). Ở lần đo thứ 31, bình phương
+khoảng cách Mahalanobis giảm từ \(11{,}99\) xuống \(11{,}59\), trong khi ngưỡng
+\(99\%\) giảm từ \(13{,}28\) xuống \(9{,}21\) do số chiều giảm từ bốn xuống hai.
+Vì vậy, điểm này nằm ngoài elip kiểm soát.
+
+Trên biểu đồ đơn biến, \(\bar y\approx3{,}9506\) và \(s_y\approx0{,}01828\).
+Ở lần đo thứ 31,
+\[
+  y_{31}=\ln(55{,}3)\approx4{,}0128
+  > \bar y+3s_y\approx4{,}0054.
+\]
+Quy về đơn vị ban đầu, giới hạn trên là \(e^{\bar y+3s_y}\approx54{,}90\) ft\(^3\)/phút.
+Lưu lượng khí trở về \(52{,}0\) ft\(^3\)/phút ngay ở lần đo kế tiếp. Ba thông số
+còn lại đều nằm trong giới hạn \(3\sigma\) suốt 40 lần đo.
+
+Khoảng Bonferroni cũng giúp xác định biến cần kiểm tra. Với \(p=4\) và \(n=40\),
+ngưỡng cho mỗi độ lệch chuẩn hóa là \(t_{39}(0{,}005/4)\approx3{,}23\).
+Ở lần đo thứ 31, các độ lệch chuẩn hóa theo thứ tự điện áp, cường độ dòng
+điện, tốc độ cấp dây và logarit lưu lượng khí lần lượt là
+\[
+  -1{,}00\,;\qquad 0{,}09\,;\qquad 0{,}24\,;\qquad 3{,}40.
+\]
+Chỉ logarit lưu lượng khí có độ lệch chuẩn hóa vượt ngưỡng. Kết quả này
+cho thấy cần kiểm tra hệ thống cấp khí tại lần đo thứ 31, dù biểu đồ
+\(T^2\) bốn biến ở mức \(99\%\) không phát tín hiệu.
+\end{viduBaoCao}
 % KẾT THÚC — Trần Lương Anh
 
 % BẮT ĐẦU — Nguyễn Bá Đức Huy

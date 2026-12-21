@@ -1,0 +1,41 @@
+% Bảng 5.8. Tọa độ của elip và các điểm được tính theo nghìn giờ.
+\begin{tikzpicture}[font=\footnotesize]
+  \begin{scope}[x=1.37cm,y=.55cm]
+    \node[above] at (3.55,5.95) {\textbf{Elip kiểm soát 99\%}};
+    \draw (1.4,5.8) -- (1.4,-2.4) -- (5.7,-2.4);
+    \foreach \x/\gio in {2/2\,000,3/3\,000,4/4\,000,5/5\,000}
+      \draw (\x,-2.4) -- ++(0,-2pt) node[below]{\gio};
+    \foreach \y/\gio in {-2/-2\,000,0/0,2/2\,000,4/4\,000}
+      \draw (1.4,\y) -- ++(-2pt,0) node[left]{\gio};
+    \node at (3.55,-3.68) {Giờ ra tòa};
+    \node[rotate=90] at (.50,1.7) {Giờ xử lý sự kiện};
+    % Tham số hóa elip bằng phân tích Cholesky của 9.21034 S.
+    \draw[fami,thick] plot[domain=0:360,samples=100,variable=\t]
+      ({3.55775+1.84075*cos(\t)},{1.47844-.36073*cos(\t)+3.57150*sin(\t)});
+    \path plot[only marks,mark=*,mark size=1.55pt] coordinates {
+      (3.387,2.2) (3.109,0.875) (2.67,0.957) (3.125,1.758)
+      (3.469,0.868) (3.12,0.398) (3.671,1.603) (4.531,0.523)
+      (3.678,2.034) (3.238,1.136) (3.135,5.326) (5.217,1.658)
+      (3.728,1.945) (3.506,0.344) (3.824,0.807) (3.516,1.223)
+    };
+    \node[fami,font=\large] at (3.55775,1.47844) {+};
+    \fill[red!65!black] (3.135,5.326) circle (2.3pt) node[right]{11};
+  \end{scope}
+  \begin{scope}[shift={(9.2cm,-1.32cm)},x=.39cm,y=.41cm]
+    \node[above] at (8.5,11.2) {\textbf{Biểu đồ \(T^2\)}};
+    \draw (.5,11) -- (.5,0) -- (16.5,0);
+    \foreach \j in {1,4,8,12,16}
+      \draw (\j,0) -- ++(0,-2pt) node[below]{\j};
+    \foreach \y in {0,2,4,6,8,10}
+      \draw (.5,\y) -- ++(-2pt,0) node[left]{\y};
+    \node at (8.5,-1.72) {Giai đoạn};
+    \draw[dashed] (.5,9.21) -- (16.5,9.21);
+    \node[above right] at (.5,9.21) {UCL = 9,21};
+    \draw[fami,thick] plot[mark=*,mark size=1.55pt] coordinates {
+      (1,0.421) (2,0.893) (3,2.491) (4,0.536) (5,0.306) (6,1.503)
+      (7,0.05) (8,2.997) (9,0.282) (10,0.396) (11,10.72) (12,7.668)
+      (13,0.259) (14,0.953) (15,0.47) (16,0.055)
+    };
+    \fill[red!65!black] (11,10.72) circle (2.3pt) node[right]{11};
+  \end{scope}
+\end{tikzpicture}
