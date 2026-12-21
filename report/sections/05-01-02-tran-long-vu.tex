@@ -1,4 +1,372 @@
 % !TeX root = ../main.tex
 \section{Giới thiệu}
 
+Bốn chương đầu của giáo trình \cite{johnson-wichern} chuẩn bị các công cụ nền tảng của phân tích đa biến, gồm đại số ma trận, hình học của mẫu, phân phối chuẩn nhiều chiều, vectơ trung bình mẫu và ma trận hiệp phương sai mẫu. Chương 5 mở đầu phần phương pháp luận, trong đó các công cụ ấy được dùng để phân tích dữ liệu. Trọng tâm của phần này là suy luận thống kê (\textit{inference}), tức là rút ra những kết luận có giá trị về một tổng thể dựa trên thông tin thu được từ một mẫu.
+
+Đối tượng suy luận của chương là vectơ trung bình tổng thể \(\boldsymbol{\mu}\) cùng các thành phần \(\mu_1,\ldots,\mu_p\) của nó. Vấn đề được tiếp cận trước hết từ kiểm định giả thuyết, với câu hỏi liệu một vectơ \(\boldsymbol{\mu}_0\) cho trước có phù hợp với dữ liệu hay không. Tuy nhiên, một kiểm định chỉ xem xét một giá trị duy nhất. Câu hỏi vì thế được mở rộng sang việc tìm miền tin cậy, tức tập tất cả các giá trị của \(\boldsymbol{\mu}\) còn hợp lý khi đã quan sát dữ liệu. Mục tiêu cuối cùng của chương là xây dựng các khoảng tin cậy đồng thời (\textit{simultaneous confidence intervals}) cho từng trung bình thành phần, sao cho toàn bộ các phát biểu cùng đúng với một độ tin cậy định trước.
+
+Một nguyên lý xuyên suốt chương là \(p\) biến có tương quan với nhau phải được phân tích chung. Hình~\ref{fig:vu-phan-tich-chung} minh họa nguyên lý này trong trường hợp hai biến. Nếu xét riêng từng trung bình, ta thu được hai khoảng giá trị hợp lý, ghép lại thành hình chữ nhật nét đứt. Nếu xét đồng thời và tính đến tương quan dương giữa hai biến, miền hợp lý là hình elip nghiêng nằm bên trong hình chữ nhật đó. Điểm \(P\) có \(\mu_1\) lớn nhưng \(\mu_2\) nhỏ. Tọa độ nào của \(P\) cũng nằm trong khoảng tương ứng, song sự kết hợp của chúng lại trái với xu hướng biến thiên cùng chiều của hai biến, nên \(P\) nằm ngoài elip. Phân tích riêng lẻ từng biến không phát hiện được điều này.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.15,>=stealth]
+    \draw[->] (-0.3,-0.3) -- (4.3,-0.3) node[below] {\(\mu_1\)};
+    \draw[->] (-0.3,-0.3) -- (-0.3,3.2) node[left] {\(\mu_2\)};
+    \draw[dashed,gray] (0.293,0.168) rectangle (3.507,2.632);
+    \draw[fami,thick,fill=fami!12,rotate around={35:(1.9,1.4)}]
+      (1.9,1.4) ellipse (1.9 and 0.7);
+    \fill[fami] (1.9,1.4) circle (1.6pt);
+    \fill[red!75!black] (3.26,0.42) circle (2.2pt);
+    \node[red!75!black,above,inner sep=4pt] at (3.26,0.42) {\(P\)};
+  \end{tikzpicture}
+  \caption{Miền giá trị hợp lý khi xét riêng từng biến (hình chữ nhật) và khi xét đồng thời (hình elip). Hình mang tính minh họa.}
+  \label{fig:vu-phan-tich-chung}
+\end{figure}
+
+Để phân tích chung các biến, trước hết cần một thống kê kiểm định thực sự nhiều chiều. Mục tiếp theo xây dựng thống kê này, bắt đầu từ bài toán một biến quen thuộc.
+
 \section{Đánh giá giả thuyết \texorpdfstring{\(\boldsymbol{\mu}=\boldsymbol{\mu}_0\)}{μ = μ₀} về vectơ trung bình của tổng thể chuẩn}
+
+\subsection{Bài toán một biến}
+
+Giả sử \(X_1,X_2,\ldots,X_n\) là một mẫu ngẫu nhiên lấy từ tổng thể chuẩn một biến có trung bình \(\mu\). Để đánh giá liệu \(\mu_0\) có phải là một giá trị hợp lý của \(\mu\) hay không, ta kiểm định
+\[
+  H_0:\mu=\mu_0
+  \qquad\text{so với}\qquad
+  H_1:\mu\ne\mu_0 .
+\]
+Thống kê kiểm định thích hợp là
+\[
+  t=\frac{\bar{X}-\mu_0}{s/\sqrt{n}},
+  \qquad
+  \bar{X}=\frac{1}{n}\sum_{j=1}^{n}X_j,
+  \qquad
+  s^2=\frac{1}{n-1}\sum_{j=1}^{n}(X_j-\bar{X})^2 .
+\]
+Khi \(H_0\) đúng, \(t\) có phân phối Student với \(n-1\) bậc tự do. Giả thuyết \(H_0\) bị bác bỏ khi \(|t|\) đủ lớn, hay tương đương, khi bình phương của nó đủ lớn:
+\begin{equation}
+  t^2=\frac{(\bar{X}-\mu_0)^2}{s^2/n}
+  =n(\bar{X}-\mu_0)(s^2)^{-1}(\bar{X}-\mu_0).
+  \tag{5-1}\label{eq:vu-t2}
+\end{equation}
+
+Cách viết \eqref{eq:vu-t2} cho thấy \(t^2\) là bình phương khoảng cách từ trung bình mẫu \(\bar{X}\) đến giá trị cần kiểm định \(\mu_0\). Khoảng cách này không tính theo đơn vị gốc của dữ liệu mà theo \(s/\sqrt{n}\), độ lệch chuẩn ước lượng của \(\bar{X}\). Nhờ vậy, cùng một độ lệch \(\bar{X}-\mu_0\) sẽ được coi là đáng kể hơn khi trung bình mẫu được ước lượng chính xác hơn. Với mẫu đã quan sát, ta bác bỏ \(H_0\) ở mức ý nghĩa \(\alpha\) nếu
+\begin{equation}
+  n(\bar{x}-\mu_0)(s^2)^{-1}(\bar{x}-\mu_0)>t^2_{n-1}(\alpha/2),
+  \tag{5-2}\label{eq:vu-t2-reject}
+\end{equation}
+trong đó \(t_{n-1}(\alpha/2)\) là phân vị trên mức \(100(\alpha/2)\%\) của phân phối \(t\) với \(n-1\) bậc tự do.
+
+Khi \(H_0\) không bị bác bỏ, \(\mu_0\) được coi là một giá trị hợp lý của \(\mu\), nhưng không phải là giá trị hợp lý duy nhất. Biến đổi điều kiện không bác bỏ \(|\bar{x}-\mu_0|/(s/\sqrt{n})\le t_{n-1}(\alpha/2)\), ta được
+\begin{equation}
+  \bar{x}-t_{n-1}(\alpha/2)\frac{s}{\sqrt{n}}
+  \le\mu_0\le
+  \bar{x}+t_{n-1}(\alpha/2)\frac{s}{\sqrt{n}} .
+  \tag{5-3}\label{eq:vu-ci}
+\end{equation}
+Đây chính là khoảng tin cậy \(100(1-\alpha)\%\) của \(\mu\). Như vậy, khoảng tin cậy gồm đúng những giá trị \(\mu_0\) mà kiểm định mức \(\alpha\) không bác bỏ, như minh họa trong Hình~\ref{fig:vu-khoang-tin-cay}. Mối liên hệ này là cơ sở để về sau xây dựng miền tin cậy trong trường hợp nhiều biến.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.15cm,>=stealth]
+    \draw[->,gray] (-4,0) -- (5.2,0);
+    \fill[fami!15] (-2.6,-0.13) rectangle (2.6,0.13);
+    \draw[fami,very thick] (-2.6,0) -- (2.6,0);
+    \draw[fami,very thick] (-2.6,-0.2) -- (-2.6,0.2);
+    \draw[fami,very thick] (2.6,-0.2) -- (2.6,0.2);
+    \draw[<->,fami] (-2.6,0.45) -- node[above,font=\small]
+      {khoảng tin cậy \(100(1-\alpha)\%\)} (2.6,0.45);
+    \fill[fami] (0,0) circle (2pt);
+    \node[below=4pt] at (0,0) {\(\bar{x}\)};
+    \fill (1.5,0) circle (2.2pt);
+    \node[below=4pt,align=center,font=\small] at (1.5,0) {\(\mu_0^{(a)}\)\\không bác bỏ};
+    \fill[red!75!black] (4.1,0) circle (2.2pt);
+    \node[below=4pt,align=center,font=\small,red!75!black] at (4.1,0) {\(\mu_0^{(b)}\)\\bác bỏ};
+  \end{tikzpicture}
+  \caption{Liên hệ giữa kiểm định và khoảng tin cậy. Giá trị \(\mu_0^{(a)}\) nằm trong khoảng nên không bị bác bỏ, còn \(\mu_0^{(b)}\) nằm ngoài nên bị bác bỏ.}
+  \label{fig:vu-khoang-tin-cay}
+\end{figure}
+
+Cần lưu ý rằng trước khi lấy mẫu, \eqref{eq:vu-ci} là một khoảng ngẫu nhiên vì hai đầu mút phụ thuộc vào \(\bar{X}\) và \(s\), trong khi \(\mu\) là hằng số chưa biết. Xác suất để khoảng ngẫu nhiên này chứa \(\mu\) bằng \(1-\alpha\). Nói cách khác, nếu lặp lại việc lấy mẫu độc lập nhiều lần, xấp xỉ \(100(1-\alpha)\%\) số khoảng thu được sẽ chứa \(\mu\).
+
+\subsection{Thống kê \texorpdfstring{\(T^2\)}{T²} của Hotelling}
+
+Xét bài toán tương ứng trong trường hợp nhiều biến. Cho \(\mathbf{X}_1,\mathbf{X}_2,\ldots,\mathbf{X}_n\) là mẫu ngẫu nhiên từ tổng thể \(N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})\). Ta cần đánh giá liệu vectơ \(\boldsymbol{\mu}_0\) cỡ \(p\times1\) có phải là giá trị hợp lý của \(\boldsymbol{\mu}\) hay không. Dạng viết của \(t^2\) trong \eqref{eq:vu-t2} gợi ý một mở rộng tự nhiên, trong đó hiệu vô hướng \(\bar{X}-\mu_0\) được thay bằng vectơ \(\bar{\mathbf{X}}-\boldsymbol{\mu}_0\), còn phương sai mẫu \(s^2\) được thay bằng ma trận hiệp phương sai mẫu \(\mathbf{S}\). Kết quả là thống kê
+\begin{equation}
+  T^2=(\bar{\mathbf{X}}-\boldsymbol{\mu}_0)'
+  \left(\frac{1}{n}\mathbf{S}\right)^{-1}
+  (\bar{\mathbf{X}}-\boldsymbol{\mu}_0)
+  =n(\bar{\mathbf{X}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{X}}-\boldsymbol{\mu}_0),
+  \tag{5-4}\label{eq:vu-T2}
+\end{equation}
+với
+\[
+  \bar{\mathbf{X}}=\frac{1}{n}\sum_{j=1}^{n}\mathbf{X}_j,
+  \qquad
+  \mathbf{S}=\frac{1}{n-1}\sum_{j=1}^{n}(\mathbf{X}_j-\bar{\mathbf{X}})(\mathbf{X}_j-\bar{\mathbf{X}})',
+  \qquad
+  \boldsymbol{\mu}_0=\begin{bmatrix}\mu_{10}\\ \mu_{20}\\ \vdots\\ \mu_{p0}\end{bmatrix}.
+\]
+Thống kê này được gọi là \(T^2\) của Hotelling, theo tên Harold Hotelling, người đầu tiên tìm ra phân phối mẫu của nó.
+
+Ma trận \((1/n)\mathbf{S}\) trong \eqref{eq:vu-T2} giữ vai trò của \(s^2/n\) trong trường hợp một biến. Thật vậy, từ \(\operatorname{Cov}(\bar{\mathbf{X}})=\boldsymbol{\Sigma}/n\) suy ra \((1/n)\mathbf{S}\) là ước lượng của ma trận hiệp phương sai của \(\bar{\mathbf{X}}\). Do đó \(T^2\) là bình phương khoảng cách thống kê từ \(\bar{\mathbf{X}}\) đến \(\boldsymbol{\mu}_0\). Khoảng cách này tính đến cả độ phân tán của từng biến, qua các phần tử trên đường chéo của \(\mathbf{S}\), lẫn tương quan giữa các biến, qua các phần tử ngoài đường chéo. Đây là cách \(T^2\) hiện thực hóa yêu cầu phân tích chung đã nêu ở phần giới thiệu. Giá trị quan sát của \(T^2\) càng lớn thì \(\bar{\mathbf{x}}\) càng xa \(\boldsymbol{\mu}_0\), và dữ liệu càng ít ủng hộ giả thuyết \(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\).
+
+\subsection{Phân phối của \texorpdfstring{\(T^2\)}{T²} và quy tắc kiểm định}
+
+Để xác định \(T^2\) lớn đến mức nào thì bác bỏ \(H_0\), ta cần phân phối của thống kê này. Khi \(H_0\) đúng và \(n>p\),
+\begin{equation}
+  T^2\ \text{có phân phối như}\ \frac{(n-1)p}{n-p}F_{p,n-p},
+  \tag{5-5}\label{eq:vu-T2-F}
+\end{equation}
+trong đó \(F_{p,n-p}\) là biến ngẫu nhiên có phân phối \(F\) với \(p\) và \(n-p\) bậc tự do. Một cách tổng quát hơn, nếu khoảng cách được tính đến trung bình thật \(\boldsymbol{\mu}\) thì, bất kể \(\boldsymbol{\mu}\) và \(\boldsymbol{\Sigma}\) nhận giá trị nào,
+\begin{equation}
+  \alpha=P\left[
+    n(\bar{\mathbf{X}}-\boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}}-\boldsymbol{\mu})
+    >\frac{(n-1)p}{n-p}F_{p,n-p}(\alpha)
+  \right],
+  \tag{5-6}\label{eq:vu-T2-prob}
+\end{equation}
+với \(F_{p,n-p}(\alpha)\) là phân vị trên mức \(100\alpha\%\) của phân phối \(F_{p,n-p}\). Kết quả này có ý nghĩa thực hành rõ rệt, vì giá trị tới hạn của \(T^2\) được suy ra từ bảng phân phối \(F\) thông thường mà không cần lập bảng riêng. Điều kiện \(n>p\) bảo đảm bậc tự do \(n-p\) dương. Nếu \(n\le p\), ma trận \(\mathbf{S}\) suy biến và \(T^2\) không xác định.
+
+Từ \eqref{eq:vu-T2-prob} ta có ngay quy tắc kiểm định \(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\) so với \(H_1:\boldsymbol{\mu}\ne\boldsymbol{\mu}_0\). Ở mức ý nghĩa \(\alpha\), giả thuyết \(H_0\) bị bác bỏ nếu
+\begin{equation}
+  T^2=n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)
+  >\frac{(n-1)p}{n-p}F_{p,n-p}(\alpha).
+  \tag{5-7}\label{eq:vu-T2-reject}
+\end{equation}
+
+Bảng~\ref{tab:vu-doi-chieu} đặt hai bài toán cạnh nhau. Khi \(p=1\), hệ số \((n-1)p/(n-p)\) bằng 1 và \(F_{1,n-1}\) chính là phân phối của bình phương một biến \(t\) với \(n-1\) bậc tự do. Kiểm định \(T^2\) khi đó trở về đúng kiểm định \(t\) hai phía, nên trường hợp một biến là trường hợp riêng của kết quả nhiều biến.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đối chiếu kiểm định về trung bình trong trường hợp một biến và nhiều biến}
+  \label{tab:vu-doi-chieu}
+  \smallskip
+  \small
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    & \textbf{Một biến} & \textbf{Nhiều biến} \\
+    \midrule
+    Giả thuyết & \(H_0:\mu=\mu_0\) & \(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\) \\
+    Thống kê & \(t^2=n(\bar{x}-\mu_0)(s^2)^{-1}(\bar{x}-\mu_0)\)
+      & \(T^2=n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\) \\
+    Thước đo khoảng cách & \(s^2/n\) & \(\mathbf{S}/n\) \\
+    Phân phối khi \(H_0\) đúng & \(t^2_{n-1}\), tức \(F_{1,n-1}\)
+      & \(\dfrac{(n-1)p}{n-p}F_{p,n-p}\) \\[8pt]
+    Bác bỏ \(H_0\) khi & \(t^2>t^2_{n-1}(\alpha/2)\)
+      & \(T^2>\dfrac{(n-1)p}{n-p}F_{p,n-p}(\alpha)\) \\[6pt]
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Liên hệ với phân phối Wishart}
+
+Sự tương ứng giữa \(t^2\) và \(T^2\) không chỉ nằm ở hình thức công thức mà còn ở cấu trúc xác suất. Để thấy điều này, ta nhắc lại phân phối Wishart. Nếu \(\mathbf{Z}_1,\ldots,\mathbf{Z}_m\) độc lập và cùng phân phối \(N_p(\mathbf{0},\boldsymbol{\Sigma})\), ma trận ngẫu nhiên \(\sum_{j=1}^{m}\mathbf{Z}_j\mathbf{Z}_j'\) có phân phối Wishart với \(m\) bậc tự do, ký hiệu \(W_{p,m}(\boldsymbol{\Sigma})\). Khi \(p=1\), tổng này trở thành \(\sum_{j=1}^{m} Z_j^2\) và có phân phối \(\sigma^2\chi^2_m\). Vì thế có thể xem Wishart là dạng ma trận của phân phối khi bình phương. Đối với mẫu chuẩn, kết quả quen thuộc \((n-1)s^2\sim\sigma^2\chi^2_{n-1}\) được mở rộng thành \((n-1)\mathbf{S}\sim W_{p,n-1}(\boldsymbol{\Sigma})\).
+
+Tách \(\sqrt{n}\) vào hai vectơ ở hai đầu của \eqref{eq:vu-T2}, ta viết được
+\[
+  T^2=\bigl(\sqrt{n}(\bar{\mathbf{X}}-\boldsymbol{\mu}_0)\bigr)'
+  \left[\frac{1}{n-1}\sum_{j=1}^{n}(\mathbf{X}_j-\bar{\mathbf{X}})(\mathbf{X}_j-\bar{\mathbf{X}})'\right]^{-1}
+  \bigl(\sqrt{n}(\bar{\mathbf{X}}-\boldsymbol{\mu}_0)\bigr).
+\]
+Khi \(H_0\) đúng, biểu thức này có cấu trúc
+\begin{equation}
+  T^2_{p,n-1}=N_p(\mathbf{0},\boldsymbol{\Sigma})'
+  \left[\frac{1}{n-1}W_{p,n-1}(\boldsymbol{\Sigma})\right]^{-1}
+  N_p(\mathbf{0},\boldsymbol{\Sigma}),
+  \tag{5-8}\label{eq:vu-wishart}
+\end{equation}
+trong đó hai vectơ chuẩn ở hai đầu là cùng một vectơ ngẫu nhiên. Trong trường hợp một biến,
+\[
+  t^2_{n-1}=\bigl(\sqrt{n}(\bar{X}-\mu_0)\bigr)(s^2)^{-1}\bigl(\sqrt{n}(\bar{X}-\mu_0)\bigr)
+\]
+cũng là tích của một biến chuẩn, nghịch đảo của một biến khi bình phương (nhân với \(\sigma^2\)) chia cho bậc tự do, rồi lại chính biến chuẩn đó.
+
+Với mẫu chuẩn, \(\bar{\mathbf{X}}\) và \(\mathbf{S}\) độc lập, nên mật độ đồng thời của vectơ chuẩn và ma trận Wishart trong \eqref{eq:vu-wishart} bằng tích hai mật độ biên. Từ mật độ đồng thời này, phân phối \eqref{eq:vu-T2-F} của \(T^2\) được suy ra bằng các phép biến đổi giải tích. Báo cáo không trình bày chi tiết phần tính toán đó.
+
+\subsection{Ví dụ minh họa}
+
+\paragraph{Ví dụ 5.1 (Tính \(T^2\)).}
+Cho mẫu cỡ \(n=3\) từ một tổng thể chuẩn hai biến với ma trận dữ liệu
+\[
+  \mathbf{X}=\begin{bmatrix}6&9\\10&6\\8&3\end{bmatrix}.
+\]
+Ta tính \(T^2\) ứng với \(\boldsymbol{\mu}_0'=[9,\ 5]\) và xác định phân phối của thống kê này. Trung bình mẫu của hai cột lần lượt là \((6+10+8)/3=8\) và \((9+6+3)/3=6\). Các phần tử của ma trận hiệp phương sai mẫu là
+\begin{align*}
+  s_{11}&=\frac{(6-8)^2+(10-8)^2+(8-8)^2}{2}=4,\\
+  s_{12}&=\frac{(6-8)(9-6)+(10-8)(6-6)+(8-8)(3-6)}{2}=-3,\\
+  s_{22}&=\frac{(9-6)^2+(6-6)^2+(3-6)^2}{2}=9.
+\end{align*}
+Do đó
+\[
+  \bar{\mathbf{x}}=\begin{bmatrix}8\\6\end{bmatrix},
+  \qquad
+  \mathbf{S}=\begin{bmatrix}4&-3\\-3&9\end{bmatrix},
+  \qquad
+  \mathbf{S}^{-1}=\frac{1}{27}\begin{bmatrix}9&3\\3&4\end{bmatrix}.
+\]
+Thay vào \eqref{eq:vu-T2} với \(\bar{\mathbf{x}}-\boldsymbol{\mu}_0=[-1,\ 1]'\), ta được
+\[
+  T^2=3\,[-1,\ 1]\,\frac{1}{27}
+  \begin{bmatrix}9&3\\3&4\end{bmatrix}
+  \begin{bmatrix}-1\\1\end{bmatrix}
+  =\frac{3\cdot7}{27}=\frac{7}{9}.
+\]
+Trước khi lấy mẫu và khi \(H_0\) đúng, \(T^2\) có phân phối của
+\[
+  \frac{(3-1)\,2}{3-2}F_{2,3-2}=4F_{2,1}.
+\]
+Bậc tự do ở mẫu số chỉ bằng 1 vì cỡ mẫu rất nhỏ, nên ví dụ này chủ yếu nhằm làm rõ các bước tính.
+
+\paragraph{Ví dụ 5.2 (Kiểm định vectơ trung bình với dữ liệu mồ hôi).}
+Mồ hôi của \(n=20\) phụ nữ khỏe mạnh được phân tích theo ba thành phần, gồm tốc độ tiết mồ hôi \(X_1\), hàm lượng natri \(X_2\) và hàm lượng kali \(X_3\). Dữ liệu được cho trong Bảng~\ref{tab:vu-mo-hoi}. Ta kiểm định
+\[
+  H_0:\boldsymbol{\mu}'=[4,\ 50,\ 10]
+  \qquad\text{so với}\qquad
+  H_1:\boldsymbol{\mu}'\ne[4,\ 50,\ 10]
+\]
+ở mức ý nghĩa \(\alpha=0{,}10\).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dữ liệu mồ hôi của 20 phụ nữ khỏe mạnh}
+  \label{tab:vu-mo-hoi}
+  \smallskip
+  \small
+  \begin{tabular}{@{}rrrr@{\hspace{3em}}rrrr@{}}
+    \toprule
+    Cá thể & \(X_1\) & \(X_2\) & \(X_3\) & Cá thể & \(X_1\) & \(X_2\) & \(X_3\) \\
+    \midrule
+    1  & 3,7 & 48,5 & 9,3  & 11 & 3,9 & 36,9 & 12,7 \\
+    2  & 5,7 & 65,1 & 8,0  & 12 & 4,5 & 58,8 & 12,3 \\
+    3  & 3,8 & 47,2 & 10,9 & 13 & 3,5 & 27,8 & 9,8  \\
+    4  & 3,2 & 53,2 & 12,0 & 14 & 4,5 & 40,2 & 8,4  \\
+    5  & 3,1 & 55,5 & 9,7  & 15 & 1,5 & 13,5 & 10,1 \\
+    6  & 4,6 & 36,1 & 7,9  & 16 & 8,5 & 56,4 & 7,1  \\
+    7  & 2,4 & 24,8 & 14,0 & 17 & 4,5 & 71,6 & 8,2  \\
+    8  & 7,2 & 33,1 & 7,6  & 18 & 6,5 & 52,8 & 10,9 \\
+    9  & 6,7 & 47,4 & 8,5  & 19 & 4,1 & 44,1 & 11,2 \\
+    10 & 5,4 & 54,1 & 11,3 & 20 & 5,5 & 40,9 & 9,4  \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize Nguồn: Bảng 5.1 của giáo trình \cite{johnson-wichern}, dữ liệu do Dr.\ Gerald Bargman cung cấp.}
+\end{table}
+
+Từ dữ liệu, ta tính được
+\[
+  \bar{\mathbf{x}}=\begin{bmatrix}4{,}640\\45{,}400\\9{,}965\end{bmatrix},
+  \qquad
+  \mathbf{S}=\begin{bmatrix}
+    2{,}879&10{,}010&-1{,}810\\
+    10{,}010&199{,}788&-5{,}640\\
+    -1{,}810&-5{,}640&3{,}628
+  \end{bmatrix}
+\]
+và
+\[
+  \mathbf{S}^{-1}=\begin{bmatrix}
+    0{,}586&-0{,}022&0{,}258\\
+    -0{,}022&0{,}006&-0{,}002\\
+    0{,}258&-0{,}002&0{,}402
+  \end{bmatrix}.
+\]
+Độ lệch của trung bình mẫu so với giả thuyết là \(\bar{\mathbf{x}}-\boldsymbol{\mu}_0=[0{,}640,\ -4{,}600,\ -0{,}035]'\). Suy ra
+\[
+  T^2=20\,[0{,}640,\ -4{,}600,\ -0{,}035]
+  \begin{bmatrix}0{,}467\\-0{,}042\\0{,}160\end{bmatrix}
+  =9{,}74,
+\]
+trong khi giá trị tới hạn theo \eqref{eq:vu-T2-reject} là
+\[
+  \frac{(n-1)p}{n-p}F_{p,n-p}(0{,}10)
+  =\frac{19\cdot3}{17}F_{3,17}(0{,}10)
+  =3{,}353\cdot2{,}44=8{,}18.
+\]
+Vì \(9{,}74>8{,}18\), ta bác bỏ \(H_0\) ở mức ý nghĩa \(10\%\). Hình~\ref{fig:vu-mien-bac-bo} biểu diễn vị trí của giá trị quan sát so với miền bác bỏ. Xác suất ý nghĩa (\textit{p}-value) do nhóm tính thêm xấp xỉ \(0{,}065\), nên kết luận này không còn đúng nếu chọn mức \(5\%\).
+
+\begin{figure}[htbp]
+  \centering
+  % Mật độ của (57/17)F_{3,17}: 0.352287 t^{1/2} (1+t/19)^{-10}.
+  \begin{tikzpicture}[x=0.68cm,y=17cm,>=stealth]
+    \fill[red!25] (8.18,0)
+      -- plot[domain=8.18:14,samples=60] (\x,{0.352287*sqrt(\x)*(1+\x/19)^(-10)})
+      -- (14,0) -- cycle;
+    \draw[fami,thick] plot[domain=0:14,samples=160]
+      (\x,{0.352287*sqrt(\x)*(1+\x/19)^(-10)});
+    \draw[->] (0,0) -- (14.8,0) node[right] {\(T^2\)};
+    \draw[->] (0,0) -- (0,0.25);
+    \foreach \t/\lab in {0/0,4/4,8.18/{8,18}}
+      \draw (\t,0) -- (\t,-0.005) node[below,font=\small] {\lab};
+    \draw[red!75!black,dashed] (8.18,0) -- (8.18,0.11);
+    \fill[red!75!black] (9.74,0) circle (2.2pt);
+    \node[red!75!black,font=\small,anchor=north west] at (9.5,-0.005) {\(T^2=9{,}74\)};
+    \node[red!75!black,font=\small,align=center,anchor=south] (rr) at (11.6,0.07)
+      {miền bác bỏ,\\diện tích \(0{,}10\)};
+    \draw[->,red!75!black] (rr.south) -- (10.2,0.012);
+    \node[fami,font=\small,anchor=west] at (3,0.2) {mật độ của \(\frac{57}{17}F_{3,17}\)};
+  \end{tikzpicture}
+  \caption{Phân phối của \(T^2\) khi \(H_0\) đúng và miền bác bỏ mức \(10\%\) trong Ví dụ 5.2.}
+  \label{fig:vu-mien-bac-bo}
+\end{figure}
+
+Việc bác bỏ \(H_0\) cho biết ít nhất một trung bình thành phần, hoặc một tổ hợp nào đó của các trung bình, khác đáng kể so với giá trị giả thuyết. Kiểm định \(T^2\) tự nó chưa chỉ ra thành phần nào gây ra sự khác biệt. Câu hỏi này cần đến các khoảng tin cậy đồng thời, được trình bày ở phần sau của chương.
+
+Kết luận trên dựa vào giả định dữ liệu có phân phối chuẩn nhiều chiều. Theo giáo trình, các đồ thị Q--Q của ba biến đều gần đường thẳng và các biểu đồ phân tán theo từng cặp có dạng gần elip, nên giả định này là hợp lý. Phần kiểm tra chi tiết nằm trong lời giải Bài 5.4.
+
+\paragraph{So sánh với các kiểm định \(t\) riêng lẻ.}
+Để thấy rõ lợi ích của việc phân tích chung, nhóm thực hiện thêm trên cùng dữ liệu ba kiểm định \(t\) hai phía, mỗi kiểm định cho một biến và đều ở mức \(10\%\). Phần tính toán này không có trong giáo trình. Kết quả ở Bảng~\ref{tab:vu-t-rieng} cho thấy không giá trị \(|t_i|\) nào vượt ngưỡng \(t_{19}(0{,}05)=1{,}729\), nghĩa là không trung bình nào bị bác bỏ khi xét riêng. Trong khi đó, kiểm định \(T^2\) ở cùng mức ý nghĩa lại bác bỏ \(H_0\).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kiểm định \(t\) riêng cho từng biến của dữ liệu mồ hôi, mức ý nghĩa \(10\%\) (nhóm tự tính)}
+  \label{tab:vu-t-rieng}
+  \smallskip
+  \small
+  \begin{tabular}{@{}lrrrrl@{}}
+    \toprule
+    Biến & \(\bar{x}_i-\mu_{i0}\) & \(\sqrt{s_{ii}/n}\) & \(t_i\) & \(t_{19}(0{,}05)\) & Kết luận \\
+    \midrule
+    \(X_1\), tốc độ tiết mồ hôi & \(0{,}640\) & \(0{,}379\) & \(1{,}69\) & \(1{,}729\) & Không bác bỏ \\
+    \(X_2\), natri & \(-4{,}600\) & \(3{,}161\) & \(-1{,}46\) & \(1{,}729\) & Không bác bỏ \\
+    \(X_3\), kali & \(-0{,}035\) & \(0{,}426\) & \(-0{,}08\) & \(1{,}729\) & Không bác bỏ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Sự khác biệt này bắt nguồn từ tương quan giữa các biến. Tốc độ tiết mồ hôi và hàm lượng natri có tương quan mẫu dương, \(r_{12}=10{,}010/\sqrt{2{,}879\cdot199{,}788}\approx0{,}42\), nên hai trung bình mẫu có xu hướng cùng cao hơn hoặc cùng thấp hơn trung bình thật. Ở đây, \(\bar{x}_1\) cao hơn còn \(\bar{x}_2\) lại thấp hơn giá trị giả thuyết. Mỗi độ lệch tự nó chưa đủ lớn, nhưng sự kết hợp ngược chiều như vậy khó xảy ra nếu \(H_0\) đúng. Đây chính là tình huống của điểm \(P\) trong Hình~\ref{fig:vu-phan-tich-chung}. Các kiểm định riêng lẻ bỏ qua thông tin về hiệp phương sai nên không nhận ra điều này, còn \(T^2\) sử dụng thông tin đó thông qua \(\mathbf{S}^{-1}\).
+
+\subsection{Tính bất biến của \texorpdfstring{\(T^2\)}{T²}}
+
+Một tính chất quan trọng của \(T^2\) là giá trị của nó không thay đổi khi các biến được đổi đơn vị đo theo phép biến đổi
+\begin{equation}
+  \underset{(p\times1)}{\mathbf{Y}}
+  =\underset{(p\times p)}{\mathbf{C}}\,\underset{(p\times1)}{\mathbf{X}}
+  +\underset{(p\times1)}{\mathbf{d}},
+  \qquad \mathbf{C}\ \text{không suy biến}.
+  \tag{5-9}\label{eq:vu-bien-doi}
+\end{equation}
+Dạng \eqref{eq:vu-bien-doi} bao gồm trường hợp thường gặp là trừ mỗi biến cho một hằng số rồi nhân với một hệ số dương, \(X_i\mapsto a_i(X_i-b_i)\). Đổi nhiệt độ từ thang Fahrenheit sang thang Celsius là một ví dụ, với \(a_i=5/9\) và \(b_i=32\). Phép biến đổi cũng cho phép thay các biến ban đầu bằng những tổ hợp tuyến tính của chúng, miễn là \(\mathbf{C}\) khả nghịch.
+
+Để chứng minh, ta xét các quan sát đã biến đổi \(\mathbf{y}_j=\mathbf{C}\mathbf{x}_j+\mathbf{d}\). Theo tính chất của tổ hợp tuyến tính,
+\[
+  \bar{\mathbf{y}}=\mathbf{C}\bar{\mathbf{x}}+\mathbf{d},
+  \qquad
+  \mathbf{S}_y=\mathbf{C}\mathbf{S}\mathbf{C}',
+  \qquad
+  \boldsymbol{\mu}_Y=\mathbf{C}\boldsymbol{\mu}+\mathbf{d},
+\]
+nên giá trị giả thuyết tương ứng với \(\boldsymbol{\mu}_0\) là \(\boldsymbol{\mu}_{Y,0}=\mathbf{C}\boldsymbol{\mu}_0+\mathbf{d}\). Khi lấy hiệu \(\bar{\mathbf{y}}-\boldsymbol{\mu}_{Y,0}\), vectơ \(\mathbf{d}\) triệt tiêu và còn lại \(\mathbf{C}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\). Do đó
+\begin{align*}
+  T^2_{\mathbf{y}}
+  &=n(\bar{\mathbf{y}}-\boldsymbol{\mu}_{Y,0})'\mathbf{S}_y^{-1}(\bar{\mathbf{y}}-\boldsymbol{\mu}_{Y,0})\\
+  &=n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{C}'(\mathbf{C}\mathbf{S}\mathbf{C}')^{-1}\mathbf{C}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\\
+  &=n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{C}'(\mathbf{C}')^{-1}\mathbf{S}^{-1}\mathbf{C}^{-1}\mathbf{C}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\\
+  &=n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)
+  =T^2_{\mathbf{x}}.
+\end{align*}
+Đẳng thức thứ ba dùng giả thiết \(\mathbf{C}\) khả nghịch để tách nghịch đảo của tích. Vì giá trị tới hạn trong \eqref{eq:vu-T2-reject} chỉ phụ thuộc vào \(n\), \(p\) và \(\alpha\), kết luận của kiểm định cũng không phụ thuộc vào đơn vị đo hay gốc tọa độ được chọn cho các biến. Bài 5.2 ở phần bài tập kiểm tra lại tính chất này bằng số trên dữ liệu của Ví dụ 5.1.
+
+Đến đây, \(T^2\) được xây dựng bằng cách mở rộng thống kê \(t^2\) theo phép tương tự. Mục tiếp theo cho thấy thống kê này còn có thể được suy ra từ một nguyên lý kiểm định tổng quát, đó là phương pháp tỷ số hợp lý.
