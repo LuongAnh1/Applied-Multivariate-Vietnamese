@@ -265,233 +265,332 @@ cho thấy cần kiểm tra hệ thống cấp khí tại lần đo thứ 31, d�
 % BẮT ĐẦU — Nguyễn Bá Đức Huy
 \subsection{Trường hợp 2. Thiết lập miền kiểm soát cho các quan sát tương lai}
 
-Ở trường hợp 1, ta dùng biểu đồ elip và biểu đồ \(T^2\) để kiểm tra xem các quan sát \emph{đã thu thập} có ổn định hay không. Khi đã xác nhận quy trình ổn định, câu hỏi tiếp theo là: dựa trên dữ liệu \(\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n\) này, làm thế nào để đánh giá một hoặc nhiều quan sát \(\mathbf{x}\) sẽ thu được \emph{trong tương lai}?
+Trong Trường hợp 1, mỗi quan sát đều góp phần xác định tâm và độ phân tán
+của mẫu. Khi đánh giá số giờ làm thêm trong giai đoạn tiếp theo, ta chỉ có
+thể dựa vào số liệu của các giai đoạn trước. Do quan sát mới độc lập với
+mẫu ban đầu theo mô hình đang xét, phân phối của khoảng cách đến tâm mẫu
+cũng thay đổi.
 
-Miền mà một quan sát tương lai được kỳ vọng sẽ rơi vào được gọi là \emph{miền dự báo} (\emph{prediction region}), hay miền tiên đoán. Nếu quy trình ổn định, ta coi các quan sát là độc lập và cùng có phân phối \(N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\). Vì miền dự báo có ý nghĩa rộng hơn việc giám sát chất lượng, lý thuyết phân phối cơ bản được phát biểu thành Kết quả 5.6 dưới đây.
+Từ dữ liệu của một quy trình ổn định, ta xây dựng \emph{miền dự báo}
+để chứa một quan sát tương lai với mức bao phủ cho trước.
 
 \subsubsection{Miền dự báo cho một quan sát tương lai}
 
-\subsubsection*{Kết quả 5.6}
-Giả sử \(\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n\) độc lập và có cùng phân phối \(N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\), và \(\mathbf{X}\) là một quan sát tương lai từ cùng phân phối đó, độc lập với \(\mathbf{X}_1, \dots, \mathbf{X}_n\). Khi đó
-\begin{equation*}
-T^2 = \frac{n}{n+1}\,(\mathbf{X} - \bar{\mathbf{X}})'\mathbf{S}^{-1}(\mathbf{X} - \bar{\mathbf{X}})
-\quad \text{có phân phối} \quad \frac{(n-1)p}{n-p}\, F_{p,\,n-p},
-\end{equation*}
-và \emph{ellipsoid dự báo} \(100(1-\alpha)\%\) gồm mọi \(\mathbf{x}\) thỏa mãn
-\begin{equation*}
-(\mathbf{x} - \bar{\mathbf{x}})'\mathbf{S}^{-1}(\mathbf{x} - \bar{\mathbf{x}}) \le \frac{(n^2-1)p}{n(n-p)}\, F_{p,\,n-p}(\alpha).
-\end{equation*}
+Kết quả~5.6 của Johnson và Wichern \cite[tr.~247--248]{johnson-wichern} cho phép xác định miền dự báo cho một quan sát tương lai dựa trên phân phối của thống kê \(T^2\).
 
-\noindent\textit{Chứng minh.}
-Vì \(E(\mathbf{X}) = E(\bar{\mathbf{X}}) = \boldsymbol{\mu}\) nên \(\mathbf{X} - \bar{\mathbf{X}}\) có kỳ vọng \(\mathbf{0}\). Quan sát tương lai \(\mathbf{X}\) độc lập với mẫu ban đầu, do đó độc lập với \(\bar{\mathbf{X}}\), và
-\begin{equation*}
-\operatorname{Cov}(\mathbf{X} - \bar{\mathbf{X}}) = \operatorname{Cov}(\mathbf{X}) + \operatorname{Cov}(\bar{\mathbf{X}}) = \boldsymbol{\Sigma} + \frac{1}{n}\boldsymbol{\Sigma} = \frac{n+1}{n}\,\boldsymbol{\Sigma}.
-\end{equation*}
-\(\mathbf{X} - \bar{\mathbf{X}}\) là tổ hợp tuyến tính của các vectơ chuẩn độc lập, nên theo Kết quả 4.8 của giáo trình,
-\begin{equation*}
-\mathbf{Z} = \sqrt{\frac{n}{n+1}}\,(\mathbf{X} - \bar{\mathbf{X}}) \sim N_p(\mathbf{0}, \boldsymbol{\Sigma}).
-\end{equation*}
-Mặt khác, \((n-1)\mathbf{S}\) có phân phối Wishart \(W_{p,\,n-1}(\boldsymbol{\Sigma})\) và độc lập với cả \(\bar{\mathbf{X}}\) lẫn \(\mathbf{X}\), nên độc lập với \(\mathbf{Z}\). Do đó
-\begin{equation*}
-T^2 = \mathbf{Z}'\mathbf{S}^{-1}\mathbf{Z}
-= \bigl(\text{vectơ chuẩn}\bigr)'
-\left(\frac{\text{ma trận Wishart}}{\text{bậc tự do}}\right)^{-1}
-\bigl(\text{vectơ chuẩn}\bigr),
-\end{equation*}
-trong đó vectơ chuẩn là \(\mathbf{Z} \sim N_p(\mathbf{0},\boldsymbol{\Sigma})\) và ma trận Wishart là \((n-1)\mathbf{S} \sim W_{p,\,n-1}(\boldsymbol{\Sigma})\), với \(n-1\) bậc tự do.
-Đây đúng là cấu trúc của thống kê Hotelling \(T^2\) ở mục 2 (công thức (5-8) của giáo trình). Vì vậy \(T^2 \sim \frac{(n-1)p}{n-p}F_{p,\,n-p}\). Cuối cùng,
-\begin{equation*}
-P\left[\frac{n}{n+1}(\mathbf{X} - \bar{\mathbf{X}})'\mathbf{S}^{-1}(\mathbf{X} - \bar{\mathbf{X}}) \le \frac{(n-1)p}{n-p}F_{p,\,n-p}(\alpha)\right] = 1-\alpha,
-\end{equation*}
-và nhân hai vế của bất đẳng thức với \(\frac{n+1}{n}\) ta được hằng số \(\frac{(n^2-1)p}{n(n-p)}F_{p,\,n-p}(\alpha)\) của ellipsoid.\dauKetThuc
+Giả sử \(\mathbf X_1,\ldots,\mathbf X_n\) và quan sát tương lai \(\mathbf X\) là các vectơ ngẫu nhiên độc lập, cùng có phân phối \(N_p(\boldsymbol\mu,\boldsymbol\Sigma)\).
+Với \(n>p\) và \(\boldsymbol\Sigma\) xác định dương, ma trận hiệp phương sai mẫu \(\mathbf S\) khả nghịch với xác suất 1. Khi đó,
+\[
+  T^2=\frac{n}{n+1}(\mathbf X-\bar{\mathbf X})'\mathbf S^{-1}(\mathbf X-\bar{\mathbf X})\sim\frac{(n-1)p}{n-p}F_{p,\,n-p}.
+\]
+Miền dự báo \(100(1-\alpha)\%\) là một ellipsoid gồm tất cả các vectơ \(\mathbf x\) thỏa mãn bất đẳng thức
+\[
+  (\mathbf x-\bar{\mathbf x})'\mathbf S^{-1}(\mathbf x-\bar{\mathbf x})\leq\frac{(n^2-1)p}{n(n-p)}F_{p,\,n-p}(\alpha).
+\]
 
-\begin{itemize}
-  \item Miền dự báo là một ellipsoid có tâm tại vectơ trung bình mẫu ban đầu \(\bar{\mathbf{x}}\). Giống như miền tin cậy ở mục 4, các trục của nó nằm theo các vectơ riêng của \(\mathbf{S}\).
-  \item Trước khi có quan sát mới, xác suất để \(\mathbf{X}\) rơi vào ellipsoid dự báo bằng \(1-\alpha\).
-  \item So với miền tin cậy (5-18) cho \(\boldsymbol{\mu}\), hệ số ở đây là \(\frac{n+1}{n}\) thay cho \(\frac{1}{n}\). Miền dự báo lớn hơn nhiều, vì nó phải chứa cả độ biến động của chính quan sát mới (phần \(\boldsymbol{\Sigma}\)), chứ không chỉ sai số khi ước lượng \(\boldsymbol{\mu}\) (phần \(\boldsymbol{\Sigma}/n\)). Khi \(n\) tăng, miền tin cậy co về một điểm, còn miền dự báo tiến tới ellipsoid \((\mathbf{x}-\boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu}) \le \chi^2_p(\alpha)\).
-  \item Các quan sát dùng để dựng miền phải là quan sát \emph{ổn định}. Nếu dữ liệu ban đầu còn điểm ngoài kiểm soát, cần loại bỏ (sau khi tìm được nguyên nhân) rồi tính lại \(\bar{\mathbf{x}}\) và \(\mathbf{S}\).
-\end{itemize}
+\noindent\emph{Chứng minh.} Vì \(\mathbf X\) và \(\bar{\mathbf X}\) cùng có kỳ vọng \(\boldsymbol\mu\), ta có
+\[
+  E(\mathbf X-\bar{\mathbf X})=\mathbf 0.
+\]
+Mặt khác, \(\mathbf X\) độc lập với mẫu ban đầu nên cũng độc lập với \(\bar{\mathbf X}\). Do đó,
+\[
+  \begin{aligned}
+    \operatorname{Cov}(\mathbf X-\bar{\mathbf X})
+    &=\operatorname{Cov}(\mathbf X)+\operatorname{Cov}(\bar{\mathbf X})\\
+    &=\boldsymbol\Sigma+\frac{1}{n}\boldsymbol\Sigma\\
+    &=\frac{n+1}{n}\boldsymbol\Sigma.
+  \end{aligned}
+\]
+Theo Kết quả~4.8 về tổ hợp tuyến tính của các vectơ chuẩn độc lập,
+\[
+  \mathbf Z=\sqrt{\frac{n}{n+1}}(\mathbf X-\bar{\mathbf X})\sim N_p(\mathbf 0,\boldsymbol\Sigma).
+\]
+Với mẫu chuẩn, \(\mathbf W=(n-1)\mathbf S\sim W_{p,n-1}(\boldsymbol\Sigma)\)
+độc lập với \(\bar{\mathbf X}\). Vì \(\mathbf X\) độc lập với toàn bộ mẫu ban đầu,
+\(\mathbf W\) độc lập với cặp \((\bar{\mathbf X},\mathbf X)\), do đó cũng độc lập với \(\mathbf Z\). Theo công thức (5-8) ở mục 2, ta có
+\[
+  T^2=\mathbf Z'\mathbf S^{-1}\mathbf Z
+  =\mathbf Z'\left(\frac{\mathbf W}{n-1}\right)^{-1}\mathbf Z
+  \sim\frac{(n-1)p}{n-p}F_{p,n-p}.
+\]
+Lấy phân vị có xác suất đuôi phải bằng \(\alpha\), ta được
+\[
+  P\left[\frac{n}{n+1}(\mathbf X-\bar{\mathbf X})'\mathbf S^{-1}(\mathbf X-\bar{\mathbf X})
+  \leq\frac{(n-1)p}{n-p}F_{p,\,n-p}(\alpha)\right]=1-\alpha.
+\]
+Nhân hai vế của bất đẳng thức với \((n+1)/n\), ta được miền dự báo cần tìm.\dauKetThuc
 
-Từ Kết quả 5.6 ta có hai loại biểu đồ cho các quan sát tương lai: elip kiểm soát (khi \(p=2\)) và biểu đồ \(T^2\) (với \(p\) bất kỳ).
+Ellipsoid dự báo và miền tin cậy (5-18) cho \(\boldsymbol\mu\) có cùng
+tâm \(\bar{\mathbf x}\) và cùng hướng trục. Ở cùng mức xác suất, bình phương
+độ dài mỗi bán trục của miền dự báo gấp \(n+1\) lần giá trị tương ứng của
+miền tin cậy. Sự khác biệt này xuất phát từ biến động của chính quan sát mới
+bên cạnh sai số ước lượng trung bình. Khi \(n\) tăng, miền tin cậy co về
+\(\boldsymbol\mu\), còn miền dự báo tiến tới ellipsoid xác định bởi
+\[
+  (\mathbf x-\boldsymbol\mu)'\boldsymbol\Sigma^{-1}(\mathbf x-\boldsymbol\mu)
+  \leq\chi_p^2(\alpha).
+\]
+
+Mức bao phủ \(1-\alpha\) được tính theo phân phối chung của mẫu ban đầu và
+\emph{một} quan sát mới. Với một mẫu đã cố định, xác suất có điều kiện có
+thể khác mức này. Mức dự báo \(95\%\) cho từng quan sát cũng không bảo đảm
+cả chuỗi quan sát tương lai cùng nằm trong miền với xác suất \(95\%\).
+
+Để xác định miền dự báo, ta cần chọn mẫu đại diện cho quy trình ổn định.
+Khi một điểm vượt giới hạn, cần tìm hiểu nguyên nhân trước khi quyết định
+loại điểm đó và tính lại \(\bar{\mathbf x}\), \(\mathbf S\). Việc loại mọi điểm
+vượt ngưỡng có thể làm giảm phương sai ước lượng và thu hẹp miền dự báo.
 
 \subsubsection{Elip kiểm soát cho các quan sát tương lai}
 
-Với \(p = 2\), elip dự báo 95\% của Kết quả 5.6 gồm mọi \(\mathbf{x}\) thỏa mãn
+Với \(p=2\) và \(\alpha=0{,}05\), miền dự báo trong Kết quả 5.6 là một
+elip. Một quan sát mới \(\mathbf x\) nằm trong elip này khi
 \begin{equation}
 (\mathbf{x} - \bar{\mathbf{x}})'\mathbf{S}^{-1}(\mathbf{x} - \bar{\mathbf{x}}) \le \frac{2(n^2-1)}{n(n-2)}\, F_{2,\,n-2}(0{,}05). \tag{5-34}
 \end{equation}
-Một quan sát tương lai \(\mathbf{x}\) nằm ngoài elip này được coi là \emph{ngoài tầm kiểm soát}.
+Nếu điểm quan sát nằm ngoài elip, ta cần kiểm tra quy trình.
 
 \begin{viduBaoCao}{5.12}
   {Elip kiểm soát cho số giờ làm thêm trong tương lai}
 
-Trong Ví dụ 5.9, ta đã kiểm tra tính ổn định của cặp biến
-\begin{equation*}
-x_1 = \text{giờ làm thêm ra tòa}, \qquad x_2 = \text{giờ làm thêm cho sự kiện bất thường}
-\end{equation*}
-của Sở Cảnh sát Madison (Bảng 5.8), và thấy cặp giá trị của giai đoạn 11 nằm ngoài elip 99\%. Ta loại điểm này và tính lại elip 99\% với 15 quan sát còn lại. Lúc này mọi điểm đều nằm trong tầm kiểm soát, nên 15 quan sát này có thể dùng để dựng miền dự báo 95\% (5-34) cho các cặp giá trị trong tương lai.
+Từ số giờ làm thêm để ra tòa \(X_1\) và để xử lý sự kiện bất thường \(X_2\)
+tại Sở Cảnh sát Madison, ta cần xây dựng elip dự báo cho giai đoạn tiếp theo
+\cite[Ví dụ~5.12, tr.~248--249]{johnson-wichern}.
 
-Giáo trình chỉ vẽ elip mà không ghi các số liệu trung gian. Nhóm tính lại từ Bảng 5.8 (đã bỏ giai đoạn 11), với \(n = 15\), \(p = 2\):
-\begin{equation*}
-\bar{\mathbf{x}} = \begin{bmatrix} 3\,586 \\ 1\,222 \end{bmatrix}, \qquad
-\mathbf{S} = \begin{bmatrix} 380\,546 & 46\,685 \\ 46\,685 & 371\,082 \end{bmatrix}.
-\end{equation*}
-Với \(F_{2,\,13}(0{,}05) = 3{,}806\), hằng số ở vế phải của (5-34) là
-\begin{equation*}
-c^2 = \frac{2(15^2-1)}{15(15-2)}\,F_{2,\,13}(0{,}05) = \frac{448}{195}(3{,}806) = 8{,}74.
-\end{equation*}
-Vậy elip kiểm soát 95\% cho các cặp giá trị tương lai là
-\begin{equation*}
-\bigl[\,x_1 - 3\,586;\ x_2 - 1\,222\,\bigr]\,
-\begin{bmatrix} 380\,546 & 46\,685 \\ 46\,685 & 371\,082 \end{bmatrix}^{-1}
-\begin{bmatrix} x_1 - 3\,586 \\ x_2 - 1\,222 \end{bmatrix} \le 8{,}74.
-\end{equation*}
+Trước hết, ta kiểm tra lại tính ổn định của mẫu. Ở Ví dụ~5.9, các cuộc
+biểu tình trong giai đoạn 11 khiến số giờ xử lý sự kiện tăng đột biến.
+Vì giai đoạn này không đại diện cho hoạt động thường lệ, ta loại cặp số
+giờ tương ứng. Từ 15 cặp còn lại trong Bảng~5.8 của giáo trình
+\cite[tr.~240]{johnson-wichern}, nhóm tính được
+\[
+  \bar{\mathbf x}\approx\begin{bmatrix}3\,585{,}93\\1\,221{,}93\end{bmatrix},
+  \qquad
+  \mathbf S\approx\begin{bmatrix}
+    380\,545{,}64 & 46\,684{,}78\\
+    46\,684{,}78 & 371\,081{,}64
+  \end{bmatrix}.
+\]
+Giữ nguyên số thứ tự các giai đoạn, ta tính lại \(T_j^2\) theo (5-33).
+Giá trị lớn nhất ứng với giai đoạn 12, khi \(\mathbf x_{12}'=[5\,217\,;\,1\,658]\).
+Vì \(T_{12}^2\approx7{,}14<\chi^2_2(0{,}01)\approx9{,}21\), cả 15 điểm đều nằm
+trong elip kiểm soát \(99\%\) của Trường hợp 1.
 
-Các trị riêng và vectơ riêng chuẩn hóa của \(\mathbf{S}\) là
-\begin{equation*}
-\lambda_1 = 422\,738, \quad \mathbf{e}_1' = [0{,}742;\ 0{,}671]; \qquad
-\lambda_2 = 328\,890, \quad \mathbf{e}_2' = [-0{,}671;\ 0{,}742].
-\end{equation*}
-Từ tâm \(\bar{\mathbf{x}}\), các bán trục dài \(\sqrt{\lambda_i}\,c\), tức là
-\begin{equation*}
-\sqrt{422\,738}\,\sqrt{8{,}74} \approx 1\,923 \text{ giờ theo hướng } \mathbf{e}_1,
-\quad
-\sqrt{328\,890}\,\sqrt{8{,}74} \approx 1\,696 \text{ giờ theo hướng } \mathbf{e}_2.
-\end{equation*}
-Hai biến chỉ tương quan yếu, với hệ số tương quan mẫu
-\begin{equation*}
-r_{12} = \frac{46\,685}{\sqrt{380\,546 \times 371\,082}} \approx 0{,}12,
-\end{equation*}
-và có phương sai xấp xỉ nhau, nên elip gần như tròn. Điều này khác với elip tin cậy trong Ví dụ 5.3, vốn bị kéo dài mạnh vì hai biến tương quan cao.
-
-Thay lần lượt 15 quan sát vào vế trái của (5-34), giá trị lớn nhất là \(7{,}14\) (giai đoạn 12, \(\mathbf{x}' = [5\,217;\ 1\,658]\)), vẫn nhỏ hơn \(8{,}74\). Như vậy cả 15 quan sát ổn định đều nằm trong elip, như trong Hình~\ref{fig:elip-du-bao-5-12}.
+Dựa trên 15 quan sát này, ta xây dựng elip dự báo \(95\%\) cho một giai đoạn
+mới. Với \(n=15\), \(p=2\) và \(F_{2,13}(0{,}05)\approx3{,}805565\), vế phải
+của (5-34) bằng
+\[
+  c^2=\frac{2(15^2-1)}{15(15-2)}F_{2,13}(0{,}05)
+     =\frac{448}{195}F_{2,13}(0{,}05)\approx8{,}74304.
+\]
+Đặt \(\mathbf d=\mathbf x-\bar{\mathbf x}\) với \(\mathbf x\) là cặp số giờ mới.
+Elip dự báo \(95\%\) gồm các điểm thỏa mãn \(\mathbf d'\mathbf S^{-1}\mathbf d\leq c^2\).
+Để xác định hướng và độ dài các trục, ta phân tích ma trận \(\mathbf S\)
+theo các trị riêng và vectơ riêng. Sử dụng số liệu chưa làm tròn, ta được
+\[
+  \begin{aligned}
+    \lambda_1&\approx422\,737{,}63, &\mathbf e_1'&\approx[0{,}742\,;\,0{,}671],\\
+    \lambda_2&\approx328\,889{,}65, &\mathbf e_2'&\approx[-0{,}671\,;\,0{,}742].
+  \end{aligned}
+\]
+Độ dài các bán trục theo hướng \(\mathbf e_1\) và \(\mathbf e_2\) lần lượt là
+\[
+  c\sqrt{\lambda_1}\approx1\,922{,}50\ \text{giờ},\qquad
+  c\sqrt{\lambda_2}\approx1\,695{,}73\ \text{giờ}.
+\]
+Hai phương sai gần bằng nhau và hệ số tương quan mẫu
+\(r_{12}=s_{12}/\sqrt{s_{11}s_{22}}\approx0{,}124\) khá nhỏ nên elip ở
+Hình~\ref{fig:elip-du-bao-5-12} gần tròn. Trong Ví dụ~5.3, tương quan giữa
+hai biến mạnh hơn nên elip tin cậy kéo dài rõ rệt theo trục lớn.
 
 \begin{figure}[htbp]
 \centering
-\resizebox{0.62\linewidth}{!}{\input{assets/fig5-12-elip-du-bao.tex}}
-\caption{Elip kiểm soát 95\% cho các cặp (giờ ra tòa, giờ sự kiện bất thường) trong tương lai, cùng với 15 quan sát ổn định ban đầu. Dấu \(+\) là tâm \(\bar{\mathbf{x}}\).}
+  \input{assets/fig5-12-elip-du-bao}
+  \caption{Elip dự báo \(95\%\) và 15 cặp số giờ làm thêm tại Madison,
+  vẽ lại theo Hình~5.12 của giáo trình \cite[tr.~249]{johnson-wichern}.
+  Dấu \(+\) chỉ tâm mẫu. Điểm xa tâm nhất theo khoảng cách \mbox{Mahalanobis}
+  ứng với giai đoạn 12.}
 \label{fig:elip-du-bao-5-12}
 \end{figure}
 
-Mỗi khi có số liệu của một giai đoạn mới, ta đặt điểm \((x_1, x_2)\) lên Hình~\ref{fig:elip-du-bao-5-12}. Điểm nằm trong elip được coi là ổn định, tức trong tầm kiểm soát. Điểm nằm ngoài elip là dấu hiệu có thể đã mất kiểm soát, hay có biến động do \emph{nguyên nhân đặc biệt}, và cần được kiểm tra.
+Cả 15 điểm cũ cũng nằm trong elip dự báo vì \(7{,}14<8{,}74\). Hai ngưỡng
+trong ví dụ phục vụ hai mục đích khác nhau. Ta dùng ngưỡng \(9{,}21\) để
+kiểm tra mẫu đã quan sát ở mức \(99\%\). Khi có số liệu của một giai đoạn
+mới, ta so sánh bình phương khoảng cách Mahalanobis đến tâm mẫu với ngưỡng
+\(8{,}74\) ở mức \(95\%\). Nếu giá trị này vượt ngưỡng, cần tìm hiểu nguyên nhân.
 \end{viduBaoCao}
 
-\subsubsection{Biểu đồ \texorpdfstring{\(T^2\)}{T2} cho các quan sát tương lai}
+\subsubsection{Biểu đồ \texorpdfstring{\(T^2\)}{T²} cho các quan sát tương lai}
 
-Elip kiểm soát chỉ vẽ được khi \(p = 2\) và không cho thấy thứ tự thời gian của các quan sát. Với \(p\) bất kỳ, ta dùng biểu đồ \(T^2\): với mỗi quan sát mới \(\mathbf{x}\), tính
+Với mỗi quan sát mới \(\mathbf x\) gồm \(p\) đặc trưng, ta tính thống kê
 \begin{equation*}
-T^2 = \frac{n}{n+1}\,(\mathbf{x} - \bar{\mathbf{x}})'\mathbf{S}^{-1}(\mathbf{x} - \bar{\mathbf{x}})
+T^2 = \frac{n}{n+1}\,(\mathbf{x} - \bar{\mathbf{x}})'\mathbf{S}^{-1}(\mathbf{x} - \bar{\mathbf{x}}).
 \end{equation*}
-và vẽ các giá trị này theo thứ tự thời gian.
-
-Hai giới hạn kiểm soát của biểu đồ \(T^2\) là
+Ta biểu diễn các giá trị \(T^2\) theo thứ tự thời gian. Theo Kết quả 5.6,
+các giới hạn kiểm soát ở mức \(95\%\) là
 \begin{equation*}
 \mathrm{LCL} = 0, \qquad \mathrm{UCL} = \frac{(n-1)p}{n-p}\, F_{p,\,n-p}(0{,}05).
 \end{equation*}
 
-Vì hệ số \(\frac{n}{n+1}\) đã được đưa vào \(T^2\), giới hạn trên chính là phân vị của phân phối trong Kết quả 5.6. Một điểm nằm trên UCL tương đương với điểm nằm ngoài ellipsoid dự báo. Nó cho thấy có thể có biến động do nguyên nhân đặc biệt, và quá trình cần được kiểm tra để quyết định có phải hành động khắc phục ngay hay không. Với dữ liệu Ví dụ 5.12, \(\mathrm{UCL} = \frac{14 \cdot 2}{13}(3.806) = 8.20\).
+Vì \(T^2\) đã bao gồm hệ số \(n/(n+1)\), một điểm vượt UCL khi và chỉ khi
+quan sát tương ứng nằm ngoài ellipsoid dự báo. Với dữ liệu Ví dụ~5.12,
+\[
+  \mathrm{UCL}=\frac{14\cdot2}{13}F_{2,13}(0{,}05)
+  =\frac{15}{16}c^2\approx8{,}20.
+\]
+So sánh \(T^2\) với \(8{,}20\) tương đương với so sánh bình phương khoảng cách
+Mahalanobis với \(8{,}74\).
 
 \subsection{Biểu đồ kiểm soát dựa trên trung bình mẫu con}
 
-\subsubsection{Thiết lập}
+\subsubsection{Phân phối của độ lệch giữa trung bình mẫu con và trung bình chung}
 
-Đến đây, mỗi thời điểm ta chỉ lấy một quan sát. Trong nhiều quy trình, mỗi lần lấy mẫu người ta chọn đồng thời \(m > 1\) đơn vị, gọi là một \emph{mẫu con} (\emph{subsample}). Giả sử có \(n\) mẫu con, mỗi mẫu con gồm \(m\) vectơ quan sát độc lập có phân phối \(N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\). Từ mẫu con thứ \(j\) ta tính vectơ trung bình \(\bar{\mathbf{X}}_j\) và ma trận hiệp phương sai mẫu \(\mathbf{S}_j\), \(j = 1, \dots, n\). Vì tổng thể có phân phối chuẩn nên \(\bar{\mathbf{X}}_j\) và \(\mathbf{S}_j\) độc lập. Đặt
-\begin{equation*}
-\overline{\bar{\mathbf{X}}} = \frac{1}{n}\sum_{j=1}^{n}\bar{\mathbf{X}}_j
-\end{equation*}
-là trung bình chung của các trung bình mẫu con.
+Trong hai trường hợp trên, tại mỗi thời điểm ta chỉ ghi nhận một vectơ
+quan sát. Nếu chọn đồng thời \(m\geq2\) đơn vị tại mỗi thời điểm, ta có thể
+theo dõi trung bình của từng nhóm đơn vị, gọi là \emph{trung bình mẫu con}.
+Giả sử có \(n\geq2\) mẫu con và toàn bộ \(nm\) vectơ quan sát
+độc lập, cùng có phân phối \(N_p(\boldsymbol\mu,\boldsymbol\Sigma)\), với
+\(\boldsymbol\Sigma\) xác định dương. Đặt \(\nu=n(m-1)\) và giả sử
+\(\nu\geq p\) để ma trận hiệp phương sai gộp khả nghịch với xác suất 1.
 
-Mỗi \(\bar{\mathbf{X}}_j\) có phân phối \(N_p(\boldsymbol{\mu}, \frac{1}{m}\boldsymbol{\Sigma})\). Viết
-\(\bar{\mathbf{X}}_j - \overline{\bar{\mathbf{X}}} = \bigl(1 - \frac{1}{n}\bigr)\bar{\mathbf{X}}_j - \frac{1}{n}\sum_{k \ne j}\bar{\mathbf{X}}_k\),
-ta thấy vectơ này có phân phối chuẩn với kỳ vọng \(\mathbf{0}\) và
+Gọi \(\bar{\mathbf X}_j\) và \(\mathbf S_j\) lần lượt là vectơ trung bình
+và ma trận hiệp phương sai của mẫu con thứ \(j\). Theo giả thiết chuẩn,
+hai đại lượng này độc lập. Vì các mẫu con có cùng kích thước, vectơ trung bình
+chung của toàn bộ \(nm\) quan sát là
+\[
+  \overline{\bar{\mathbf X}}=\frac1n\sum_{j=1}^{n}\bar{\mathbf X}_j.
+\]
+
+Để đánh giá mức độ biến động giữa các mẫu con, ta xét độ lệch của từng
+trung bình mẫu con so với trung bình chung. Mỗi \(\bar{\mathbf X}_j\) có
+phân phối \(N_p(\boldsymbol\mu,\boldsymbol\Sigma/m)\). Từ đẳng thức
+\[
+  \bar{\mathbf X}_j-\overline{\bar{\mathbf X}}
+  =\left(1-\frac1n\right)\bar{\mathbf X}_j
+    -\frac1n\sum_{k\ne j}\bar{\mathbf X}_k,
+\]
+ta thấy hiệu này có phân phối chuẩn với kỳ vọng \(\mathbf 0\). Do các mẫu con độc lập,
 \begin{equation*}
 \operatorname{Cov}(\bar{\mathbf{X}}_j - \overline{\bar{\mathbf{X}}})
-= \Bigl(1 - \frac{1}{n}\Bigr)^2 \operatorname{Cov}(\bar{\mathbf{X}}_j) + \frac{n-1}{n^2}\operatorname{Cov}(\bar{\mathbf{X}}_1)
-= \Bigl[\frac{(n-1)^2}{n^2} + \frac{n-1}{n^2}\Bigr]\frac{1}{m}\boldsymbol{\Sigma}
+= \left[\left(1-\frac1n\right)^2+\frac{n-1}{n^2}\right]\frac{\boldsymbol\Sigma}{m}
 = \frac{n-1}{nm}\,\boldsymbol{\Sigma}.
 \end{equation*}
 
-Các ma trận \(\mathbf{S}_1, \dots, \mathbf{S}_n\) đều ước lượng cùng một \(\boldsymbol{\Sigma}\), nên ta gộp chúng thành
+Do các mẫu con có cùng kích thước và cùng được lấy từ một tổng thể,
+ta ước lượng \(\boldsymbol\Sigma\) bằng cách lấy trung bình các ma trận
+hiệp phương sai mẫu
 \begin{equation*}
 \mathbf{S} = \frac{1}{n}(\mathbf{S}_1 + \mathbf{S}_2 + \dots + \mathbf{S}_n).
 \end{equation*}
-Đây là ước lượng gộp \(\mathbf{S}_{\text{pooled}}\) sẽ gặp lại ở Chương 6 của giáo trình. Mỗi \((m-1)\mathbf{S}_j\) có phân phối \(W_{p,\,m-1}(\boldsymbol{\Sigma})\) và các \(\mathbf{S}_j\) độc lập với nhau, nên
+Đây là ước lượng gộp \(\mathbf S_{\mathrm{pooled}}\) được trình bày ở mục 6.4
+của giáo trình. Vì các ma trận \((m-1)\mathbf S_j\) độc lập và cùng có phân phối
+\(W_{p,m-1}(\boldsymbol\Sigma)\), ta có
 \begin{equation*}
-(nm - n)\mathbf{S} = \sum_{j=1}^{n}(m-1)\mathbf{S}_j \sim W_{p,\,nm-n}(\boldsymbol{\Sigma}),
+\nu\mathbf S=\sum_{j=1}^n(m-1)\mathbf S_j\sim W_{p,\nu}(\boldsymbol\Sigma).
 \end{equation*}
-và \((nm-n)\mathbf{S}\) độc lập với mọi \(\bar{\mathbf{X}}_j\), do đó độc lập với \(\overline{\bar{\mathbf{X}}}\). Điểm đáng chú ý là \(\boldsymbol{\Sigma}\) được ước lượng từ độ biến động \emph{bên trong} từng mẫu con, và nhờ gộp lại, ước lượng có số bậc tự do lớn là \(nm - n\).
+Ước lượng gộp phản ánh biến động bên trong từng mẫu con. Mỗi mẫu con đóng
+góp \(m-1\) bậc tự do, nên tổng số bậc tự do là \(\nu=n(m-1)\).
+Ma trận \(\nu\mathbf S\) độc lập với toàn bộ các trung bình mẫu con, do đó
+độc lập với hiệu \(\bar{\mathbf X}_j-\overline{\bar{\mathbf X}}\).
 
-Lập luận như ở Kết quả 5.6, với vectơ chuẩn \(\sqrt{\frac{nm}{n-1}}(\bar{\mathbf{X}}_j - \overline{\bar{\mathbf{X}}}) \sim N_p(\mathbf{0}, \boldsymbol{\Sigma})\) và ma trận Wishart có \(nm-n\) bậc tự do, ta được
+Nhân hiệu này với \(\sqrt{nm/(n-1)}\), ta thu được một vectơ có phân phối
+\(N_p(\mathbf 0,\boldsymbol\Sigma)\). Theo lập luận trong chứng minh Kết quả 5.6,
+ta thu được phân phối của thống kê \(T^2\) \cite[tr.~250]{johnson-wichern}.
 \begin{equation}
-T^2 = \frac{nm}{n-1}\,(\bar{\mathbf{X}}_j - \overline{\bar{\mathbf{X}}})'\mathbf{S}^{-1}(\bar{\mathbf{X}}_j - \overline{\bar{\mathbf{X}}})
-\quad \text{có phân phối} \quad
-\frac{(nm-n)p}{nm-n-p+1}\, F_{p,\,nm-n-p+1}. \tag{5-35}
+T^2 = \frac{nm}{n-1}(\bar{\mathbf X}_j-\overline{\bar{\mathbf X}})'
+\mathbf S^{-1}(\bar{\mathbf X}_j-\overline{\bar{\mathbf X}})
+\sim \frac{\nu p}{\nu-p+1} F_{p,\,\nu-p+1}. \tag{5-35}
 \end{equation}
 
 \subsubsection{Biểu đồ elip cho các trung bình mẫu con}
 
-Tương tự trường hợp quan sát riêng lẻ, với \(p = 2\) đặc trưng, biểu đồ elip 95\% cho các trung bình mẫu con gồm mọi \(\bar{\mathbf{x}}_j\) thỏa mãn
+Với \(p=2\), ta nhân phân vị trong (5-35) với \((n-1)/(nm)\) để thu được
+elip kiểm soát \(95\%\) \cite[công thức (5-36), tr.~250]{johnson-wichern}.
 \begin{equation}
-(\bar{\mathbf{x}}_j - \overline{\bar{\mathbf{x}}})'\mathbf{S}^{-1}(\bar{\mathbf{x}}_j - \overline{\bar{\mathbf{x}}}) \le \frac{2(n-1)(m-1)}{m(nm-n-1)}\, F_{2,\,nm-n-1}(0{,}05). \tag{5-36}
+(\bar{\mathbf x}_j-\overline{\bar{\mathbf x}})'\mathbf S^{-1}
+(\bar{\mathbf x}_j-\overline{\bar{\mathbf x}})
+\leq \frac{2(n-1)(m-1)}{m(\nu-1)}F_{2,\,\nu-1}(0{,}05). \tag{5-36}
 \end{equation}
-Hằng số này có được bằng cách nhân phân vị trong (5-35) với \(\frac{n-1}{nm}\). Trong thực hành, vế phải thường được xấp xỉ bằng \(\chi^2_2(0{,}05)/m\). Thật vậy, khi \(n\) lớn thì \(\frac{n-1}{n} \approx 1\), \(\frac{m-1}{nm-n-1} \approx \frac{1}{n}\) và \(2F_{2,\,\nu}(0{,}05) \to \chi^2_2(0{,}05)\) khi \(\nu \to \infty\).
+Khi \(n\) lớn, \((n-1)(m-1)/(\nu-1)\) gần bằng \(1\) và
+\(2F_{2,\nu-1}(0{,}05)\) tiến tới \(\chi^2_2(0{,}05)\). Do đó ta có thể xấp xỉ
+vế phải bằng \(\chi^2_2(0{,}05)/m\). Nếu một điểm nằm ngoài elip, cần kiểm tra
+các chỉ tiêu chất lượng của mẫu con tương ứng.
 
-Các mẫu con ứng với những điểm nằm ngoài elip kiểm soát cần được kiểm tra cẩn thận, vì có thể đặc tính của các đặc trưng chất lượng đã thay đổi.
+\subsubsection{Biểu đồ \texorpdfstring{\(T^2\)}{T²} cho các trung bình mẫu con}
 
-\subsubsection{Biểu đồ \texorpdfstring{\(T^2\)}{T2} cho các trung bình mẫu con}
-
-Với \(p\) đặc trưng bất kỳ, ta vẽ theo thứ tự \(j = 1, 2, \dots, n\) các giá trị
-\begin{equation*}
-T_j^2 = m\,(\bar{\mathbf{x}}_j - \overline{\bar{\mathbf{x}}})'\mathbf{S}^{-1}(\bar{\mathbf{x}}_j - \overline{\bar{\mathbf{x}}}),
-\end{equation*}
-với giới hạn kiểm soát trên
-\begin{equation*}
-\mathrm{UCL} = \frac{(n-1)(m-1)p}{nm-n-p+1}\, F_{p,\,nm-n-p+1}(0{,}05).
-\end{equation*}
-Ở đây \(T_j^2\) chỉ dùng hệ số \(m\), còn phần \(\frac{n-1}{n}\) được chuyển sang UCL. Khi \(n\) lớn, UCL thường được xấp xỉ bằng \(\chi^2_p(0{,}05)\). Các giá trị \(T_j^2\) vượt UCL ứng với biến động do nguyên nhân đặc biệt hoặc khả năng mất kiểm soát, và cần được kiểm tra.
+Với \(p\) đặc trưng, ta vẽ theo thứ tự \(j=1,\ldots,n\) các giá trị
+\[
+  T_j^2=m(\bar{\mathbf x}_j-\overline{\bar{\mathbf x}})'\mathbf S^{-1}
+             (\bar{\mathbf x}_j-\overline{\bar{\mathbf x}}).
+\]
+Gọi \(C=\dfrac{\nu p}{\nu-p+1}F_{p,\,\nu-p+1}(0{,}05)\) là phân vị \(95\%\)
+của thống kê trong (5-35). Thống kê này bằng \(\frac{n}{n-1}T_j^2\), nên
+\[
+  \frac{n}{n-1}T_j^2\leq C
+  \iff T_j^2\leq\frac{n-1}{n}C
+  =\underbrace{\frac{(n-1)(m-1)p}{\nu-p+1}F_{p,\,\nu-p+1}(0{,}05)}_{\mathrm{UCL}}.
+\]
+Khi \(n\) lớn và \(p\) cố định, \(\mathrm{UCL}\approx\chi^2_p(0{,}05)\).
+Nếu \(T_j^2\) vượt UCL, cần kiểm tra xem có nguyên nhân đặc biệt nào tác động
+đến mẫu con thứ \(j\) hay không.
 
 \subsubsection{Miền kiểm soát cho các trung bình mẫu con tương lai}
 
-Khi dữ liệu từ \(n\) mẫu con đã được xác nhận là ổn định, ta có thể dùng chúng để đặt giới hạn kiểm soát cho các trung bình mẫu con (cũng gồm \(m\) đơn vị) sẽ quan sát trong tương lai. Đây là phiên bản mẫu con của Kết quả 5.6.
+Sau khi kiểm tra tính ổn định của \(n\) mẫu con ban đầu, ta dùng trung bình
+chung và ma trận hiệp phương sai gộp để đánh giá một mẫu con mới gồm \(m\)
+đơn vị. Giả sử các quan sát mới độc lập với nhau, cùng phân phối với các
+quan sát ban đầu và độc lập với toàn bộ mẫu ban đầu.
 
-Gọi \(\bar{\mathbf{X}}\) là trung bình của một mẫu con tương lai. \(\bar{\mathbf{X}}\) độc lập với các mẫu con ban đầu, nên \(\bar{\mathbf{X}} - \overline{\bar{\mathbf{X}}}\) có phân phối chuẩn với kỳ vọng \(\mathbf{0}\) và
+Gọi \(\bar{\mathbf X}\) là trung bình của mẫu con mới. Khi đó
+\(\bar{\mathbf X}-\overline{\bar{\mathbf X}}\) có phân phối chuẩn với kỳ vọng
+\(\mathbf 0\) và ma trận hiệp phương sai
 \begin{equation*}
 \operatorname{Cov}(\bar{\mathbf{X}} - \overline{\bar{\mathbf{X}}})
 = \operatorname{Cov}(\bar{\mathbf{X}}) + \frac{1}{n}\operatorname{Cov}(\bar{\mathbf{X}}_1)
 = \frac{1}{m}\boldsymbol{\Sigma} + \frac{1}{nm}\boldsymbol{\Sigma}
 = \frac{n+1}{nm}\,\boldsymbol{\Sigma}.
 \end{equation*}
-Do đó
-\begin{equation*}
-\frac{nm}{n+1}\,(\bar{\mathbf{X}} - \overline{\bar{\mathbf{X}}})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \overline{\bar{\mathbf{X}}})
-\quad \text{có phân phối} \quad
-\frac{(nm-n)p}{nm-n-p+1}\, F_{p,\,nm-n-p+1}.
-\end{equation*}
-So với (5-35), chỉ có hệ số \(n-1\) được thay bằng \(n+1\). Lý do giống như ở Kết quả 5.6: trung bình mẫu con tương lai không tham gia vào \(\overline{\bar{\mathbf{X}}}\), nên phương sai của hiệu lớn hơn.
-
-Với \(p = 2\), elip kiểm soát cho trung bình mẫu con tương lai gồm mọi \(\bar{\mathbf{x}}\) thỏa mãn
+Mẫu con mới không được dùng để tính trung bình chung. Vì vậy, hệ số
+\((n-1)/(nm)\) trong ma trận hiệp phương sai của hiệu tăng thành
+\((n+1)/(nm)\). Áp dụng lại lập luận dẫn đến (5-35), ta có
+\[
+  \frac{nm}{n+1}(\bar{\mathbf X}-\overline{\bar{\mathbf X}})'\mathbf S^{-1}
+  (\bar{\mathbf X}-\overline{\bar{\mathbf X}})
+  \sim\frac{\nu p}{\nu-p+1}F_{p,\,\nu-p+1}.
+\]
+Với \(p=2\), từ phân phối trên ta suy ra điều kiện để trung bình mẫu con
+mới nằm trong elip dự báo \(95\%\) \cite[tr.~251]{johnson-wichern}.
 \begin{equation}
-(\bar{\mathbf{x}} - \overline{\bar{\mathbf{x}}})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \overline{\bar{\mathbf{x}}}) \le \frac{2(n+1)(m-1)}{m(nm-n-1)}\, F_{2,\,nm-n-1}(0{,}05), \tag{5-37}
+(\bar{\mathbf x}-\overline{\bar{\mathbf x}})'\mathbf S^{-1}
+(\bar{\mathbf x}-\overline{\bar{\mathbf x}})
+\leq\frac{2(n+1)(m-1)}{m(\nu-1)} F_{2,\,\nu-1}(0{,}05). \tag{5-37}
 \end{equation}
-trong đó vế phải cũng thường được xấp xỉ bằng \(\chi^2_2(0{,}05)/m\).
+Khi \(n\) lớn, vế phải xấp xỉ \(\chi^2_2(0{,}05)/m\).
 
-Đưa hệ số \(\frac{n}{n+1}\) vào giới hạn kiểm soát, ta vẽ theo thứ tự thời gian
-\begin{equation*}
-T^2 = m\,(\bar{\mathbf{x}} - \overline{\bar{\mathbf{x}}})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \overline{\bar{\mathbf{x}}}),
-\qquad
-\mathrm{UCL} = \frac{(n+1)(m-1)p}{nm-n-p+1}\, F_{p,\,nm-n-p+1}(0{,}05),
-\end{equation*}
-và UCL cũng thường được xấp xỉ bằng \(\chi^2_p(0{,}05)\) khi \(n\) lớn.
+Khi theo dõi \(p\) đặc trưng theo thời gian, với mỗi mẫu con mới ta tính
+\[
+  T^2=m(\bar{\mathbf x}-\overline{\bar{\mathbf x}})'\mathbf S^{-1}
+  (\bar{\mathbf x}-\overline{\bar{\mathbf x}}).
+\]
+Dùng cùng phân vị \(C\) như ở trên, ta được
+\[
+  \frac{n}{n+1}T^2\leq C
+  \iff T^2\leq\frac{n+1}{n}C
+  =\underbrace{\frac{(n+1)(m-1)p}{\nu-p+1}F_{p,\,\nu-p+1}(0{,}05)}_{\mathrm{UCL}}.
+\]
+Khi \(n\) lớn và \(p\) cố định, \(\mathrm{UCL}\approx\chi^2_p(0{,}05)\).
 
-\subsubsection{Tóm tắt}
+\newpage
+\subsubsection{So sánh các giới hạn kiểm soát trên}
 
-Bảng~\ref{tab:tom-tat-5-6} tóm tắt các giới hạn kiểm soát 95\% của biểu đồ \(T^2\) trong trường hợp 2 và trong phần mẫu con.
+Bảng~\ref{tab:tom-tat-5-6} tổng hợp các giới hạn trên ở mức \(95\%\).
+Với \(\nu=n(m-1)\), giới hạn cho trung bình mẫu con mới gấp \((n+1)/(n-1)\)
+lần giới hạn cho trung bình mẫu con đã quan sát.
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
 \caption{Giới hạn kiểm soát trên của các biểu đồ \(T^2\) (mức 95\%)}
 \label{tab:tom-tat-5-6}
-\renewcommand{\arraystretch}{1.6}
+\renewcommand{\arraystretch}{1.3}
 \small
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -502,13 +601,17 @@ Quan sát riêng lẻ tương lai &
 \(\frac{(n-1)p}{n-p}F_{p,\,n-p}(0{,}05)\) \\
 Mẫu con đã quan sát &
 \(m(\bar{\mathbf{x}}_j-\overline{\bar{\mathbf{x}}})'\mathbf{S}^{-1}(\bar{\mathbf{x}}_j-\overline{\bar{\mathbf{x}}})\) &
-\(\frac{(n-1)(m-1)p}{nm-n-p+1}F_{p,\,nm-n-p+1}(0{,}05)\) \\
+\(\frac{(n-1)(m-1)p}{\nu-p+1}F_{p,\,\nu-p+1}(0{,}05)\) \\
 Mẫu con tương lai &
 \(m(\bar{\mathbf{x}}-\overline{\bar{\mathbf{x}}})'\mathbf{S}^{-1}(\bar{\mathbf{x}}-\overline{\bar{\mathbf{x}}})\) &
-\(\frac{(n+1)(m-1)p}{nm-n-p+1}F_{p,\,nm-n-p+1}(0{,}05)\) \\
+\(\frac{(n+1)(m-1)p}{\nu-p+1}F_{p,\,\nu-p+1}(0{,}05)\) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Dù dùng loại biểu đồ nào, một điểm nằm ngoài elip dự báo hoặc vượt UCL đều cho thấy các đặc trưng chất lượng hiện tại đã khác so với quá trình ổn định trước đó. Sự thay đổi này có thể tốt hoặc xấu, nhưng hầu như luôn đáng được tìm hiểu nguyên nhân một cách cẩn thận.
+Sự khác biệt giữa các giới hạn trong bảng cho thấy cần xác định rõ đơn vị
+quan sát và vai trò của mẫu ban đầu trước khi chọn biểu đồ. Một điểm vượt
+giới hạn kiểm soát là dấu hiệu cho thấy quy trình có thể đã thay đổi.
+Ngay cả khi quy trình ổn định, biểu đồ vẫn có thể phát cảnh báo giả.
+Vì vậy, cần tìm hiểu nguyên nhân trước khi quyết định điều chỉnh quy trình.
 % KẾT THÚC — Nguyễn Bá Đức Huy
