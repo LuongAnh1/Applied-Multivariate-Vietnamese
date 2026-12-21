@@ -8,6 +8,7 @@
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric}
 \usepackage{fancyhdr,titlesec}
+\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={\DeTai},pdfauthor={Nhóm \Nhom}}
 
@@ -21,9 +22,9 @@
 \fancyhf{}
 \fancyhead[L]{\HocPhan}
 \fancyhead[R]{Nhóm \Nhom}
-\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\thepage}
 \renewcommand{\headrulewidth}{1pt}
-\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\footrulewidth}{0pt}
 
 \titleformat{\section}
   {\Large\bfseries\color{fami}}
@@ -31,3 +32,12 @@
     shape border rotate=30,fill=fami,text=white,inner sep=2pt,minimum size=9mm,
     font=\large\sffamily] (number) {\thesection};}
   {0.6em}{}
+
+% Ví dụ giữ số hiệu giáo trình và không tạo mục trong mục lục.
+\newcommand{\dauKetThuc}{\unskip\nobreak\hfill\mbox{\quad\(\blacksquare\)}}
+\newenvironment{viduBaoCao}[2]{%
+  \titleformat{\subsubsection}[block]
+    {\normalfont\normalsize\bfseries
+     \hrule width .2\linewidth height .5pt\nobreak\smallskip}{}{0pt}{}%
+  \subsubsection*{Ví dụ~#1. #2}%
+}{\dauKetThuc\par}

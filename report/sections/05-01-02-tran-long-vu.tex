@@ -185,14 +185,12 @@ cũng là tích của một biến chuẩn, nghịch đảo của một biến k
 
 Với mẫu chuẩn, \(\bar{\mathbf{X}}\) và \(\mathbf{S}\) độc lập, nên mật độ đồng thời của vectơ chuẩn và ma trận Wishart trong \eqref{eq:vu-wishart} bằng tích hai mật độ biên. Từ mật độ đồng thời này, phân phối \eqref{eq:vu-T2-F} của \(T^2\) được suy ra bằng các phép biến đổi giải tích. Báo cáo không trình bày chi tiết phần tính toán đó.
 
-\subsection{Ví dụ minh họa}
-
-\paragraph{Ví dụ 5.1 (Tính \(T^2\)).}
+\begin{viduBaoCao}{5.1}{Tính \(T^2\)}
 Cho mẫu cỡ \(n=3\) từ một tổng thể chuẩn hai biến với ma trận dữ liệu
 \[
   \mathbf{X}=\begin{bmatrix}6&9\\10&6\\8&3\end{bmatrix}.
 \]
-Ta tính \(T^2\) ứng với \(\boldsymbol{\mu}_0'=[9,\ 5]\) và xác định phân phối của thống kê này. Trung bình mẫu của hai cột lần lượt là \((6+10+8)/3=8\) và \((9+6+3)/3=6\). Các phần tử của ma trận hiệp phương sai mẫu là
+Ta tính \(T^2\) ứng với \(\boldsymbol{\mu}_0'=[9;\ 5]\) và xác định phân phối của thống kê này. Trung bình mẫu của hai cột lần lượt là \((6+10+8)/3=8\) và \((9+6+3)/3=6\). Các phần tử của ma trận hiệp phương sai mẫu là
 \begin{align*}
   s_{11}&=\frac{(6-8)^2+(10-8)^2+(8-8)^2}{2}=4,\\
   s_{12}&=\frac{(6-8)(9-6)+(10-8)(6-6)+(8-8)(3-6)}{2}=-3,\\
@@ -206,9 +204,9 @@ Do đó
   \qquad
   \mathbf{S}^{-1}=\frac{1}{27}\begin{bmatrix}9&3\\3&4\end{bmatrix}.
 \]
-Thay vào \eqref{eq:vu-T2} với \(\bar{\mathbf{x}}-\boldsymbol{\mu}_0=[-1,\ 1]'\), ta được
+Thay vào \eqref{eq:vu-T2} với \(\bar{\mathbf{x}}-\boldsymbol{\mu}_0=[-1;\ 1]'\), ta được
 \[
-  T^2=3\,[-1,\ 1]\,\frac{1}{27}
+  T^2=3\,[-1;\ 1]\,\frac{1}{27}
   \begin{bmatrix}9&3\\3&4\end{bmatrix}
   \begin{bmatrix}-1\\1\end{bmatrix}
   =\frac{3\cdot7}{27}=\frac{7}{9}.
@@ -218,13 +216,14 @@ Trước khi lấy mẫu và khi \(H_0\) đúng, \(T^2\) có phân phối của
   \frac{(3-1)\,2}{3-2}F_{2,3-2}=4F_{2,1}.
 \]
 Bậc tự do ở mẫu số chỉ bằng 1 vì cỡ mẫu rất nhỏ, nên ví dụ này chủ yếu nhằm làm rõ các bước tính.
+\end{viduBaoCao}
 
-\paragraph{Ví dụ 5.2 (Kiểm định vectơ trung bình với dữ liệu mồ hôi).}
+\begin{viduBaoCao}{5.2}{Kiểm định vectơ trung bình với dữ liệu mồ hôi}
 Mồ hôi của \(n=20\) phụ nữ khỏe mạnh được phân tích theo ba thành phần, gồm tốc độ tiết mồ hôi \(X_1\), hàm lượng natri \(X_2\) và hàm lượng kali \(X_3\). Dữ liệu được cho trong Bảng~\ref{tab:vu-mo-hoi}. Ta kiểm định
 \[
-  H_0:\boldsymbol{\mu}'=[4,\ 50,\ 10]
+  H_0:\boldsymbol{\mu}'=[4;\ 50;\ 10]
   \qquad\text{so với}\qquad
-  H_1:\boldsymbol{\mu}'\ne[4,\ 50,\ 10]
+  H_1:\boldsymbol{\mu}'\ne[4;\ 50;\ 10]
 \]
 ở mức ý nghĩa \(\alpha=0{,}10\).
 
@@ -273,9 +272,9 @@ và
     0{,}258&-0{,}002&0{,}402
   \end{bmatrix}.
 \]
-Độ lệch của trung bình mẫu so với giả thuyết là \(\bar{\mathbf{x}}-\boldsymbol{\mu}_0=[0{,}640,\ -4{,}600,\ -0{,}035]'\). Suy ra
+Độ lệch của trung bình mẫu so với giả thuyết là \(\bar{\mathbf{x}}-\boldsymbol{\mu}_0=[0{,}640;\ -4{,}600;\ -0{,}035]'\). Suy ra
 \[
-  T^2=20\,[0{,}640,\ -4{,}600,\ -0{,}035]
+  T^2=20\,[0{,}640;\ -4{,}600;\ -0{,}035]
   \begin{bmatrix}0{,}467\\-0{,}042\\0{,}160\end{bmatrix}
   =9{,}74,
 \]
@@ -316,7 +315,6 @@ Việc bác bỏ \(H_0\) cho biết ít nhất một trung bình thành phần, 
 
 Kết luận trên dựa vào giả định dữ liệu có phân phối chuẩn nhiều chiều. Theo giáo trình, các đồ thị Q--Q của ba biến đều gần đường thẳng và các biểu đồ phân tán theo từng cặp có dạng gần elip, nên giả định này là hợp lý. Phần kiểm tra chi tiết nằm trong lời giải Bài 5.4.
 
-\paragraph{So sánh với các kiểm định \(t\) riêng lẻ.}
 Để thấy rõ lợi ích của việc phân tích chung, nhóm thực hiện thêm trên cùng dữ liệu ba kiểm định \(t\) hai phía, mỗi kiểm định cho một biến và đều ở mức \(10\%\). Phần tính toán này không có trong giáo trình. Kết quả ở Bảng~\ref{tab:vu-t-rieng} cho thấy không giá trị \(|t_i|\) nào vượt ngưỡng \(t_{19}(0{,}05)=1{,}729\), nghĩa là không trung bình nào bị bác bỏ khi xét riêng. Trong khi đó, kiểm định \(T^2\) ở cùng mức ý nghĩa lại bác bỏ \(H_0\).
 
 \begin{table}[htbp]
@@ -337,6 +335,7 @@ Kết luận trên dựa vào giả định dữ liệu có phân phối chuẩn
 \end{table}
 
 Sự khác biệt này bắt nguồn từ tương quan giữa các biến. Tốc độ tiết mồ hôi và hàm lượng natri có tương quan mẫu dương, \(r_{12}=10{,}010/\sqrt{2{,}879\cdot199{,}788}\approx0{,}42\), nên hai trung bình mẫu có xu hướng cùng cao hơn hoặc cùng thấp hơn trung bình thật. Ở đây, \(\bar{x}_1\) cao hơn còn \(\bar{x}_2\) lại thấp hơn giá trị giả thuyết. Mỗi độ lệch tự nó chưa đủ lớn, nhưng sự kết hợp ngược chiều như vậy khó xảy ra nếu \(H_0\) đúng. Đây chính là tình huống của điểm \(P\) trong Hình~\ref{fig:vu-phan-tich-chung}. Các kiểm định riêng lẻ bỏ qua thông tin về hiệp phương sai nên không nhận ra điều này, còn \(T^2\) sử dụng thông tin đó thông qua \(\mathbf{S}^{-1}\).
+\end{viduBaoCao}
 
 \subsection{Tính bất biến của \texorpdfstring{\(T^2\)}{T²}}
 

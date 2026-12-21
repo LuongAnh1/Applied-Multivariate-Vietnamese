@@ -10,15 +10,11 @@ Kiểm định \(T^2\) ở mục trước trả lời câu hỏi: một giá tr�
 
 Gọi \(\boldsymbol{\theta}\) là vectơ các tham số chưa biết của tổng thể và \(\Theta\) là tập mọi giá trị có thể có của \(\boldsymbol{\theta}\) (không gian tham số). Miền tin cậy là một tập con của \(\Theta\), được xác định từ dữ liệu và gồm những giá trị của \(\boldsymbol{\theta}\) được coi là hợp lý. Ta ký hiệu miền này là \(R(\mathbf{X})\), trong đó \(\mathbf{X} = [\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n]'\) là ma trận dữ liệu.
 
-\begin{center}
-\fcolorbox{fami}{fami!4}{\begin{minipage}{0.92\linewidth}
-\textbf{Định nghĩa.} Miền \(R(\mathbf{X})\) được gọi là \textbf{miền tin cậy \(100(1-\alpha)\%\)} cho \(\boldsymbol{\theta}\) nếu, trước khi lấy mẫu,
+Miền \(R(\mathbf{X})\) được gọi là \emph{miền tin cậy \(100(1-\alpha)\%\)} cho \(\boldsymbol{\theta}\) nếu, trước khi lấy mẫu,
 \begin{equation}
 P\bigl[\, R(\mathbf{X}) \text{ chứa giá trị thật của } \boldsymbol{\theta} \,\bigr] = 1 - \alpha. \tag{5-17}
 \end{equation}
 Xác suất này được tính theo giá trị thật (chưa biết) của \(\boldsymbol{\theta}\).
-\end{minipage}}
-\end{center}
 
 Cần lưu ý rằng yếu tố ngẫu nhiên nằm ở miền \(R(\mathbf{X})\), còn \(\boldsymbol{\theta}\) là một hằng số. Khi đã có một mẫu cụ thể, miền tin cậy trở thành một tập cố định, và tập đó hoặc chứa, hoặc không chứa \(\boldsymbol{\theta}\). Con số \(1-\alpha\) là tỉ lệ các miền chứa giá trị thật của \(\boldsymbol{\theta}\) khi ta lặp lại nhiều lần việc lấy mẫu và dựng miền theo cùng một cách.
 
@@ -41,19 +37,14 @@ n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \bolds
 \end{equation*}
 xác định một miền trong không gian các giá trị có thể có của \(\boldsymbol{\mu}\). Khi \(n > p\), ma trận \(\mathbf{S}\) (và do đó \(\mathbf{S}^{-1}\)) xác định dương, nên miền này là một \emph{ellipsoid} có tâm tại \(\bar{\mathbf{x}}\). Khi \(p = 2\), ellipsoid này là một elip.
 
-\begin{center}
-\fcolorbox{fami}{fami!4}{\begin{minipage}{0.92\linewidth}
-\textbf{Miền tin cậy cho vectơ trung bình.} Một miền tin cậy \(100(1-\alpha)\%\) cho trung bình của phân phối chuẩn \(p\) chiều là ellipsoid gồm mọi \(\boldsymbol{\mu}\) thỏa mãn
+Một miền tin cậy \(100(1-\alpha)\%\) cho trung bình của phân phối chuẩn \(p\) chiều là ellipsoid gồm mọi \(\boldsymbol{\mu}\) thỏa mãn
 \begin{equation}
 n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) \le \frac{(n-1)p}{n-p}\, F_{p,\,n-p}(\alpha), \tag{5-18}
 \end{equation}
 trong đó \(\mathbf{x}_1, \dots, \mathbf{x}_n\) là các quan sát mẫu,
 \(\displaystyle \bar{\mathbf{x}} = \frac{1}{n}\sum_{j=1}^{n}\mathbf{x}_j\) và
 \(\displaystyle \mathbf{S} = \frac{1}{n-1}\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'\).
-\end{minipage}}
-\end{center}
 
-\paragraph{Liên hệ với kiểm định \texorpdfstring{\(T^2\)}{T2}.}
 Để biết một vectơ \(\boldsymbol{\mu}_0\) cho trước có thuộc miền tin cậy hay không, tức có phải là giá trị hợp lý của \(\boldsymbol{\mu}\) hay không, ta tính bình phương khoảng cách tổng quát \(n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)\) và so sánh với \(\frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)\). Nếu bình phương khoảng cách lớn hơn ngưỡng này thì \(\boldsymbol{\mu}_0\) nằm ngoài miền tin cậy. Đây cũng chính là quy tắc bác bỏ của kiểm định \(H_0\colon \boldsymbol{\mu} = \boldsymbol{\mu}_0\) với đối thuyết \(H_1\colon \boldsymbol{\mu} \ne \boldsymbol{\mu}_0\) ở mức ý nghĩa \(\alpha\) (công thức (5-7) của giáo trình). Do đó, miền tin cậy (5-18) gồm đúng những vectơ \(\boldsymbol{\mu}_0\) mà kiểm định \(T^2\) \emph{không bác bỏ} \(H_0\) ở mức \(\alpha\). Nói cách khác, một miền tin cậy tóm tắt cùng lúc kết quả của tất cả các kiểm định như vậy.
 
 \subsubsection{Hướng và độ dài các trục của ellipsoid tin cậy}
@@ -80,7 +71,7 @@ Từ (5-19) có thể rút ra hai nhận xét:
   \item Khi \(n\) tăng, \(c^2\) tiến dần đến \(\chi^2_p(\alpha)\) nên \(c/\sqrt{n} \to 0\): ellipsoid co lại quanh \(\bar{\mathbf{x}}\), nghĩa là ước lượng \(\boldsymbol{\mu}\) ngày càng chính xác.
 \end{itemize}
 
-\subsubsection{Ví dụ 5.3: Elip tin cậy cho dữ liệu bức xạ lò vi sóng}
+\begin{viduBaoCao}{5.3}{Elip tin cậy cho dữ liệu bức xạ lò vi sóng}
 
 Dữ liệu (đã giới thiệu ở Ví dụ 4.10 và 4.17 của giáo trình) gồm mức bức xạ đo được ở \(n = 42\) lò vi sóng, mỗi lò đo hai lần: khi cửa đóng và khi cửa mở (Bảng~\ref{tab:buc-xa-lo-vi-song}). Vì dữ liệu gốc lệch phải, ta lấy căn bậc bốn để phân phối gần chuẩn hơn:
 \begin{equation*}
@@ -97,70 +88,67 @@ x_2 = \sqrt[4]{\text{bức xạ đo được khi cửa mở}}.
 \toprule
 Lò & Đ & M & Lò & Đ & M & Lò & Đ & M \\
 \midrule
-1  & .15 & .30 & 15 & .10 & .12 & 29 & .08 & .09 \\
-2  & .09 & .09 & 16 & .10 & .20 & 30 & .18 & .28 \\
-3  & .18 & .30 & 17 & .02 & .04 & 31 & .10 & .10 \\
-4  & .10 & .10 & 18 & .10 & .10 & 32 & .20 & .10 \\
-5  & .05 & .10 & 19 & .01 & .01 & 33 & .11 & .10 \\
-6  & .12 & .12 & 20 & .40 & .60 & 34 & .30 & .30 \\
-7  & .08 & .09 & 21 & .10 & .12 & 35 & .02 & .12 \\
-8  & .05 & .10 & 22 & .05 & .10 & 36 & .20 & .25 \\
-9  & .08 & .09 & 23 & .03 & .05 & 37 & .20 & .20 \\
-10 & .10 & .10 & 24 & .05 & .05 & 38 & .30 & .40 \\
-11 & .07 & .07 & 25 & .15 & .15 & 39 & .30 & .33 \\
-12 & .02 & .05 & 26 & .10 & .30 & 40 & .40 & .32 \\
-13 & .01 & .01 & 27 & .15 & .15 & 41 & .30 & .12 \\
-14 & .10 & .45 & 28 & .09 & .09 & 42 & .05 & .12 \\
+1  & 0,15 & 0,30 & 15 & 0,10 & 0,12 & 29 & 0,08 & 0,09 \\
+2  & 0,09 & 0,09 & 16 & 0,10 & 0,20 & 30 & 0,18 & 0,28 \\
+3  & 0,18 & 0,30 & 17 & 0,02 & 0,04 & 31 & 0,10 & 0,10 \\
+4  & 0,10 & 0,10 & 18 & 0,10 & 0,10 & 32 & 0,20 & 0,10 \\
+5  & 0,05 & 0,10 & 19 & 0,01 & 0,01 & 33 & 0,11 & 0,10 \\
+6  & 0,12 & 0,12 & 20 & 0,40 & 0,60 & 34 & 0,30 & 0,30 \\
+7  & 0,08 & 0,09 & 21 & 0,10 & 0,12 & 35 & 0,02 & 0,12 \\
+8  & 0,05 & 0,10 & 22 & 0,05 & 0,10 & 36 & 0,20 & 0,25 \\
+9  & 0,08 & 0,09 & 23 & 0,03 & 0,05 & 37 & 0,20 & 0,20 \\
+10 & 0,10 & 0,10 & 24 & 0,05 & 0,05 & 38 & 0,30 & 0,40 \\
+11 & 0,07 & 0,07 & 25 & 0,15 & 0,15 & 39 & 0,30 & 0,33 \\
+12 & 0,02 & 0,05 & 26 & 0,10 & 0,30 & 40 & 0,40 & 0,32 \\
+13 & 0,01 & 0,01 & 27 & 0,15 & 0,15 & 41 & 0,30 & 0,12 \\
+14 & 0,10 & 0,45 & 28 & 0,09 & 0,09 & 42 & 0,05 & 0,12 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Từ \(n = 42\) cặp quan sát đã biến đổi, ta tính được
 \begin{equation*}
-\bar{\mathbf{x}} = \begin{bmatrix} 0.564 \\ 0.603 \end{bmatrix}, \qquad
-\mathbf{S} = \begin{bmatrix} 0.0144 & 0.0117 \\ 0.0117 & 0.0146 \end{bmatrix}, \qquad
-\mathbf{S}^{-1} = \begin{bmatrix} 203.018 & -163.391 \\ -163.391 & 200.228 \end{bmatrix}.
+\bar{\mathbf{x}} = \begin{bmatrix} 0{,}564 \\ 0{,}603 \end{bmatrix}, \qquad
+\mathbf{S} = \begin{bmatrix} 0{,}0144 & 0{,}0117 \\ 0{,}0117 & 0{,}0146 \end{bmatrix}, \qquad
+\mathbf{S}^{-1} = \begin{bmatrix} 203{,}018 & -163{,}391 \\ -163{,}391 & 200{,}228 \end{bmatrix}.
 \end{equation*}
 Các trị riêng và vectơ riêng chuẩn hóa của \(\mathbf{S}\) là
 \begin{equation*}
-\lambda_1 = 0.026, \quad \mathbf{e}_1' = [0.704,\ 0.710]; \qquad
-\lambda_2 = 0.002, \quad \mathbf{e}_2' = [-0.710,\ 0.704].
+\lambda_1 = 0{,}026, \quad \mathbf{e}_1' = [0{,}704;\ 0{,}710]; \qquad
+\lambda_2 = 0{,}002, \quad \mathbf{e}_2' = [-0{,}710;\ 0{,}704].
 \end{equation*}
 
-\paragraph{Phương trình elip tin cậy.}
-Với \(p = 2\), \(n = 42\) và \(F_{2,\,40}(0.05) = 3.23\), ta có \(c^2 = \frac{2(41)}{40}(3.23) = 6.62\). Elip tin cậy 95\% cho \(\boldsymbol{\mu}\) gồm mọi \((\mu_1, \mu_2)\) thỏa mãn
+Với \(p = 2\), \(n = 42\) và \(F_{2,\,40}(0{,}05) = 3{,}23\), ta có \(c^2 = \frac{2(41)}{40}(3{,}23) = 6{,}62\). Elip tin cậy 95\% cho \(\boldsymbol{\mu}\) gồm mọi \((\mu_1, \mu_2)\) thỏa mãn
 \begin{equation*}
-42\,[\,0.564 - \mu_1,\ 0.603 - \mu_2\,]
-\begin{bmatrix} 203.018 & -163.391 \\ -163.391 & 200.228 \end{bmatrix}
-\begin{bmatrix} 0.564 - \mu_1 \\ 0.603 - \mu_2 \end{bmatrix}
-\le \frac{2(41)}{40}\, F_{2,\,40}(0.05),
+42\,[\,0{,}564 - \mu_1;\ 0{,}603 - \mu_2\,]
+\begin{bmatrix} 203{,}018 & -163{,}391 \\ -163{,}391 & 200{,}228 \end{bmatrix}
+\begin{bmatrix} 0{,}564 - \mu_1 \\ 0{,}603 - \mu_2 \end{bmatrix}
+\le \frac{2(41)}{40}\, F_{2,\,40}(0{,}05),
 \end{equation*}
 hay, sau khi khai triển,
 \begin{multline*}
-42(203.018)(0.564 - \mu_1)^2 + 42(200.228)(0.603 - \mu_2)^2 \\
-- 84(163.391)(0.564 - \mu_1)(0.603 - \mu_2) \le 6.62.
+42(203{,}018)(0{,}564 - \mu_1)^2 + 42(200{,}228)(0{,}603 - \mu_2)^2 \\
+- 84(163{,}391)(0{,}564 - \mu_1)(0{,}603 - \mu_2) \le 6{,}62.
 \end{multline*}
 
-\paragraph{Kiểm tra một giá trị cụ thể.}
-Để xét xem \(\boldsymbol{\mu}_0' = [0.562,\ 0.589]\) có thuộc miền tin cậy hay không, ta thay vào vế trái:
+Để xét xem \(\boldsymbol{\mu}_0' = [0{,}562;\ 0{,}589]\) có thuộc miền tin cậy hay không, ta thay vào vế trái:
 \begin{multline*}
-42(203.018)(0.564 - 0.562)^2 + 42(200.228)(0.603 - 0.589)^2 \\
-- 84(163.391)(0.564 - 0.562)(0.603 - 0.589) = 1.30 \le 6.62.
+42(203{,}018)(0{,}564 - 0{,}562)^2 + 42(200{,}228)(0{,}603 - 0{,}589)^2 \\
+- 84(163{,}391)(0{,}564 - 0{,}562)(0{,}603 - 0{,}589) = 1{,}30 \le 6{,}62.
 \end{multline*}
-Vậy \(\boldsymbol{\mu}_0\) nằm trong elip tin cậy 95\%. Theo mối liên hệ đã nêu, điều này tương đương với việc kiểm định \(T^2\) \emph{không bác bỏ} \(H_0\colon \boldsymbol{\mu} = [0.562,\ 0.589]'\) với đối thuyết \(H_1\colon \boldsymbol{\mu} \ne [0.562,\ 0.589]'\) ở mức \(\alpha = 0.05\).
+Vậy \(\boldsymbol{\mu}_0\) nằm trong elip tin cậy 95\%. Theo mối liên hệ đã nêu, điều này tương đương với việc kiểm định \(T^2\) \emph{không bác bỏ} \(H_0\colon \boldsymbol{\mu} = [0{,}562;\ 0{,}589]'\) với đối thuyết \(H_1\colon \boldsymbol{\mu} \ne [0{,}562;\ 0{,}589]'\) ở mức \(\alpha = 0{,}05\).
 
-\paragraph{Các trục của elip.}
-Elip tin cậy được vẽ ở Hình~\ref{fig:elip-tin-cay-5-3}. Tâm của elip là \(\bar{\mathbf{x}}' = [0.564,\ 0.603]\). Theo (5-19), bán trục lớn và bán trục nhỏ lần lượt dài
+Elip tin cậy được vẽ ở Hình~\ref{fig:elip-tin-cay-5-3}. Tâm của elip là \(\bar{\mathbf{x}}' = [0{,}564;\ 0{,}603]\). Theo (5-19), bán trục lớn và bán trục nhỏ lần lượt dài
 \begin{align*}
-\sqrt{\lambda_1}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)} &= \sqrt{0.026}\,\sqrt{\frac{2(41)}{42(40)}\,(3.23)} = 0.064,\\
-\sqrt{\lambda_2}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)} &= \sqrt{0.002}\,\sqrt{\frac{2(41)}{42(40)}\,(3.23)} = 0.018.
+\sqrt{\lambda_1}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)} &= \sqrt{0{,}026}\,\sqrt{\frac{2(41)}{42(40)}\,(3{,}23)} = 0{,}064,\\
+\sqrt{\lambda_2}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)} &= \sqrt{0{,}002}\,\sqrt{\frac{2(41)}{42(40)}\,(3{,}23)} = 0{,}018.
 \end{align*}
-Hai trục nằm theo hướng \(\mathbf{e}_1' = [0.704,\ 0.710]\) và \(\mathbf{e}_2' = [-0.710,\ 0.704]\) khi đặt gốc của các vectơ này tại \(\bar{\mathbf{x}}\). Mức độ kéo dài của elip được đo bằng tỉ số giữa độ dài trục lớn và trục nhỏ:
+Hai trục nằm theo hướng \(\mathbf{e}_1' = [0{,}704;\ 0{,}710]\) và \(\mathbf{e}_2' = [-0{,}710;\ 0{,}704]\) khi đặt gốc của các vectơ này tại \(\bar{\mathbf{x}}\). Mức độ kéo dài của elip được đo bằng tỉ số giữa độ dài trục lớn và trục nhỏ:
 \begin{equation*}
 \frac{\sqrt{\lambda_1}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)}}{\sqrt{\lambda_2}\,\sqrt{\frac{p(n-1)}{n(n-p)}\, F_{p,\,n-p}(\alpha)}}
-= \frac{\sqrt{\lambda_1}}{\sqrt{\lambda_2}} = \frac{0.161}{0.045} = 3.6.
+= \frac{\sqrt{\lambda_1}}{\sqrt{\lambda_2}} = \frac{0{,}161}{0{,}045} = 3{,}6.
 \end{equation*}
-Như vậy, trục lớn dài gấp khoảng 3.6 lần trục nhỏ.
+Như vậy, trục lớn dài gấp khoảng 3{,}6 lần trục nhỏ.
 
 \begin{figure}[htbp]
 \centering
@@ -169,9 +157,9 @@ Như vậy, trục lớn dài gấp khoảng 3.6 lần trục nhỏ.
   \draw[->] (0.50,0.54) -- (0.635,0.54) node[right] {\(\mu_1\)};
   \draw[->] (0.50,0.54) -- (0.50,0.675) node[above] {\(\mu_2\)};
   \foreach \x in {0.52,0.56,0.60}
-    \draw (\x,0.54) -- ++(0,-0.002) node[below] {\(\x\)};
+    \draw (\x,0.54) -- ++(0,-0.002) node[below] {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\x}};
   \foreach \y in {0.56,0.60,0.64}
-    \draw (0.50,\y) -- ++(-0.002,0) node[left] {\(\y\)};
+    \draw (0.50,\y) -- ++(-0.002,0) node[left] {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\y}};
   % Elip tin cậy 95%: tâm x̄, bán trục 0.064 và 0.018, quay arctan(0.710/0.704) ≈ 45.24 độ
   \coordinate (C) at (0.564,0.603);
   \begin{scope}[rotate around={45.24:(C)}]
@@ -184,12 +172,16 @@ Như vậy, trục lớn dài gấp khoảng 3.6 lần trục nhỏ.
   % Điểm mu_0 được kiểm tra trong ví dụ
   \draw (0.562,0.589) circle (1.6pt) node[below right=1pt] {\(\boldsymbol{\mu}_0\)};
 \end{tikzpicture}
-\caption{Elip tin cậy 95\% cho \(\boldsymbol{\mu}\) từ dữ liệu bức xạ lò vi sóng đã biến đổi. Trục lớn dài gấp khoảng 3.6 lần trục nhỏ. Điểm \(\boldsymbol{\mu}_0' = [0.562,\ 0.589]\) nằm trong elip.}
+\caption{Elip tin cậy 95\% cho \(\boldsymbol{\mu}\) từ dữ liệu bức xạ lò vi sóng đã biến đổi. Trục lớn dài gấp khoảng 3{,}6 lần trục nhỏ. Điểm \(\boldsymbol{\mu}_0' = [0{,}562;\ 0{,}589]\) nằm trong elip.}
 \label{fig:elip-tin-cay-5-3}
 \end{figure}
 
-\paragraph{Nhận xét.}
-Vectơ \(\mathbf{e}_1 \approx \tfrac{1}{\sqrt{2}}[1,\ 1]'\), nên trục lớn của elip gần như nằm trên đường chéo \(\mu_1 = \mu_2\). Nguyên nhân là hai biến có tương quan dương mạnh, với hệ số tương quan mẫu \(r_{12} = 0.0117/\sqrt{0.0144 \times 0.0146} \approx 0.81\): lò nào bức xạ nhiều khi cửa đóng thì thường cũng bức xạ nhiều khi cửa mở. Hệ quả là dữ liệu cho phép ước lượng hiệu \(\mu_2 - \mu_1\) (theo hướng \(\mathbf{e}_2\), elip hẹp) chính xác hơn nhiều so với tổng \(\mu_1 + \mu_2\) (theo hướng \(\mathbf{e}_1\), elip dài). Đây là thông tin mà hai khoảng tin cậy riêng lẻ cho \(\mu_1\) và \(\mu_2\) không thể hiện được.
+Vì \(\mathbf{e}_1 \approx \tfrac{1}{\sqrt{2}}[1;\ 1]'\), trục lớn của elip gần như nằm trên đường chéo \(\mu_1 = \mu_2\). Hai biến có hệ số tương quan mẫu
+\[
+  r_{12} = \frac{0{,}0117}{\sqrt{0{,}0144 \times 0{,}0146}} \approx 0{,}81.
+\]
+Các lò có mức bức xạ cao khi cửa đóng thường cũng có mức bức xạ cao khi cửa mở. Hệ quả là dữ liệu cho phép ước lượng hiệu \(\mu_2 - \mu_1\) (theo hướng \(\mathbf{e}_2\), elip hẹp) chính xác hơn nhiều so với tổng \(\mu_1 + \mu_2\) (theo hướng \(\mathbf{e}_1\), elip dài). Đây là thông tin mà hai khoảng tin cậy riêng lẻ cho \(\mu_1\) và \(\mu_2\) không thể hiện được.
+\end{viduBaoCao}
 
 % KẾT THÚC — Nguyễn Xuân Cường
 
@@ -204,8 +196,13 @@ Phần này bắt đầu bằng các kết quả bổ trợ, sau đó gồm ba b
 
 Những kết quả dưới đây được dùng trong các lập luận về sau. Mỗi kết quả lấy từ giáo trình đều ghi rõ nguồn, và những kết quả có chứng minh ngắn được chứng minh lại. Trong cả phần này, \(\mathbf{X}_1, \dots, \mathbf{X}_n\) là mẫu ngẫu nhiên từ \(N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) với \(\boldsymbol{\Sigma}\) xác định dương và \(n > p\).
 
-\paragraph{Bổ trợ 1. Trung bình và phương sai của tổ hợp tuyến tính \textnormal{\cite[(2-43)]{johnson-wichern}}.}
-Nếu \(\mathbf{X}\) có vectơ trung bình \(\boldsymbol{\mu}\) và ma trận hiệp phương sai \(\boldsymbol{\Sigma}\) thì \(E(\mathbf{a}'\mathbf{X}) = \mathbf{a}'\boldsymbol{\mu}\) và \(\operatorname{Var}(\mathbf{a}'\mathbf{X}) = \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}\).
+\subsubsection*{Bổ trợ 1. Trung bình và phương sai của tổ hợp tuyến tính \textnormal{\cite[(2-43)]{johnson-wichern}}}
+Nếu \(\mathbf{X}\) có vectơ trung bình \(\boldsymbol{\mu}\) và ma trận hiệp phương sai \(\boldsymbol{\Sigma}\) thì
+\[
+  E(\mathbf{a}'\mathbf{X}) = \mathbf{a}'\boldsymbol{\mu},
+  \qquad
+  \operatorname{Var}(\mathbf{a}'\mathbf{X}) = \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}.
+\]
 
 \noindent\textit{Chứng minh.} Đẳng thức đầu suy ra từ tính tuyến tính của kỳ vọng. Với phương sai,
 \begin{equation*}
@@ -214,40 +211,40 @@ Nếu \(\mathbf{X}\) có vectơ trung bình \(\boldsymbol{\mu}\) và ma trận h
 = \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}. \tag*{\(\blacksquare\)}
 \end{equation*}
 
-\paragraph{Bổ trợ 2. Tổ hợp tuyến tính của vectơ chuẩn \textnormal{\cite[Kết quả 4.2]{johnson-wichern}}.}
+\subsubsection*{Bổ trợ 2. Tổ hợp tuyến tính của vectơ chuẩn \textnormal{\cite[Kết quả 4.2]{johnson-wichern}}}
 Nếu \(\mathbf{X} \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) thì \(\mathbf{a}'\mathbf{X} \sim N(\mathbf{a}'\boldsymbol{\mu},\ \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a})\).
 
 \noindent\textit{Chứng minh.} Hàm sinh mômen của \(\mathbf{X}\) là \(E(e^{\mathbf{u}'\mathbf{X}}) = \exp\bigl(\mathbf{u}'\boldsymbol{\mu} + \tfrac{1}{2}\mathbf{u}'\boldsymbol{\Sigma}\mathbf{u}\bigr)\). Thay \(\mathbf{u} = v\,\mathbf{a}\) với \(v\) là số thực, ta được hàm sinh mômen của \(\mathbf{a}'\mathbf{X}\):
 \begin{equation*}
 E\bigl(e^{v\,\mathbf{a}'\mathbf{X}}\bigr) = \exp\bigl(v\,\mathbf{a}'\boldsymbol{\mu} + \tfrac{1}{2}v^2\,\mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}\bigr).
 \end{equation*}
-Đây là hàm sinh mômen của \(N(\mathbf{a}'\boldsymbol{\mu},\ \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a})\). Vì hàm sinh mômen xác định duy nhất phân phối, ta có điều phải chứng minh. \hfill\(\blacksquare\)
+Đây là hàm sinh mômen của \(N(\mathbf{a}'\boldsymbol{\mu},\ \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a})\). Vì hàm sinh mômen xác định duy nhất phân phối, ta có điều phải chứng minh.\dauKetThuc
 
-\paragraph{Bổ trợ 3. Phân phối mẫu của \texorpdfstring{\(\bar{\mathbf{X}}\)}{X̄} và \texorpdfstring{\(\mathbf{S}\)}{S} \textnormal{\cite[(4-23)]{johnson-wichern}}.}
+\subsubsection*{Bổ trợ 3. Phân phối mẫu của \texorpdfstring{\(\bar{\mathbf{X}}\)}{X̄} và \texorpdfstring{\(\mathbf{S}\)}{S} \textnormal{\cite[(4-23)]{johnson-wichern}}}
 \(\bar{\mathbf{X}} \sim N_p(\boldsymbol{\mu}, \tfrac{1}{n}\boldsymbol{\Sigma})\), \((n-1)\mathbf{S}\) có phân phối Wishart với \(n-1\) bậc tự do, và \(\bar{\mathbf{X}}\) độc lập với \(\mathbf{S}\). Nói riêng, khi \(p = 1\), \((n-1)s^2/\sigma^2 \sim \chi^2_{n-1}\) và độc lập với \(\bar{X}\). Ta thừa nhận kết quả này.
 
-\paragraph{Bổ trợ 4. Phân phối của \texorpdfstring{\(T^2\)}{T2} \textnormal{\cite[(5-5), (5-6)]{johnson-wichern}}.}
+\subsubsection*{Bổ trợ 4. Phân phối của \texorpdfstring{\(T^2\)}{T2} \textnormal{\cite[(5-5), (5-6)]{johnson-wichern}}}
 Thống kê \(T^2 = n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})\) có phân phối \(\frac{(n-1)p}{n-p}F_{p,\,n-p}\), nên
 \begin{equation*}
 P\left[T^2 \le \frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)\right] = 1-\alpha.
 \end{equation*}
 Kết quả này được suy ra từ Bổ trợ 3 và thuộc nội dung Mục 5.2 của giáo trình (mục 2 của báo cáo), nên ở đây ta chỉ trích dẫn.
 
-\paragraph{Bổ trợ 5. Tính xác định dương của \texorpdfstring{\(\mathbf{S}\)}{S}.}
+\subsubsection*{Bổ trợ 5. Tính xác định dương của \texorpdfstring{\(\mathbf{S}\)}{S}}
 Khi \(n > p\), ma trận \(\mathbf{S}\) xác định dương với xác suất 1. Vì vậy, \(\mathbf{S}^{-1}\) tồn tại và \(\mathbf{a}'\mathbf{S}\mathbf{a} > 0\) với mọi \(\mathbf{a} \ne \mathbf{0}\).
 
-\noindent\textit{Chứng minh.} Theo Bổ trợ 3 và định nghĩa phân phối Wishart, \((n-1)\mathbf{S}\) có cùng phân phối với \(\sum_{j=1}^{n-1}\mathbf{Z}_j\mathbf{Z}_j'\), trong đó các \(\mathbf{Z}_j \sim N_p(\mathbf{0}, \boldsymbol{\Sigma})\) độc lập. Ta có \(\mathbf{a}'\bigl(\sum_j\mathbf{Z}_j\mathbf{Z}_j'\bigr)\mathbf{a} = \sum_j(\mathbf{a}'\mathbf{Z}_j)^2 \ge 0\), và tổng này bằng 0 với một \(\mathbf{a} \ne \mathbf{0}\) nào đó chỉ khi mọi \(\mathbf{Z}_j\) cùng nằm trong một không gian con có số chiều nhỏ hơn \(p\). Vì \(n - 1 \ge p\), khi đó \(\mathbf{Z}_1, \dots, \mathbf{Z}_p\) phụ thuộc tuyến tính, tức là có một vectơ \(\mathbf{Z}_k\) nằm trong không gian sinh bởi các vectơ đứng trước nó. Không gian này có số chiều nhỏ hơn \(p\) và độc lập với \(\mathbf{Z}_k\), còn \(\mathbf{Z}_k\) có hàm mật độ trên \(\mathbb{R}^p\), nên điều đó xảy ra với xác suất 0. \hfill\(\blacksquare\)
+\noindent\textit{Chứng minh.} Theo Bổ trợ 3 và định nghĩa phân phối Wishart, \((n-1)\mathbf{S}\) có cùng phân phối với \(\sum_{j=1}^{n-1}\mathbf{Z}_j\mathbf{Z}_j'\), trong đó các \(\mathbf{Z}_j \sim N_p(\mathbf{0}, \boldsymbol{\Sigma})\) độc lập. Ta có \(\mathbf{a}'\bigl(\sum_j\mathbf{Z}_j\mathbf{Z}_j'\bigr)\mathbf{a} = \sum_j(\mathbf{a}'\mathbf{Z}_j)^2 \ge 0\), và tổng này bằng 0 với một \(\mathbf{a} \ne \mathbf{0}\) nào đó chỉ khi mọi \(\mathbf{Z}_j\) cùng nằm trong một không gian con có số chiều nhỏ hơn \(p\). Vì \(n - 1 \ge p\), khi đó \(\mathbf{Z}_1, \dots, \mathbf{Z}_p\) phụ thuộc tuyến tính, tức là có một vectơ \(\mathbf{Z}_k\) nằm trong không gian sinh bởi các vectơ đứng trước nó. Không gian này có số chiều nhỏ hơn \(p\) và độc lập với \(\mathbf{Z}_k\), còn \(\mathbf{Z}_k\) có hàm mật độ trên \(\mathbb{R}^p\), nên điều đó xảy ra với xác suất 0.\dauKetThuc
 
-\paragraph{Bổ trợ 6. Bất đẳng thức Cauchy--Schwarz.}
+\subsubsection*{Bổ trợ 6. Bất đẳng thức Cauchy--Schwarz}
 Với mọi vectơ \(\mathbf{u}, \mathbf{v} \in \mathbb{R}^p\), \((\mathbf{u}'\mathbf{v})^2 \le (\mathbf{u}'\mathbf{u})(\mathbf{v}'\mathbf{v})\). Khi \(\mathbf{v} \ne \mathbf{0}\), dấu bằng xảy ra khi và chỉ khi \(\mathbf{u}\) tỉ lệ với \(\mathbf{v}\).
 
 \noindent\textit{Chứng minh.} Trường hợp \(\mathbf{v} = \mathbf{0}\) là hiển nhiên. Với \(\mathbf{v} \ne \mathbf{0}\), đặt \(k = \mathbf{u}'\mathbf{v}/\mathbf{v}'\mathbf{v}\). Khi đó
 \begin{equation*}
 0 \le (\mathbf{u} - k\mathbf{v})'(\mathbf{u} - k\mathbf{v}) = \mathbf{u}'\mathbf{u} - \frac{(\mathbf{u}'\mathbf{v})^2}{\mathbf{v}'\mathbf{v}}.
 \end{equation*}
-Nhân hai vế với \(\mathbf{v}'\mathbf{v} > 0\), ta được bất đẳng thức cần chứng minh. Dấu bằng xảy ra khi và chỉ khi \(\mathbf{u} = k\mathbf{v}\). \hfill\(\blacksquare\)
+Nhân hai vế với \(\mathbf{v}'\mathbf{v} > 0\), ta được bất đẳng thức cần chứng minh. Dấu bằng xảy ra khi và chỉ khi \(\mathbf{u} = k\mathbf{v}\).\dauKetThuc
 
-\paragraph{Bổ trợ 7. Bổ đề cực đại hóa \textnormal{\cite[(2-50)]{johnson-wichern}}.}
+\subsubsection*{Bổ trợ 7. Bổ đề cực đại hóa \textnormal{\cite[(2-50)]{johnson-wichern}}}
 Cho \(\mathbf{B}\) là ma trận đối xứng xác định dương và \(\mathbf{d}\) là một vectơ cho trước. Khi đó
 \begin{equation*}
 \max_{\mathbf{a} \ne \mathbf{0}} \frac{(\mathbf{a}'\mathbf{d})^2}{\mathbf{a}'\mathbf{B}\mathbf{a}} = \mathbf{d}'\mathbf{B}^{-1}\mathbf{d},
@@ -258,13 +255,12 @@ và, khi \(\mathbf{d} \ne \mathbf{0}\), cực đại đạt được khi và ch�
 \begin{equation*}
 (\mathbf{a}'\mathbf{d})^2 = \bigl[(\mathbf{B}^{1/2}\mathbf{a})'(\mathbf{B}^{-1/2}\mathbf{d})\bigr]^2 \le (\mathbf{a}'\mathbf{B}\mathbf{a})(\mathbf{d}'\mathbf{B}^{-1}\mathbf{d}).
 \end{equation*}
-Chia hai vế cho \(\mathbf{a}'\mathbf{B}\mathbf{a} > 0\), ta được cận trên cần tìm. Khi \(\mathbf{d} \ne \mathbf{0}\), dấu bằng xảy ra khi và chỉ khi \(\mathbf{B}^{1/2}\mathbf{a}\) tỉ lệ với \(\mathbf{B}^{-1/2}\mathbf{d}\), tức là \(\mathbf{a}\) tỉ lệ với \(\mathbf{B}^{-1}\mathbf{d}\). Khi \(\mathbf{d} = \mathbf{0}\), cả hai vế đều bằng 0. \hfill\(\blacksquare\)
+Chia hai vế cho \(\mathbf{a}'\mathbf{B}\mathbf{a} > 0\), ta được cận trên cần tìm. Khi \(\mathbf{d} \ne \mathbf{0}\), dấu bằng xảy ra khi và chỉ khi \(\mathbf{B}^{1/2}\mathbf{a}\) tỉ lệ với \(\mathbf{B}^{-1/2}\mathbf{d}\), tức là \(\mathbf{a}\) tỉ lệ với \(\mathbf{B}^{-1}\mathbf{d}\). Khi \(\mathbf{d} = \mathbf{0}\), cả hai vế đều bằng 0.\dauKetThuc
 
 \subsubsection{Khoảng tin cậy cho một tổ hợp tuyến tính}
 
 Mỗi trung bình thành phần hay hiệu hai trung bình đều có dạng \(\mathbf{a}'\boldsymbol{\mu}\) với một vectơ hệ số \(\mathbf{a} \ne \mathbf{0}\) thích hợp, nên ta xét chung một tổ hợp tuyến tính.
 
-\paragraph{Phân phối của tổ hợp tuyến tính.}
 Cho \(\mathbf{X} \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) và đặt
 \begin{equation*}
 Z = a_1X_1 + a_2X_2 + \dots + a_pX_p = \mathbf{a}'\mathbf{X}.
@@ -276,7 +272,6 @@ Theo Bổ trợ 1, trung bình và phương sai của \(Z\) là
 \end{equation*}
 Hơn nữa, theo Bổ trợ 2, \(Z \sim N(\mathbf{a}'\boldsymbol{\mu},\ \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a})\).
 
-\paragraph{Trung bình và phương sai mẫu.}
 Từ mẫu ngẫu nhiên \(\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n\), ta tạo mẫu một chiều tương ứng của \(Z\) bằng cách lấy cùng tổ hợp tuyến tính cho mỗi quan sát:
 \begin{equation*}
 Z_j = a_1X_{j1} + a_2X_{j2} + \dots + a_pX_{jp} = \mathbf{a}'\mathbf{X}_j, \qquad j = 1, 2, \dots, n.
@@ -290,7 +285,6 @@ s_Z^2 &= \frac{1}{n-1}\sum_{j=1}^{n}(\mathbf{a}'\mathbf{x}_j - \mathbf{a}'\bar{\
 \end{align*}
 Như vậy, chỉ cần tính \(\bar{\mathbf{x}}\) và \(\mathbf{S}\) một lần là có thể suy luận về bất kỳ tổ hợp \(\mathbf{a}'\boldsymbol{\mu}\) nào mà không phải quay lại dữ liệu gốc.
 
-\paragraph{Khoảng \texorpdfstring{\(t\)}{t} khi \texorpdfstring{\(\mathbf{a}\)}{a} cố định.}
 Khi \(\mathbf{a}\) cố định và \(\sigma_Z^2\) chưa biết, bài toán trở về suy luận cho trung bình của một tổng thể chuẩn một chiều. Tỉ số
 \begin{equation}
 t = \frac{\bar{z} - \mu_Z}{s_Z/\sqrt{n}} = \frac{\sqrt{n}\,(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})}{\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}}} \tag{5-20}
@@ -315,7 +309,6 @@ trong đó \(t_{n-1}(\alpha/2)\) là phân vị trên mức \(100(\alpha/2)\%\) 
 
 Nhiều phát biểu về các thành phần của \(\boldsymbol{\mu}\) là trường hợp riêng của (5-21). Chẳng hạn, \(\mathbf{a}' = [1, 0, \dots, 0]\) cho \(\mathbf{a}'\boldsymbol{\mu} = \mu_1\) và \(\mathbf{a}'\mathbf{S}\mathbf{a} = s_{11}\), nên (5-21) trở thành khoảng tin cậy quen thuộc \(\bar{x}_1 \pm t_{n-1}(\alpha/2)\sqrt{s_{11}/n}\) cho trung bình của một biến chuẩn.
 
-\paragraph{Hạn chế khi dùng nhiều khoảng.}
 Mỗi vectơ \(\mathbf{a}\) cho \emph{một} khoảng, dùng để ước lượng \emph{một} số là \(\mathbf{a}'\boldsymbol{\mu}\). Chẳng hạn, với \(p = 3\):
 \begin{itemize}
   \item \(\mathbf{a}' = [1, 0, 0]\), \([0, 1, 0]\), \([0, 0, 1]\) lần lượt cho khoảng của \(\mu_1\), \(\mu_2\), \(\mu_3\);
@@ -328,7 +321,6 @@ Vì vậy, ta cần xây dựng các khoảng sao cho, với xác suất \(1-\al
 
 \subsubsection{Khoảng \texorpdfstring{\(T^2\)}{T2} đồng thời}
 
-\paragraph{Từ một tổ hợp đến mọi tổ hợp.}
 Với dữ liệu \(\mathbf{x}_1, \dots, \mathbf{x}_n\) và một \(\mathbf{a}\) cụ thể, khoảng (5-21) là tập các giá trị \(\mathbf{a}'\boldsymbol{\mu}\) thỏa mãn
 \begin{equation*}
 |t| = \left|\frac{\sqrt{n}\,(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})}{\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}}}\right| \le t_{n-1}(\alpha/2),
@@ -344,7 +336,6 @@ t^2 = \frac{n(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})^2}{\mat
 \end{equation*}
 nên bài toán trở thành tìm giá trị lớn nhất của \(t^2\) theo \(\mathbf{a}\).
 
-\paragraph{Giá trị lớn nhất của \texorpdfstring{\(t^2\)}{t2}.}
 Theo Bổ trợ 5, \(\mathbf{S}\) xác định dương, nên ta áp dụng được Bổ trợ 7 với \(\mathbf{d} = \bar{\mathbf{x}} - \boldsymbol{\mu}\) và \(\mathbf{B} = \mathbf{S}\):
 \begin{equation}
 \max_{\mathbf{a}} \frac{n\bigl(\mathbf{a}'(\bar{\mathbf{x}} - \boldsymbol{\mu})\bigr)^2}{\mathbf{a}'\mathbf{S}\mathbf{a}}
@@ -353,15 +344,12 @@ Theo Bổ trợ 5, \(\mathbf{S}\) xác định dương, nên ta áp dụng đư�
 \end{equation}
 với cực đại đạt được khi \(\mathbf{a}\) tỉ lệ với \(\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu})\). Như vậy, \(T^2\) của Hotelling chính là giá trị \(t^2\) lớn nhất trong số mọi tổ hợp tuyến tính. Vì phân phối của \(T^2\) đã biết (Bổ trợ 4), ta xác định được ngay hằng số \(c^2\).
 
-\begin{center}
-\fcolorbox{fami}{fami!4}{\begin{minipage}{0.92\linewidth}
-\textbf{Kết quả 5.3}~\cite{johnson-wichern}\textbf{.} Cho \(\mathbf{X}_1, \dots, \mathbf{X}_n\) là mẫu ngẫu nhiên từ tổng thể \(N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) với \(\boldsymbol{\Sigma}\) xác định dương. Khi đó, với xác suất \(1-\alpha\), khoảng
+\subsubsection*{Kết quả 5.3 \textnormal{\cite{johnson-wichern}}}
+Cho \(\mathbf{X}_1, \dots, \mathbf{X}_n\) là mẫu ngẫu nhiên từ tổng thể \(N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) với \(\boldsymbol{\Sigma}\) xác định dương. Khi đó, với xác suất \(1-\alpha\), khoảng
 \begin{equation*}
 \mathbf{a}'\bar{\mathbf{X}} \pm \sqrt{\frac{p(n-1)}{n-p}\, F_{p,\,n-p}(\alpha)}\;\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}
 \end{equation*}
 chứa \(\mathbf{a}'\boldsymbol{\mu}\) \emph{đồng thời với mọi} \(\mathbf{a}\).
-\end{minipage}}
-\end{center}
 
 \noindent\textit{Chứng minh.} Theo (5-23), bất đẳng thức
 \begin{equation*}
@@ -375,7 +363,7 @@ Giải bất đẳng thức này theo \(\mathbf{a}'\boldsymbol{\mu}\), ta đư�
 \begin{equation*}
 \mathbf{a}'\bar{\mathbf{x}} - c\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}} \le \mathbf{a}'\boldsymbol{\mu} \le \mathbf{a}'\bar{\mathbf{x}} + c\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}.
 \end{equation*}
-Mặt khác, theo Bổ trợ 4, nếu chọn \(c^2 = \frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)\) thì \(P[T^2 \le c^2] = 1-\alpha\). Do đó, các khoảng trên đồng thời chứa \(\mathbf{a}'\boldsymbol{\mu}\) với mọi \(\mathbf{a}\), với xác suất \(1-\alpha\). \hfill\(\blacksquare\)
+Mặt khác, theo Bổ trợ 4, nếu chọn \(c^2 = \frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)\) thì \(P[T^2 \le c^2] = 1-\alpha\). Do đó, các khoảng trên đồng thời chứa \(\mathbf{a}'\boldsymbol{\mu}\) với mọi \(\mathbf{a}\), với xác suất \(1-\alpha\).\dauKetThuc
 
 \medskip
 Các khoảng này được gọi là \emph{khoảng \(T^2\)} (\emph{\(T^2\)-intervals}), vì xác suất bao phủ của chúng do phân phối của \(T^2\) quyết định. Từ đây đến hết phần này, ta viết gọn
@@ -383,8 +371,7 @@ Các khoảng này được gọi là \emph{khoảng \(T^2\)} (\emph{\(T^2\)-int
 c = \sqrt{\frac{p(n-1)}{n-p}\,F_{p,\,n-p}(\alpha)}.
 \end{equation*}
 
-\paragraph{Khoảng cho từng trung bình thành phần.}
-Lần lượt chọn \(\mathbf{a}' = [1, 0, \dots, 0]\), \([0, 1, \dots, 0]\), \dots, \([0, 0, \dots, 1]\), ta có \(\mathbf{a}'\mathbf{S}\mathbf{a} = s_{11}, s_{22}, \dots, s_{pp}\) và nhận được
+Lần lượt chọn \(\mathbf{a}\) là các vectơ đơn vị theo từng trục tọa độ. Khi \(\mathbf{a}\) ứng với trục thứ \(i\), ta có \(\mathbf{a}'\mathbf{S}\mathbf{a}=s_{ii}\). Từ đó, ta nhận được
 \begin{equation}
 \begin{aligned}
 \bar{x}_1 - \sqrt{\tfrac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)}\,\sqrt{\tfrac{s_{11}}{n}} &\le \mu_1 \le \bar{x}_1 + \sqrt{\tfrac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)}\,\sqrt{\tfrac{s_{11}}{n}}\\
@@ -395,7 +382,6 @@ Lần lượt chọn \(\mathbf{a}' = [1, 0, \dots, 0]\), \([0, 1, \dots, 0]\), \
 \end{equation}
 Tất cả các phát biểu này đồng thời đúng với hệ số tin cậy \(1-\alpha\).
 
-\paragraph{Khoảng cho hiệu hai trung bình.}
 Không cần thay đổi hệ số \(1-\alpha\), ta có thể bổ sung phát biểu về các hiệu \(\mu_i - \mu_k\). Chọn \(\mathbf{a}\) có \(a_i = 1\), \(a_k = -1\) và các thành phần còn lại bằng 0 thì
 \begin{equation*}
 \mathbf{a}'\mathbf{S}\mathbf{a} = a_i^2s_{ii} + 2a_ia_ks_{ik} + a_k^2s_{kk} = s_{ii} - 2s_{ik} + s_{kk},
@@ -405,7 +391,6 @@ do đó
 (\bar{x}_i - \bar{x}_k) - c\sqrt{\frac{s_{ii} - 2s_{ik} + s_{kk}}{n}} \le \mu_i - \mu_k \le (\bar{x}_i - \bar{x}_k) + c\sqrt{\frac{s_{ii} - 2s_{ik} + s_{kk}}{n}}. \tag{5-25}
 \end{equation}
 
-\paragraph{Elip cho một cặp trung bình.}
 Theo Kết quả 5A.2 trong Phụ lục 5A của giáo trình~\cite{johnson-wichern}, ta còn có thể phát biểu rằng cặp \((\mu_i, \mu_k)\) thuộc elip có tâm tại \((\bar{x}_i, \bar{x}_k)\):
 \begin{equation}
 n\,[\,\bar{x}_i - \mu_i,\ \bar{x}_k - \mu_k\,]
@@ -414,10 +399,8 @@ n\,[\,\bar{x}_i - \mu_i,\ \bar{x}_k - \mu_k\,]
 \end{equation}
 Ta có thể chứng minh trực tiếp như sau. Chỉ xét các vectơ \(\mathbf{a}\) có mọi thành phần bằng 0 trừ \(a_i\) và \(a_k\). Áp dụng Bổ trợ 7 với \(\mathbf{B}\) là ma trận con \(2 \times 2\) của \(\mathbf{S}\) ứng với hai biến \(i\), \(k\), ta thấy giá trị lớn nhất của \(t^2\) trên tập các vectơ đó đúng bằng vế trái của (5-26). Giá trị này không vượt quá cực đại trên mọi \(\mathbf{a}\), tức là không vượt quá \(T^2\). Vì vậy, (5-26) đúng mỗi khi \(T^2 \le c^2\). Lưu ý rằng vế phải vẫn dùng \(p\) là số biến của toàn bộ bài toán, không phải 2. So với hai khoảng riêng cho \(\mu_i\) và \(\mu_k\), elip này phản ánh thêm mối liên hệ giữa hai biến thông qua hiệp phương sai mẫu \(s_{ik}\).
 
-\paragraph{Độ tin cậy của toàn bộ phát biểu và việc dò quét dữ liệu.}
 Các phát biểu (5-24), (5-25) và (5-26) đều được suy ra từ cùng một biến cố \(T^2 \le c^2\). Vì thế, dù đưa ra bao nhiêu phát biểu, toàn bộ tập phát biểu ấy vẫn đúng đồng thời với xác suất ít nhất \(1-\alpha\). Nhờ tính chất này, khoảng \(T^2\) rất phù hợp với việc \emph{dò quét dữ liệu} (\emph{data snooping}): ta được phép khảo sát dữ liệu trước, rồi mới chọn những tổ hợp \(\mathbf{a}'\boldsymbol{\mu}\) đáng quan tâm mà không làm giảm độ tin cậy. Với khoảng \(t\) trong (5-21) thì không thể làm như vậy, vì \(\mathbf{a}\) phải được cố định trước khi xem dữ liệu.
 
-\paragraph{Ý nghĩa hình học.}
 Khoảng \(T^2\) cho \(\mu_i\) là \emph{hình chiếu}, hay \emph{bóng}, của ellipsoid tin cậy (5-18) lên trục \(\mu_i\) \cite[Phụ lục 5A, Kết quả 5A.1]{johnson-wichern}. Ta chứng minh điều này qua hai ý.
 \begin{itemize}
   \item Theo chứng minh của Kết quả 5.3, mọi \(\boldsymbol{\mu}\) thuộc ellipsoid đều có \(\mathbf{a}'\boldsymbol{\mu}\) nằm trong khoảng \(T^2\).
@@ -434,25 +417,25 @@ Khoảng \(T^2\) cho \(\mu_i\) là \emph{hình chiếu}, hay \emph{bóng}, của
 \end{itemize}
 Chọn \(\mathbf{a}\) là vectơ đơn vị thứ \(i\), ta được kết luận cho \(\mu_i\). Ví dụ sau minh họa điều này với \(p = 2\).
 
-\subsubsection{Ví dụ 5.4: Khoảng đồng thời là hình chiếu của elip tin cậy}
+\begin{viduBaoCao}{5.4}{Khoảng đồng thời là hình chiếu của elip tin cậy}
 
 Ví dụ này lấy từ giáo trình~\cite[Ví dụ 5.4]{johnson-wichern}. Xét lại dữ liệu bức xạ lò vi sóng ở Ví dụ 5.3. Hai biến là căn bậc bốn của mức bức xạ đo khi cửa đóng (\(X_1\)) và khi cửa mở (\(X_2\)), với \(n = 42\), \(p = 2\) và
 \begin{equation*}
-\bar{\mathbf{x}} = \begin{bmatrix} 0.564 \\ 0.603 \end{bmatrix}, \qquad
-\mathbf{S} = \begin{bmatrix} 0.0144 & 0.0117 \\ 0.0117 & 0.0146 \end{bmatrix}.
+\bar{\mathbf{x}} = \begin{bmatrix} 0{,}564 \\ 0{,}603 \end{bmatrix}, \qquad
+\mathbf{S} = \begin{bmatrix} 0{,}0144 & 0{,}0117 \\ 0{,}0117 & 0{,}0146 \end{bmatrix}.
 \end{equation*}
-Với \(F_{2,\,40}(0.05) = 3.23\), ta có
+Với \(F_{2,\,40}(0{,}05) = 3{,}23\), ta có
 \begin{equation*}
-c^2 = \frac{p(n-1)}{n-p}F_{p,\,n-p}(0.05) = \frac{2(41)}{40}(3.23) = 6.62.
+c^2 = \frac{p(n-1)}{n-p}F_{p,\,n-p}(0{,}05) = \frac{2(41)}{40}(3{,}23) = 6{,}62.
 \end{equation*}
 Theo (5-24), các khoảng \(T^2\) đồng thời 95\% cho hai trung bình thành phần là
 \begin{align*}
-\mu_1\colon\quad & \bar{x}_1 \pm c\sqrt{\frac{s_{11}}{n}} = 0.564 \pm \sqrt{6.62}\,\sqrt{\frac{0.0144}{42}} = 0.564 \pm 0.048, \quad\text{hay}\quad (0.516,\ 0.612),\\
-\mu_2\colon\quad & \bar{x}_2 \pm c\sqrt{\frac{s_{22}}{n}} = 0.603 \pm \sqrt{6.62}\,\sqrt{\frac{0.0146}{42}} = 0.603 \pm 0.048, \quad\text{hay}\quad (0.555,\ 0.651).
+\mu_1\colon\quad & \bar{x}_1 \pm c\sqrt{\frac{s_{11}}{n}} = 0{,}564 \pm \sqrt{6{,}62}\,\sqrt{\frac{0{,}0144}{42}} = 0{,}564 \pm 0{,}048, \quad\text{hay}\quad (0{,}516;\ 0{,}612),\\
+\mu_2\colon\quad & \bar{x}_2 \pm c\sqrt{\frac{s_{22}}{n}} = 0{,}603 \pm \sqrt{6{,}62}\,\sqrt{\frac{0{,}0146}{42}} = 0{,}603 \pm 0{,}048, \quad\text{hay}\quad (0{,}555;\ 0{,}651).
 \end{align*}
 Hình~\ref{fig:hiep-hinh-chieu-5-4} vẽ lại elip tin cậy 95\% của Ví dụ 5.3 cùng hai khoảng này. Các đường gạch đứt tiếp xúc với elip và cắt hai trục đúng tại đầu mút của hai khoảng. Chẳng hạn, đường bên phải tiếp xúc với elip tại điểm
 \begin{equation*}
-\boldsymbol{\mu}^{+} = \begin{bmatrix} 0.564 \\ 0.603 \end{bmatrix} + \frac{\sqrt{6.62}}{\sqrt{42(0.0144)}}\begin{bmatrix} 0.0144 \\ 0.0117 \end{bmatrix} = \begin{bmatrix} 0.612 \\ 0.642 \end{bmatrix},
+\boldsymbol{\mu}^{+} = \begin{bmatrix} 0{,}564 \\ 0{,}603 \end{bmatrix} + \frac{\sqrt{6{,}62}}{\sqrt{42(0{,}0144)}}\begin{bmatrix} 0{,}0144 \\ 0{,}0117 \end{bmatrix} = \begin{bmatrix} 0{,}612 \\ 0{,}642 \end{bmatrix},
 \end{equation*}
 có hoành độ bằng đầu mút trên của khoảng cho \(\mu_1\).
 
@@ -471,10 +454,10 @@ có hoành độ bằng đầu mút trên của khoảng cho \(\mu_1\).
   \draw[dashed] (0.5164,0.535) -- (0.5164,0.651) -- (0.6116,0.651) -- (0.6116,0.535);
   \draw[dashed] (0.495,0.555) -- (0.6116,0.555) (0.495,0.651) -- (0.5164,0.651);
   \draw[very thick, fami] (0.5164,0.535) -- (0.6116,0.535) (0.495,0.555) -- (0.495,0.651);
-  \node[below] at (0.5164,0.533) {\(0.516\)};
-  \node[below] at (0.6116,0.533) {\(0.612\)};
-  \node[left] at (0.494,0.555) {\(0.555\)};
-  \node[left] at (0.494,0.651) {\(0.651\)};
+  \node[below] at (0.5164,0.533) {\(0{,}516\)};
+  \node[below] at (0.6116,0.533) {\(0{,}612\)};
+  \node[left] at (0.494,0.555) {\(0{,}555\)};
+  \node[left] at (0.494,0.651) {\(0{,}651\)};
   % Hình chữ nhật từ hai khoảng t
   \draw[densely dotted, thick] (0.5266,0.5653) rectangle (0.6014,0.6407);
   \fill (0.564,0.603) circle (1.3pt) node[above left] {\(\bar{\mathbf{x}}\)};
@@ -484,23 +467,22 @@ có hoành độ bằng đầu mút trên của khoảng cho \(\mu_1\).
 \label{fig:hiep-hinh-chieu-5-4}
 \end{figure}
 
-\paragraph{Nhận xét.}
-Hai khoảng \(T^2\) tạo thành hình chữ nhật chứa trọn elip, nhưng không thay thế được elip. Xét điểm \(A = (0.595,\ 0.572)\): từng tọa độ của \(A\) đều thuộc khoảng \(T^2\) tương ứng, song dùng \(\mathbf{S}^{-1}\) ở Ví dụ 5.3 ta tính được
+Hai khoảng \(T^2\) tạo thành hình chữ nhật chứa trọn elip, nhưng không thay thế được elip. Xét điểm \(A = (0{,}595;\ 0{,}572)\): từng tọa độ của \(A\) đều thuộc khoảng \(T^2\) tương ứng, song dùng \(\mathbf{S}^{-1}\) ở Ví dụ 5.3 ta tính được
 \begin{multline*}
-T^2 = 42\bigl[203.018(-0.031)^2 + 200.228(0.031)^2 \\
- - 2(163.391)(-0.031)(0.031)\bigr] = 29.5 > 6.62,
+T^2 = 42\bigl[203{,}018(-0{,}031)^2 + 200{,}228(0{,}031)^2 \\
+ - 2(163{,}391)(-0{,}031)(0{,}031)\bigr] = 29{,}5 > 6{,}62,
 \end{multline*}
 nên \(A\) không phải là giá trị hợp lý của \(\boldsymbol{\mu}\). Do hai biến tương quan dương mạnh, dữ liệu không ủng hộ khả năng \(\mu_1\) cao đồng thời \(\mu_2\) thấp. Các khoảng riêng cho \(\mu_1\) và \(\mu_2\) không cho thấy điều này.
 
 Khoảng cho hiệu thì có thể phản ánh được. Áp dụng (5-25) cho \(\mu_2 - \mu_1\), ta có
 \begin{equation*}
-(0.603 - 0.564) \pm \sqrt{6.62}\,\sqrt{\frac{0.0146 + 0.0144 - 2(0.0117)}{42}} = 0.039 \pm 0.030,
+(0{,}603 - 0{,}564) \pm \sqrt{6{,}62}\,\sqrt{\frac{0{,}0146 + 0{,}0144 - 2(0{,}0117)}{42}} = 0{,}039 \pm 0{,}030,
 \end{equation*}
-hay \((0.009,\ 0.069)\). Khoảng này không chứa 0, nên với độ tin cậy đồng thời 95\%, mức bức xạ trung bình (theo thang căn bậc bốn) khi cửa mở cao hơn khi cửa đóng. Trong khi đó, hai khoảng riêng cho \(\mu_1\) và \(\mu_2\) chồng lên nhau khá nhiều, nên chỉ nhìn vào chúng thì không rút ra được kết luận này.
+hay \((0{,}009;\ 0{,}069)\). Khoảng này không chứa 0, nên với độ tin cậy đồng thời 95\%, mức bức xạ trung bình (theo thang căn bậc bốn) khi cửa mở cao hơn khi cửa đóng. Trong khi đó, hai khoảng riêng cho \(\mu_1\) và \(\mu_2\) chồng lên nhau khá nhiều, nên chỉ nhìn vào chúng thì không rút ra được kết luận này.
+\end{viduBaoCao}
 
-\subsubsection{Ví dụ 5.5: Khoảng đồng thời và elip tin cậy cho điểm kiểm tra đại học}
+\begin{viduBaoCao}{5.5}{Khoảng đồng thời và elip tin cậy cho điểm kiểm tra đại học}
 
-\paragraph{Dữ liệu.}
 Ví dụ này lấy từ giáo trình~\cite[Ví dụ 5.5]{johnson-wichern}. Bảng~\ref{tab:hiep-du-lieu-5-5} ghi điểm của \(n = 87\) sinh viên đại học ở ba bài kiểm tra. Biến \(X_1\) là điểm khoa học xã hội và lịch sử, thuộc Chương trình Kiểm tra Trình độ Đại học (CLEP). Hai biến \(X_2\) (ngôn ngữ) và \(X_3\) (khoa học) thuộc Bài kiểm tra Năng lực Đại học (CQT).
 
 \begin{table}[!htb]
@@ -552,13 +534,12 @@ STT & \(X_1\) & \(X_2\) & \(X_3\) & STT & \(X_1\) & \(X_2\) & \(X_3\) & STT & \(
 \end{minipage}
 \end{table}
 
-Từ dữ liệu này, ta có\footnote{Giáo trình in \(\bar{x}_1 = 526.29\). Tính lại từ 87 quan sát của Bảng 5.2 cho \(\bar{x}_1 = 526.59\). Giá trị này cũng khớp với khoảng \((503.06,\ 550.12)\) mà giáo trình đưa ra, nên báo cáo dùng \(526.59\).}
+Từ dữ liệu này, ta có\footnote{Giáo trình in \(\bar{x}_1 = 526{,}29\). Tính lại từ 87 quan sát của Bảng 5.2 cho \(\bar{x}_1 = 526{,}59\). Giá trị này cũng khớp với khoảng \((503{,}06;\ 550{,}12)\) mà giáo trình đưa ra, nên báo cáo dùng \(526{,}59\).}
 \begin{equation*}
-\bar{\mathbf{x}} = \begin{bmatrix} 526.59 \\ 54.69 \\ 25.13 \end{bmatrix}, \qquad
-\mathbf{S} = \begin{bmatrix} 5808.06 & 597.84 & 222.03 \\ 597.84 & 126.05 & 23.39 \\ 222.03 & 23.39 & 23.11 \end{bmatrix}.
+\bar{\mathbf{x}} = \begin{bmatrix} 526{,}59 \\ 54{,}69 \\ 25{,}13 \end{bmatrix}, \qquad
+\mathbf{S} = \begin{bmatrix} 5\,808{,}06 & 597{,}84 & 222{,}03 \\ 597{,}84 & 126{,}05 & 23{,}39 \\ 222{,}03 & 23{,}39 & 23{,}11 \end{bmatrix}.
 \end{equation*}
 
-\paragraph{Kiểm tra giả thiết chuẩn.}
 Kết quả 5.3 giả thiết tổng thể có phân phối chuẩn, nên trước khi tính, ta xem đồ thị Q--Q của từng biến ở Hình~\ref{fig:hiep-qq-5-5}, dựng theo cách trình bày trong~\cite[Mục 4.6]{johnson-wichern}. Với mỗi biến, ta sắp xếp mẫu theo thứ tự \(x_{(1)} \le x_{(2)} \le \dots \le x_{(87)}\), tính các phân vị chuẩn \(q_{(j)} = \Phi^{-1}\bigl((j - \tfrac{1}{2})/87\bigr)\), rồi vẽ các điểm \((q_{(j)},\ x_{(j)})\). Nếu dữ liệu tuân theo phân phối chuẩn, các điểm nằm gần đường thẳng \(x = \bar{x}_i + \sqrt{s_{ii}}\,q\). Mức độ thẳng của đồ thị được đo bằng hệ số tương quan mẫu giữa \(x_{(j)}\) và \(q_{(j)}\):
 \begin{equation*}
 r_Q = \frac{\sum_{j=1}^{n}(x_{(j)} - \bar{x})(q_{(j)} - \bar{q})}{\sqrt{\sum_{j=1}^{n}(x_{(j)} - \bar{x})^2}\,\sqrt{\sum_{j=1}^{n}(q_{(j)} - \bar{q})^2}}.
@@ -573,32 +554,30 @@ Giá trị \(r_Q\) càng gần 1 thì dữ liệu càng phù hợp với phân p
 \end{figure}
 
 \begin{itemize}
-  \item \(X_1\) và \(X_3\): các điểm bám khá sát đường thẳng, nên có thể coi hai biến này xấp xỉ chuẩn. Hệ số tương quan của hai đồ thị đều bằng \(r_Q \approx 0.995\).
-  \item \(X_2\): phần giữa khớp tốt, nhưng cả hai đầu đều nằm dưới đường thẳng. Ba điểm thấp nhất là 25, 28, 28, trong khi giá trị kỳ vọng nếu dữ liệu chuẩn là khoảng 26, 31 và 33. Điểm cao nhất là 75, trong khi giá trị kỳ vọng là khoảng 83. Hệ số tương quan \(r_Q \approx 0.986\) cũng thấp nhất trong ba biến.
+  \item \(X_1\) và \(X_3\): các điểm bám khá sát đường thẳng, nên có thể coi hai biến này xấp xỉ chuẩn. Hệ số tương quan của hai đồ thị đều bằng \(r_Q \approx 0{,}995\).
+  \item \(X_2\): phần giữa khớp tốt, nhưng cả hai đầu đều nằm dưới đường thẳng. Ba điểm thấp nhất là 25, 28, 28, trong khi giá trị kỳ vọng nếu dữ liệu chuẩn là khoảng 26, 31 và 33. Điểm cao nhất là 75, trong khi giá trị kỳ vọng là khoảng 83. Hệ số tương quan \(r_Q \approx 0{,}986\) cũng thấp nhất trong ba biến.
 \end{itemize}
 Các điểm xếp thành từng bậc ngang vì điểm kiểm tra là số nguyên và có nhiều giá trị trùng nhau. Đây không phải là dấu hiệu bất thường. Nhìn chung, trừ điểm ngôn ngữ, dữ liệu không lệch nghiêm trọng khỏi phân phối chuẩn. Giáo trình cũng nhận xét như vậy sau khi xem thêm các biểu đồ phân tán hai chiều~\cite[Ví dụ 5.5]{johnson-wichern}. Hơn nữa, cỡ mẫu 87 đủ lớn để áp dụng phương pháp ngay cả khi dữ liệu không hoàn toàn chuẩn. Cơ sở của nhận định này là Kết quả 5.5 của giáo trình, được trình bày ở Mục~\ref{sec:suy-luan-mau-lon}.
 
-\paragraph{Khoảng cho từng trung bình.}
-Với \(p = 3\) và \(F_{3,\,84}(0.05) = 2.7\), ta có
+Với \(p = 3\) và \(F_{3,\,84}(0{,}05) = 2{,}7\), ta có
 \begin{equation*}
-c^2 = \frac{p(n-1)}{n-p}F_{p,\,n-p}(0.05) = \frac{3(87-1)}{87-3}\,F_{3,\,84}(0.05) = \frac{3(86)}{84}(2.7) = 8.29.
+c^2 = \frac{p(n-1)}{n-p}F_{p,\,n-p}(0{,}05) = \frac{3(87-1)}{87-3}\,F_{3,\,84}(0{,}05) = \frac{3(86)}{84}(2{,}7) = 8{,}29.
 \end{equation*}
 Theo (5-24), các khoảng \(T^2\) đồng thời 95\% là
 \begin{align*}
-\mu_1\colon\quad & 526.59 \pm \sqrt{8.29}\,\sqrt{\frac{5808.06}{87}} = 526.59 \pm 23.53, & \text{hay}\quad & 503.06 \le \mu_1 \le 550.12,\\
-\mu_2\colon\quad & 54.69 \pm \sqrt{8.29}\,\sqrt{\frac{126.05}{87}} = 54.69 \pm 3.47, & \text{hay}\quad & 51.22 \le \mu_2 \le 58.16,\\
-\mu_3\colon\quad & 25.13 \pm \sqrt{8.29}\,\sqrt{\frac{23.11}{87}} = 25.13 \pm 1.48, & \text{hay}\quad & 23.65 \le \mu_3 \le 26.61.
+\mu_1\colon\quad & 526{,}59 \pm \sqrt{8{,}29}\,\sqrt{\frac{5\,808{,}06}{87}} = 526{,}59 \pm 23{,}53, & \text{hay}\quad & 503{,}06 \le \mu_1 \le 550{,}12,\\
+\mu_2\colon\quad & 54{,}69 \pm \sqrt{8{,}29}\,\sqrt{\frac{126{,}05}{87}} = 54{,}69 \pm 3{,}47, & \text{hay}\quad & 51{,}22 \le \mu_2 \le 58{,}16,\\
+\mu_3\colon\quad & 25{,}13 \pm \sqrt{8{,}29}\,\sqrt{\frac{23{,}11}{87}} = 25{,}13 \pm 1{,}48, & \text{hay}\quad & 23{,}65 \le \mu_3 \le 26{,}61.
 \end{align*}
 Độ tin cậy 95\% ở đây là cho khẳng định rằng \emph{cả ba} phát biểu trên cùng đúng. Vì phải bảo đảm điều này, các khoảng \(T^2\) rộng hơn khoảng \(t\) tính cho từng biến. Chúng cũng có thể rộng hơn mức cần thiết nếu ta chỉ quan tâm đến ba trung bình, vì với cùng độ tin cậy đó, ta còn được phép phát biểu về các hiệu và các cặp trung bình như dưới đây.
 
-\paragraph{Khoảng cho các hiệu.}
 Với \(\mathbf{a}' = [0, 1, -1]\), khoảng cho \(\mu_2 - \mu_3\) theo (5-25) có hai đầu mút
 \begin{align*}
 (\bar{x}_2 - \bar{x}_3) \pm c\sqrt{\frac{s_{22} + s_{33} - 2s_{23}}{n}}
-&= (54.69 - 25.13) \pm \sqrt{8.29}\,\sqrt{\frac{126.05 + 23.11 - 2(23.39)}{87}}\\
-&= 29.56 \pm 3.12,
+&= (54{,}69 - 25{,}13) \pm \sqrt{8{,}29}\,\sqrt{\frac{126{,}05 + 23{,}11 - 2(23{,}39)}{87}}\\
+&= 29{,}56 \pm 3{,}12,
 \end{align*}
-nên \(26.44 \le \mu_2 - \mu_3 \le 32.68\). Khoảng này hẹp hơn khoảng \((24.61,\ 34.51)\) nhận được khi trừ trực tiếp các đầu mút của hai khoảng cho \(\mu_2\) và \(\mu_3\). Điều này luôn đúng, vì theo Bổ trợ 6 áp dụng cho các độ lệch so với trung bình của hai biến, \(|s_{23}| \le \sqrt{s_{22}s_{33}}\), nên
+nên \(26{,}44 \le \mu_2 - \mu_3 \le 32{,}68\). Khoảng này hẹp hơn khoảng \((24{,}61;\ 34{,}51)\) nhận được khi trừ trực tiếp các đầu mút của hai khoảng cho \(\mu_2\) và \(\mu_3\). Điều này luôn đúng, vì theo Bổ trợ 6 áp dụng cho các độ lệch so với trung bình của hai biến, \(|s_{23}| \le \sqrt{s_{22}s_{33}}\), nên
 \begin{equation*}
 \sqrt{s_{22} + s_{33} - 2s_{23}} \le \sqrt{s_{22} + s_{33} + 2\sqrt{s_{22}s_{33}}} = \sqrt{s_{22}} + \sqrt{s_{33}}.
 \end{equation*}
@@ -606,35 +585,33 @@ Hiệp phương sai \(s_{23}\) càng lớn thì khoảng cho hiệu càng hẹp.
 
 Tương tự, hai hiệu còn lại có khoảng
 \begin{align*}
-\mu_1 - \mu_2\colon\quad & 471.90 \pm \sqrt{8.29}\,\sqrt{\frac{5808.06 + 126.05 - 2(597.84)}{87}} = 471.90 \pm 21.25,\\
-\mu_1 - \mu_3\colon\quad & 501.46 \pm \sqrt{8.29}\,\sqrt{\frac{5808.06 + 23.11 - 2(222.03)}{87}} = 501.46 \pm 22.66,
+\mu_1 - \mu_2\colon\quad & 471{,}90 \pm \sqrt{8{,}29}\,\sqrt{\frac{5\,808{,}06 + 126{,}05 - 2(597{,}84)}{87}} = 471{,}90 \pm 21{,}25,\\
+\mu_1 - \mu_3\colon\quad & 501{,}46 \pm \sqrt{8{,}29}\,\sqrt{\frac{5\,808{,}06 + 23{,}11 - 2(222{,}03)}{87}} = 501{,}46 \pm 22{,}66,
 \end{align*}
-hay lần lượt là \((450.65,\ 493.15)\) và \((478.80,\ 524.12)\). Cả sáu phát biểu, gồm ba trung bình và ba hiệu, vẫn cùng đúng với độ tin cậy ít nhất 95\%. Tuy nhiên, \(X_1\) thuộc một chương trình kiểm tra khác và có thang điểm lớn hơn hẳn. Vì vậy, hai hiệu chứa \(\mu_1\) chủ yếu minh họa cách tính, không nên hiểu là chênh lệch về năng lực giữa các môn.
+hay lần lượt là \((450{,}65;\ 493{,}15)\) và \((478{,}80;\ 524{,}12)\). Cả sáu phát biểu, gồm ba trung bình và ba hiệu, vẫn cùng đúng với độ tin cậy ít nhất 95\%. Tuy nhiên, \(X_1\) thuộc một chương trình kiểm tra khác và có thang điểm lớn hơn hẳn. Vì vậy, hai hiệu chứa \(\mu_1\) chủ yếu minh họa cách tính, không nên hiểu là chênh lệch về năng lực giữa các môn.
 
-\paragraph{Elip cho từng cặp trung bình.}
-Với cặp \((\mu_2, \mu_3)\), bất đẳng thức (5-26) trở thành\footnote{Giáo trình in các hệ số 0.849, 4.633 và 0.859. Các hệ số ở đây được tính từ \(\mathbf{S}\) đã làm tròn đến hai chữ số thập phân như trên, nên lệch không quá 0.002.}
+Với cặp \((\mu_2, \mu_3)\), bất đẳng thức (5-26) trở thành\footnote{Giáo trình in các hệ số 0{,}849, 4{,}633 và 0{,}859. Các hệ số ở đây được tính từ \(\mathbf{S}\) đã làm tròn đến hai chữ số thập phân như trên, nên lệch không quá 0{,}002.}
 \begin{multline*}
-87\,[\,54.69 - \mu_2,\ 25.13 - \mu_3\,]
-\begin{bmatrix} 126.05 & 23.39 \\ 23.39 & 23.11 \end{bmatrix}^{-1}
-\begin{bmatrix} 54.69 - \mu_2 \\ 25.13 - \mu_3 \end{bmatrix}\\
-= 0.850(54.69 - \mu_2)^2 + 4.635(25.13 - \mu_3)^2 \\
-- 2(0.860)(54.69 - \mu_2)(25.13 - \mu_3) \le 8.29.
+87\,[\,54{,}69 - \mu_2;\ 25{,}13 - \mu_3\,]
+\begin{bmatrix} 126{,}05 & 23{,}39 \\ 23{,}39 & 23{,}11 \end{bmatrix}^{-1}
+\begin{bmatrix} 54{,}69 - \mu_2 \\ 25{,}13 - \mu_3 \end{bmatrix}\\
+= 0{,}850(54{,}69 - \mu_2)^2 + 4{,}635(25{,}13 - \mu_3)^2 \\
+- 2(0{,}860)(54{,}69 - \mu_2)(25{,}13 - \mu_3) \le 8{,}29.
 \end{multline*}
 Làm tương tự, với cặp \((\mu_1, \mu_2)\) ta được
 \begin{multline*}
-0.0293(526.59 - \mu_1)^2 + 1.349(54.69 - \mu_2)^2 \\
-- 2(0.139)(526.59 - \mu_1)(54.69 - \mu_2) \le 8.29,
+0{,}0293(526{,}59 - \mu_1)^2 + 1{,}349(54{,}69 - \mu_2)^2 \\
+- 2(0{,}139)(526{,}59 - \mu_1)(54{,}69 - \mu_2) \le 8{,}29,
 \end{multline*}
 và với cặp \((\mu_1, \mu_3)\) ta được
 \begin{multline*}
-0.0237(526.59 - \mu_1)^2 + 5.950(25.13 - \mu_3)^2 \\
-- 2(0.227)(526.59 - \mu_1)(25.13 - \mu_3) \le 8.29.
+0{,}0237(526{,}59 - \mu_1)^2 + 5{,}950(25{,}13 - \mu_3)^2 \\
+- 2(0{,}227)(526{,}59 - \mu_1)(25{,}13 - \mu_3) \le 8{,}29.
 \end{multline*}
 Hình~\ref{fig:hiep-elip-5-5} vẽ cả ba elip. Hình chiếu của mỗi elip lên các trục chính là các khoảng \(T^2\) vừa tính. Để so sánh hình dạng của chúng, đặt \(u = (\mu_i - \bar{x}_i)\big/\bigl(c\sqrt{s_{ii}/n}\bigr)\), \(v = (\mu_k - \bar{x}_k)\big/\bigl(c\sqrt{s_{kk}/n}\bigr)\) và \(r_{ik} = s_{ik}/\sqrt{s_{ii}s_{kk}}\). Khi đó (5-26) trở thành
 \begin{equation*}
 \frac{u^2 - 2r_{ik}uv + v^2}{1 - r_{ik}^2} \le 1.
 \end{equation*}
-Đây là elip có hai bán trục \(\sqrt{1 + r_{ik}}\) và \(\sqrt{1 - r_{ik}}\), nằm theo hai đường chéo \(v = u\) và \(v = -u\). Vì vậy, trong Hình~\ref{fig:hiep-elip-5-5}, nơi mỗi trục được chia theo độ rộng của khoảng \(T^2\), elip càng dẹt khi \(|r_{ik}|\) càng lớn. Cặp \((\mu_1, \mu_2)\) có elip dẹt nhất với \(r_{12} = 0.70\), còn \(r_{13} = 0.61\) và \(r_{23} = 0.43\). Cả ba elip đều nghiêng lên vì các hệ số tương quan đều dương: nếu một trung bình nằm ở phía cao của khoảng thì những giá trị hợp lý của trung bình kia cũng lệch về phía cao.
 
 \begin{figure}[htbp]
 \centering
@@ -654,17 +631,19 @@ Hình~\ref{fig:hiep-elip-5-5} vẽ cả ba elip. Hình chiếu của mỗi elip 
     \node[left] at (-1.45,1) {\(#9\)};
   \end{scope}}
 \begin{tikzpicture}[x=1.22cm, y=1.22cm, >=stealth, font=\footnotesize]
-  \hiepelip{0cm}{0.699}{0.715}{\mu_1}{\mu_2}{503.06}{550.12}{51.22}{58.16}
-  \hiepelip{5.2cm}{0.606}{0.795}{\mu_1}{\mu_3}{503.06}{550.12}{23.65}{26.61}
-  \hiepelip{10.4cm}{0.433}{0.901}{\mu_2}{\mu_3}{51.22}{58.16}{23.65}{26.61}
+  \hiepelip{0cm}{0.699}{0.715}{\mu_1}{\mu_2}{503{,}06}{550{,}12}{51{,}22}{58{,}16}
+  \hiepelip{5.2cm}{0.606}{0.795}{\mu_1}{\mu_3}{503{,}06}{550{,}12}{23{,}65}{26{,}61}
+  \hiepelip{10.4cm}{0.433}{0.901}{\mu_2}{\mu_3}{51{,}22}{58{,}16}{23{,}65}{26{,}61}
 \end{tikzpicture}
 \caption{Elip tin cậy 95\% cho từng cặp trung bình và các khoảng \(T^2\) đồng thời (dữ liệu điểm kiểm tra đại học). Tỉ lệ trên các trục được chọn riêng để dễ quan sát.}
 \label{fig:hiep-elip-5-5}
 \end{figure}
 
+Đây là elip có hai bán trục \(\sqrt{1 + r_{ik}}\) và \(\sqrt{1 - r_{ik}}\), nằm theo hai đường chéo \(v = u\) và \(v = -u\). Vì vậy, trong Hình~\ref{fig:hiep-elip-5-5}, nơi mỗi trục được chia theo độ rộng của khoảng \(T^2\), elip càng dẹt khi \(|r_{ik}|\) càng lớn. Cặp \((\mu_1, \mu_2)\) có elip dẹt nhất với \(r_{12} = 0{,}70\), còn \(r_{13} = 0{,}61\) và \(r_{23} = 0{,}43\). Cả ba elip đều nghiêng lên vì các hệ số tương quan đều dương: nếu một trung bình nằm ở phía cao của khoảng thì những giá trị hợp lý của trung bình kia cũng lệch về phía cao.
+\end{viduBaoCao}
+
 \subsubsection{So sánh với khoảng tin cậy cho từng thành phần}
 
-\paragraph{Khoảng \texorpdfstring{\(t\)}{t} cho từng thành phần.}
 Một cách làm khác là xét từng trung bình \(\mu_i\) một (\emph{one at a time}). Trong (5-21), ta chọn \(\mathbf{a}\) có \(a_i = 1\) và các thành phần còn lại bằng 0. Cách này bỏ qua cấu trúc hiệp phương sai của \(p\) biến và cho các khoảng
 \begin{equation}
 \begin{aligned}
@@ -676,7 +655,6 @@ Một cách làm khác là xét từng trung bình \(\mu_i\) một (\emph{one at
 \end{equation}
 Khoảng (5-27) có cùng tâm \(\bar{x}_i\) và cùng sai số chuẩn \(\sqrt{s_{ii}/n}\) với khoảng (5-24). Hai loại khoảng chỉ khác nhau ở hệ số nhân, là \(t_{n-1}(\alpha/2)\) hoặc \(c\).
 
-\paragraph{Độ tin cậy chung của các khoảng \texorpdfstring{\(t\)}{t}.}
 Trước khi lấy mẫu, khoảng thứ \(i\) trong (5-27) chứa \(\mu_i\) với xác suất \(1-\alpha\). Tuy nhiên, xác suất để \emph{tất cả} các khoảng cùng chứa các \(\mu_i\) tương ứng phụ thuộc vào \(\boldsymbol{\Sigma}\) chưa biết. Nói chung, ta không biết giá trị của nó, chỉ biết rằng nó không vượt quá \(1-\alpha\). Thật vậy, gọi \(A_i\) là biến cố ``khoảng thứ \(i\) chứa \(\mu_i\)'' thì
 \begin{equation*}
 P(A_1 \cap A_2 \cap \dots \cap A_p) \le \min_i P(A_i) = 1-\alpha,
@@ -703,7 +681,7 @@ P[\,\text{mọi khoảng } t \text{ trong (5-27) đều chứa } \mu_i \text{ t�
 &= (1-\alpha)(1-\alpha)\cdots(1-\alpha)\\
 &= (1-\alpha)^p.
 \end{align*}
-Với \(1-\alpha = 0.95\), xác suất này giảm nhanh khi số biến tăng:
+Với \(1-\alpha = 0{,}95\), xác suất này giảm nhanh khi số biến tăng:
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.15}
@@ -711,64 +689,63 @@ Với \(1-\alpha = 0.95\), xác suất này giảm nhanh khi số biến tăng:
 \toprule
 \(p\) & 1 & 2 & 3 & 6 & 10 \\
 \midrule
-\((0.95)^p\) & 0.95 & 0.90 & 0.86 & 0.74 & 0.60 \\
+\((0{,}95)^p\) & 0{,}95 & 0{,}90 & 0{,}86 & 0{,}74 & 0{,}60 \\
 \bottomrule
 \end{tabular}
 \end{center}
 Chẳng hạn, với \(p = 6\), dù mỗi khoảng có độ tin cậy 95\%, khẳng định chung cho cả sáu trung bình chỉ đúng với xác suất khoảng 74\%. Khả năng có ít nhất một khoảng sai là khoảng 26\%, chứ không phải 5\%.
 
-\paragraph{Cái giá của độ tin cậy đồng thời.}
 Để bảo đảm với xác suất \(1-\alpha\) rằng mọi phát biểu về các trung bình thành phần cùng đúng, các khoảng phải rộng hơn khoảng \(t\) riêng lẻ. Với khoảng \(T^2\), điều này thể hiện ở chỗ \(c \ge t_{n-1}(\alpha/2)\). Thật vậy, với mỗi \(\mathbf{a}\) cố định, (5-23) cho \(t^2 \le T^2\), nên
 \begin{equation*}
 P[t^2 \le c^2] \ge P[T^2 \le c^2] = 1-\alpha = P[t^2 \le t_{n-1}^2(\alpha/2)],
 \end{equation*}
 suy ra \(c^2 \ge t_{n-1}^2(\alpha/2)\), với dấu bằng chỉ khi \(p = 1\).
 
-Mức rộng hơn cụ thể phụ thuộc vào \(p\), \(n\) và \(1-\alpha\). Chẳng hạn, với \(1-\alpha = 0.95\), \(n = 15\) và \(p = 4\), hệ số nhân của \(\sqrt{s_{ii}/n}\) trong (5-24) và (5-27) lần lượt là
+Mức rộng hơn cụ thể phụ thuộc vào \(p\), \(n\) và \(1-\alpha\). Chẳng hạn, với \(1-\alpha = 0{,}95\), \(n = 15\) và \(p = 4\), hệ số nhân của \(\sqrt{s_{ii}/n}\) trong (5-24) và (5-27) lần lượt là
 \begin{equation*}
-c = \sqrt{\frac{p(n-1)}{n-p}\,F_{p,\,n-p}(0.05)} = \sqrt{\frac{4(14)}{11}\,(3.357)} = 4.13
-\qquad\text{và}\qquad t_{14}(0.025) = 2.145.
+c = \sqrt{\frac{p(n-1)}{n-p}\,F_{p,\,n-p}(0{,}05)} = \sqrt{\frac{4(14)}{11}\,(3{,}357)} = 4{,}13
+\qquad\text{và}\qquad t_{14}(0{,}025) = 2{,}145.
 \end{equation*}
 Trong trường hợp này, khoảng đồng thời rộng hơn khoảng \(t\) là
 \begin{equation*}
-\frac{4.13 - 2.145}{2.145} \times 100\% \approx 93\%.
+\frac{4{,}13 - 2{,}145}{2{,}145} \times 100\% \approx 93\%.
 \end{equation*}
 
 Bảng~\ref{tab:hiep-he-so-nhan}, lập theo~\cite[Bảng 5.3]{johnson-wichern}, cho hệ số nhân của hai loại khoảng với một số giá trị \(n\) và \(p\). Có thể rút ra ba nhận xét.
 \begin{itemize}
-  \item Với \(n\) cố định, mức chênh lệch tăng theo \(p\). Khi \(n = 15\), khoảng \(T^2\) rộng hơn 93\% nếu \(p = 4\), nhưng rộng hơn tới 437\% nếu \(p = 10\). Lúc này \(n - p = 5\) rất nhỏ, nên cả \(\frac{p(n-1)}{n-p}\) lẫn \(F_{p,\,n-p}(0.05)\) đều lớn.
+  \item Với \(n\) cố định, mức chênh lệch tăng theo \(p\). Khi \(n = 15\), khoảng \(T^2\) rộng hơn 93\% nếu \(p = 4\), nhưng rộng hơn tới 437\% nếu \(p = 10\). Lúc này \(n - p = 5\) rất nhỏ, nên cả \(\frac{p(n-1)}{n-p}\) lẫn \(F_{p,\,n-p}(0{,}05)\) đều lớn.
   \item Với \(p\) cố định, mức chênh lệch giảm khi \(n\) tăng.
-  \item Ngay cả khi \(n \to \infty\), chênh lệch vẫn không mất đi. Khi đó \(t_{n-1}(0.025) \to 1.960\), còn \(c \to \sqrt{\chi^2_p(0.05)}\), lớn hơn \(1.960\) với mọi \(p \ge 2\).
+  \item Ngay cả khi \(n \to \infty\), chênh lệch vẫn không mất đi. Khi đó \(t_{n-1}(0{,}025) \to 1{,}960\), còn \(c \to \sqrt{\chi^2_p(0{,}05)}\), lớn hơn \(1{,}960\) với mọi \(p \ge 2\).
 \end{itemize}
-Giới hạn ở nhận xét thứ ba được suy ra như sau. Theo định nghĩa phân phối \(F\), \(p\,F_{p,\,n-p}\) có cùng phân phối với \(U\big/\bigl(V/(n-p)\bigr)\), trong đó \(U \sim \chi^2_p\) và \(V \sim \chi^2_{n-p}\) độc lập. Theo luật số lớn, \(V/(n-p) \to 1\) theo xác suất khi \(n \to \infty\). Vì \(\frac{n-1}{n-p} \to 1\) nên \(c^2 = \frac{n-1}{n-p}\,p\,F_{p,\,n-p}(0.05) \to \chi^2_p(0.05)\). Mặt khác, \(1.960^2 = \chi^2_1(0.05)\), và \(\chi^2_p\) với \(p \ge 2\) là tổng của một biến \(\chi^2_1\) và một biến dương độc lập với nó, nên \(\chi^2_p(0.05) > \chi^2_1(0.05)\).
+Giới hạn ở nhận xét thứ ba được suy ra như sau. Theo định nghĩa phân phối \(F\), \(p\,F_{p,\,n-p}\) có cùng phân phối với \(U\big/\bigl(V/(n-p)\bigr)\), trong đó \(U \sim \chi^2_p\) và \(V \sim \chi^2_{n-p}\) độc lập. Theo luật số lớn, \(V/(n-p) \to 1\) theo xác suất khi \(n \to \infty\). Vì \(\frac{n-1}{n-p} \to 1\) nên \(c^2 = \frac{n-1}{n-p}\,p\,F_{p,\,n-p}(0{,}05) \to \chi^2_p(0{,}05)\). Mặt khác, \(1{,}960^2 = \chi^2_1(0{,}05)\), và \(\chi^2_p\) với \(p \ge 2\) là tổng của một biến \(\chi^2_1\) và một biến dương độc lập với nó, nên \(\chi^2_p(0{,}05) > \chi^2_1(0{,}05)\).
 
 \begin{table}[!htb]
 \centering
-\caption{Hệ số nhân của \(\sqrt{s_{ii}/n}\) trong khoảng \(t\) riêng lẻ và khoảng \(T^2\) đồng thời, với \(1-\alpha = 0.95\). Trong ngoặc là mức rộng hơn so với khoảng \(t\).}
+\caption{Hệ số nhân của \(\sqrt{s_{ii}/n}\) trong khoảng \(t\) riêng lẻ và khoảng \(T^2\) đồng thời, với \(1-\alpha = 0{,}95\). Trong ngoặc là mức rộng hơn so với khoảng \(t\).}
 \label{tab:hiep-he-so-nhan}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}cccc@{}}
 \toprule
- & Khoảng \(t\) & \multicolumn{2}{c}{Khoảng \(T^2\): \(\sqrt{\frac{p(n-1)}{n-p}F_{p,\,n-p}(0.05)}\)} \\
+ & Khoảng \(t\) & \multicolumn{2}{c}{Khoảng \(T^2\): \(\sqrt{\frac{p(n-1)}{n-p}F_{p,\,n-p}(0{,}05)}\)} \\
 \cmidrule(l){3-4}
-\(n\) & \(t_{n-1}(0.025)\) & \(p = 4\) & \(p = 10\) \\
+\(n\) & \(t_{n-1}(0{,}025)\) & \(p = 4\) & \(p = 10\) \\
 \midrule
-15 & 2.145 & 4.13 (93\%) & 11.51 (437\%) \\
-25 & 2.064 & 3.60 (75\%) & 6.38 (209\%) \\
-50 & 2.010 & 3.31 (65\%) & 5.04 (151\%) \\
-100 & 1.984 & 3.19 (61\%) & 4.62 (133\%) \\
-\(\infty\) & 1.960 & 3.08 (57\%) & 4.28 (118\%) \\
+15 & 2{,}145 & 4{,}13 (93\%) & 11{,}51 (437\%) \\
+25 & 2{,}064 & 3{,}60 (75\%) & 6{,}38 (209\%) \\
+50 & 2{,}010 & 3{,}31 (65\%) & 5{,}04 (151\%) \\
+100 & 1{,}984 & 3{,}19 (61\%) & 4{,}62 (133\%) \\
+\(\infty\) & 1{,}960 & 3{,}08 (57\%) & 4{,}28 (118\%) \\
 \bottomrule
 \end{tabular}
 
 \smallskip
 \begin{minipage}{0.88\linewidth}\footnotesize
-\textit{Ghi chú.} Các hệ số được nhóm tính lại từ phân vị của phân phối \(t\), \(F\) và \(\chi^2\), rồi đối chiếu với Bảng 5.3 của giáo trình~\cite{johnson-wichern}. Giáo trình ghi \(t_{99}(0.025) = 1.970\), giá trị đúng là \(1.984\). Một vài hệ số \(T^2\) lệch 0.01 do làm tròn.
+Các hệ số được nhóm tính lại từ phân vị của phân phối \(t\), \(F\) và \(\chi^2\), rồi đối chiếu với Bảng 5.3 của giáo trình~\cite{johnson-wichern}. Giáo trình ghi \(t_{99}(0.025) = 1.970\), giá trị đúng là \(1.984\). Một vài hệ số \(T^2\) lệch 0.01 do làm tròn.
 \end{minipage}
 \end{table}
 
-Áp dụng cho hai ví dụ trên, với \(t_{41}(0.025) = 2.020\) và \(t_{86}(0.025) = 1.988\), ta có Bảng~\ref{tab:hiep-so-sanh-vi-du}. Khoảng \(T^2\) rộng hơn khoảng \(t\) khoảng 27\% khi \(p = 2\), \(n = 42\) và khoảng 45\% khi \(p = 3\), \(n = 87\).
+Áp dụng cho hai ví dụ trên, với \(t_{41}(0{,}025) = 2{,}020\) và \(t_{86}(0{,}025) = 1{,}988\), ta có Bảng~\ref{tab:hiep-so-sanh-vi-du}. Khoảng \(T^2\) rộng hơn khoảng \(t\) khoảng 27\% khi \(p = 2\), \(n = 42\) và khoảng 45\% khi \(p = 3\), \(n = 87\).
 
 \begin{table}[htbp]
 \centering
@@ -780,17 +757,16 @@ Giới hạn ở nhận xét thứ ba được suy ra như sau. Theo định ngh
 \toprule
 Ví dụ & Trung bình & Khoảng \(t\) & Khoảng \(T^2\) & \(T^2\) rộng hơn \\
 \midrule
-5.4 & \(\mu_1\) & \((0.527,\ 0.601)\) & \((0.516,\ 0.612)\) & 27\% \\
-    & \(\mu_2\) & \((0.565,\ 0.641)\) & \((0.555,\ 0.651)\) & 27\% \\
+5.4 & \(\mu_1\) & \((0{,}527;\ 0{,}601)\) & \((0{,}516;\ 0{,}612)\) & 27\% \\
+    & \(\mu_2\) & \((0{,}565;\ 0{,}641)\) & \((0{,}555;\ 0{,}651)\) & 27\% \\
 \midrule
-5.5 & \(\mu_1\) & \((510.35,\ 542.83)\) & \((503.06,\ 550.12)\) & 45\% \\
-    & \(\mu_2\) & \((52.30,\ 57.08)\) & \((51.22,\ 58.16)\) & 45\% \\
-    & \(\mu_3\) & \((24.11,\ 26.15)\) & \((23.65,\ 26.61)\) & 45\% \\
+5.5 & \(\mu_1\) & \((510{,}35;\ 542{,}83)\) & \((503{,}06;\ 550{,}12)\) & 45\% \\
+    & \(\mu_2\) & \((52{,}30;\ 57{,}08)\) & \((51{,}22;\ 58{,}16)\) & 45\% \\
+    & \(\mu_3\) & \((24{,}11;\ 26{,}15)\) & \((23{,}65;\ 26{,}61)\) & 45\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Đánh giá hai loại khoảng.}
 Các nhận xét dưới đây dựa theo Mục 5.4 của giáo trình~\cite{johnson-wichern}. So sánh theo độ rộng như trên chưa thật công bằng, vì hai loại khoảng bảo đảm hai điều khác nhau. Độ tin cậy chung của một tập khoảng \(T^2\) bất kỳ luôn ít nhất là 0.95. Trong khi đó, độ tin cậy chung của một tập khoảng \(t\) riêng lẻ có thể nhỏ hơn 0.95 rất nhiều.
 
 \emph{Khoảng \(t\) riêng lẻ} quá ngắn để giữ độ tin cậy chung \(1-\alpha\) cho các phát biểu về cả \(p\) trung bình. Tuy vậy, chúng vẫn có chỗ dùng:
@@ -803,7 +779,7 @@ Các nhận xét dưới đây dựa theo Mục 5.4 của giáo trình~\cite{joh
 \begin{itemize}
   \item Nếu \(\mu_1\) và \(\mu_2\) cùng nằm trong khoảng \(T^2\) tương ứng thì điểm \((\mu_1, \mu_2)\) nằm trong hình chữ nhật tạo bởi hai khoảng đó.
   \item Hình chữ nhật này chứa trọn elip tin cậy và còn chứa thêm bốn phần ở góc, nơi có những điểm như \(A\).
-  \item Riêng elip đã có xác suất 0.95 chứa \(\boldsymbol{\mu}\), còn xác suất để bốn phần ở góc chứa \(\boldsymbol{\mu}\) là một số dương. Do đó, xác suất để hình chữ nhật chứa \((\mu_1, \mu_2)\) lớn hơn 0.95.
+  \item Riêng elip đã có xác suất 0{,}95 chứa \(\boldsymbol{\mu}\), còn xác suất để bốn phần ở góc chứa \(\boldsymbol{\mu}\) là một số dương. Do đó, xác suất để hình chữ nhật chứa \((\mu_1, \mu_2)\) lớn hơn 0{,}95.
 \end{itemize}
 Độ tin cậy thực tế cao hơn mức yêu cầu có nghĩa là các khoảng còn có thể rút ngắn.
 
@@ -849,33 +825,33 @@ Lấy \(m = p\), ta được các khoảng tin cậy đồng thời Bonferroni c
 
 Các khoảng này có cùng cấu trúc với các khoảng \(T^2\) trong công thức (5-24) của giáo trình. Điểm khác duy nhất là giá trị tới hạn \(t_{n-1}(\alpha/2p)\) thay cho \(\sqrt{\frac{p(n-1)}{n-p}F_{p,\,n-p}(\alpha)}\).
 
-\subsubsection{Ví dụ 5.6: Khoảng Bonferroni cho dữ liệu bức xạ lò vi sóng}
+\begin{viduBaoCao}{5.6}{Khoảng Bonferroni cho dữ liệu bức xạ lò vi sóng}
 
-Ta trở lại dữ liệu ở Ví dụ 5.3, với \(x_1\) và \(x_2\) là căn bậc bốn của mức bức xạ khi cửa đóng và khi cửa mở. Cần tìm các khoảng đồng thời Bonferroni 95\% cho \(\mu_1\) và \(\mu_2\). Ở đây \(n = 42\), \(m = p = 2\) và \(\alpha_i = 0.05/2\), nên giá trị tới hạn là \(t_{41}(0.05/4) = t_{41}(0.0125) = 2.327\). Sử dụng \(\bar{\mathbf{x}}\) và \(\mathbf{S}\) đã tính ở Ví dụ 5.3, ta có
+Ta trở lại dữ liệu ở Ví dụ 5.3, với \(x_1\) và \(x_2\) là căn bậc bốn của mức bức xạ khi cửa đóng và khi cửa mở. Cần tìm các khoảng đồng thời Bonferroni 95\% cho \(\mu_1\) và \(\mu_2\). Ở đây \(n = 42\), \(m = p = 2\) và \(\alpha_i = 0{,}05/2\), nên giá trị tới hạn là \(t_{41}(0{,}05/4) = t_{41}(0{,}0125) = 2{,}327\). Sử dụng \(\bar{\mathbf{x}}\) và \(\mathbf{S}\) đã tính ở Ví dụ 5.3, ta có
 \begin{align*}
-\bar{x}_1 \pm t_{41}(0.0125)\sqrt{\frac{s_{11}}{n}} &= 0.564 \pm 2.327\sqrt{\frac{0.0144}{42}} \quad\text{hay}\quad 0.521 \le \mu_1 \le 0.607,\\
-\bar{x}_2 \pm t_{41}(0.0125)\sqrt{\frac{s_{22}}{n}} &= 0.603 \pm 2.327\sqrt{\frac{0.0146}{42}} \quad\text{hay}\quad 0.560 \le \mu_2 \le 0.646.
+\bar{x}_1 \pm t_{41}(0{,}0125)\sqrt{\frac{s_{11}}{n}} &= 0{,}564 \pm 2{,}327\sqrt{\frac{0{,}0144}{42}} \quad\text{hay}\quad 0{,}521 \le \mu_1 \le 0{,}607,\\
+\bar{x}_2 \pm t_{41}(0{,}0125)\sqrt{\frac{s_{22}}{n}} &= 0{,}603 \pm 2{,}327\sqrt{\frac{0{,}0146}{42}} \quad\text{hay}\quad 0{,}560 \le \mu_2 \le 0{,}646.
 \end{align*}
 
-Bảng~\ref{tab:ba-loai-khoang-5-6} đặt kết quả này cạnh khoảng \(t\) riêng lẻ, có giá trị tới hạn \(t_{41}(0.025) = 2.020\), và khoảng \(T^2\) ở Ví dụ 5.4, có giá trị tới hạn \(\sqrt{\frac{2(41)}{40}(3.23)} = 2.573\).
+Bảng~\ref{tab:ba-loai-khoang-5-6} đặt kết quả này cạnh khoảng \(t\) riêng lẻ, có giá trị tới hạn \(t_{41}(0{,}025) = 2{,}020\), và khoảng \(T^2\) ở Ví dụ 5.4, có giá trị tới hạn \(\sqrt{\frac{2(41)}{40}(3{,}23)} = 2{,}573\).
 
 \begin{table}[!htb]
 \centering
-\caption{Ba loại khoảng tin cậy cho \(\mu_1\) và \(\mu_2\), dữ liệu bức xạ lò vi sóng (\(\alpha = 0.05\))}
+\caption{Ba loại khoảng tin cậy cho \(\mu_1\) và \(\mu_2\), dữ liệu bức xạ lò vi sóng (\(\alpha = 0{,}05\))}
 \label{tab:ba-loai-khoang-5-6}
 \small
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Loại khoảng & Giá trị tới hạn & Khoảng cho \(\mu_1\) & Khoảng cho \(\mu_2\) & Độ dài & Mức tin cậy chung \\
 \midrule
-\(t\) riêng lẻ & 2.020 & \((0.527,\ 0.601)\) & \((0.565,\ 0.641)\) & 0.075; 0.075 & chỉ bảo đảm \(\ge 0.90\) \\
-Bonferroni & 2.327 & \((0.521,\ 0.607)\) & \((0.560,\ 0.646)\) & 0.086; 0.087 & \(\ge 0.95\) \\
-\(T^2\) & 2.573 & \((0.516,\ 0.612)\) & \((0.555,\ 0.651)\) & 0.095; 0.096 & \(> 0.95\) \\
+\(t\) riêng lẻ & 2{,}020 & \((0{,}527;\ 0{,}601)\) & \((0{,}565;\ 0{,}641)\) & 0{,}075; 0{,}075 & chỉ bảo đảm \(\ge 0{,}90\) \\
+Bonferroni & 2{,}327 & \((0{,}521;\ 0{,}607)\) & \((0{,}560;\ 0{,}646)\) & 0{,}086; 0{,}087 & \(\ge 0{,}95\) \\
+\(T^2\) & 2{,}573 & \((0{,}516;\ 0{,}612)\) & \((0{,}555;\ 0{,}651)\) & 0{,}095; 0{,}096 & \(> 0{,}95\) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Với mỗi trung bình thành phần, khoảng Bonferroni nằm trong khoảng \(T^2\) và ngắn hơn khoảng 10\%. Vì thế, hình chữ nhật tạo bởi hai khoảng Bonferroni nằm trong hình chữ nhật tạo bởi hai khoảng \(T^2\) (Hình~\ref{fig:bonferroni-5-6}). Khoảng \(t\) riêng lẻ còn ngắn hơn nữa, nhưng không bảo đảm mức tin cậy chung 95\%: theo (5-28), cận dưới của mức này chỉ là \(1 - 2(0.05) = 0.90\).
+Với mỗi trung bình thành phần, khoảng Bonferroni nằm trong khoảng \(T^2\) và ngắn hơn khoảng 10\%. Vì thế, hình chữ nhật tạo bởi hai khoảng Bonferroni nằm trong hình chữ nhật tạo bởi hai khoảng \(T^2\) (Hình~\ref{fig:bonferroni-5-6}). Khoảng \(t\) riêng lẻ còn ngắn hơn nữa, nhưng không bảo đảm mức tin cậy chung 95\%: theo (5-28), cận dưới của mức này chỉ là \(1 - 2(0{,}05) = 0{,}90\).
 
 \begin{figure}[!htb]
 \centering
@@ -884,9 +860,9 @@ Với mỗi trung bình thành phần, khoảng Bonferroni nằm trong khoảng 
   \draw[->] (0.50,0.54) -- (0.635,0.54) node[right] {\(\mu_1\)};
   \draw[->] (0.50,0.54) -- (0.50,0.675) node[above] {\(\mu_2\)};
   \foreach \x in {0.52,0.56,0.60}
-    \draw (\x,0.54) -- ++(0,-0.002) node[below] {\(\x\)};
+    \draw (\x,0.54) -- ++(0,-0.002) node[below] {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\x}};
   \foreach \y in {0.56,0.60,0.64}
-    \draw (0.50,\y) -- ++(-0.002,0) node[left] {\(\y\)};
+    \draw (0.50,\y) -- ++(-0.002,0) node[left] {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\y}};
   % Elip 95%: bán trục 0.0642 và 0.0208 tính từ dữ liệu gốc (không làm tròn trị riêng),
   % nhờ đó elip tiếp xúc đúng với các cạnh của hình chữ nhật T^2.
   \coordinate (C) at (0.564,0.603);
@@ -908,6 +884,7 @@ Với mỗi trung bình thành phần, khoảng Bonferroni nằm trong khoảng 
 \end{figure}
 
 Hình~\ref{fig:bonferroni-5-6} cũng cho thấy hai cách tiếp cận trả lời hai câu hỏi khác nhau. Nếu chỉ quan tâm đến từng trung bình thành phần, khoảng Bonferroni cho ước lượng chính xác hơn. Nếu cần biết những cặp giá trị \((\mu_1, \mu_2)\) nào là hợp lý, ta phải dùng elip, vì elip phản ánh tương quan giữa hai biến. Chẳng hạn, các điểm gần góc trên bên trái của hình chữ nhật Bonferroni có từng tọa độ đều hợp lý, nhưng cả cặp lại nằm ngoài elip.
+\end{viduBaoCao}
 
 \subsubsection{So sánh độ dài khoảng Bonferroni và khoảng \texorpdfstring{\(T^2\)}{T2}}
 
@@ -924,7 +901,7 @@ Tỷ số này không phụ thuộc vào \(\bar{\mathbf{X}}\) và \(\mathbf{S}\)
 
 \begin{table}[!htb]
 \centering
-\caption{Tỷ số độ dài khoảng Bonferroni và khoảng \(T^2\) với \(1-\alpha = 0.95\), \(\alpha_i = 0.05/m\) (Bảng 5.4 của giáo trình)}
+\caption{Tỷ số độ dài khoảng Bonferroni và khoảng \(T^2\) với \(1-\alpha = 0{,}95\), \(\alpha_i = 0{,}05/m\) (Bảng 5.4 của giáo trình)}
 \label{tab:ty-so-do-dai-5-4}
 \small
 \begin{tabular}{@{}cccc@{}}
@@ -933,18 +910,18 @@ Tỷ số này không phụ thuộc vào \(\bar{\mathbf{X}}\) và \(\mathbf{S}\)
 \cmidrule(l){2-4}
 \(n\) & 2 & 4 & 10 \\
 \midrule
-15 & 0.88 & 0.69 & 0.29 \\
-25 & 0.90 & 0.75 & 0.48 \\
-50 & 0.91 & 0.78 & 0.58 \\
-100 & 0.91 & 0.80 & 0.62 \\
-\(\infty\) & 0.91 & 0.81 & 0.66 \\
+15 & 0{,}88 & 0{,}69 & 0{,}29 \\
+25 & 0{,}90 & 0{,}75 & 0{,}48 \\
+50 & 0{,}91 & 0{,}78 & 0{,}58 \\
+100 & 0{,}91 & 0{,}80 & 0{,}62 \\
+\(\infty\) & 0{,}91 & 0{,}81 & 0{,}66 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Mọi tỷ số trong bảng đều nhỏ hơn 1, tức là khoảng Bonferroni luôn ngắn hơn trong các trường hợp này. Lợi thế càng rõ khi \(p\) lớn và \(n\) nhỏ: với \(n = 15\), \(p = 10\), khoảng Bonferroni chỉ dài bằng 29\% khoảng \(T^2\).
 
-Tuy nhiên, lợi thế này chỉ có khi \(m\) nhỏ. Giá trị \(t_{n-1}(\alpha/2m)\) tăng theo \(m\), trong khi giá trị tới hạn của \(T^2\) không phụ thuộc vào \(m\). Với \(n = 42\), \(p = 2\) như ở Ví dụ 5.6, ta tính được \(t_{41}(0.05/6) = 2.496\) khi \(m = 3\) và \(t_{41}(0.05/8) = 2.613\) khi \(m = 4\), so với \(2.573\) của \(T^2\). Như vậy, từ \(m = 4\) phát biểu trở lên, khoảng \(T^2\) lại ngắn hơn.
+Tuy nhiên, lợi thế này chỉ có khi \(m\) nhỏ. Giá trị \(t_{n-1}(\alpha/2m)\) tăng theo \(m\), trong khi giá trị tới hạn của \(T^2\) không phụ thuộc vào \(m\). Với \(n = 42\), \(p = 2\) như ở Ví dụ 5.6, ta tính được \(t_{41}(0{,}05/6) = 2{,}496\) khi \(m = 3\) và \(t_{41}(0{,}05/8) = 2{,}613\) khi \(m = 4\), so với \(2{,}573\) của \(T^2\). Như vậy, từ \(m = 4\) phát biểu trở lên, khoảng \(T^2\) lại ngắn hơn.
 
 \subsubsection{Kết luận}
 

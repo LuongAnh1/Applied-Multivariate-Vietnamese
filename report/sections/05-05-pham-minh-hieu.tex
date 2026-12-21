@@ -34,8 +34,8 @@ trong đó \(\chi_p^2(\alpha)\) là phân vị trên mức \(100\alpha\%\) của
 
 Hệ thức~\eqref{eq:mau-lon-chi2} trực tiếp dẫn tới phép kiểm định được phát biểu trong kết quả sau.
 
-\medskip
-\noindent\textbf{Kết quả 5.4.} \textit{Cho \(\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n\) là một mẫu ngẫu nhiên từ một tổng thể có vectơ trung bình \(\boldsymbol{\mu}\) và ma trận hiệp phương sai xác định dương \(\boldsymbol{\Sigma}\). Khi \(n-p\) lớn, giả thuyết \(H_0\colon \boldsymbol{\mu}=\boldsymbol{\mu}_0\) bị bác bỏ, thừa nhận đối thuyết \(H_1\colon \boldsymbol{\mu}\neq\boldsymbol{\mu}_0\), ở mức ý nghĩa xấp xỉ \(\alpha\) nếu}
+\subsubsection*{Kết quả 5.4}
+Cho \(\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n\) là một mẫu ngẫu nhiên từ một tổng thể có vectơ trung bình \(\boldsymbol{\mu}\) và ma trận hiệp phương sai xác định dương \(\boldsymbol{\Sigma}\). Khi \(n-p\) lớn, giả thuyết \(H_0\colon \boldsymbol{\mu}=\boldsymbol{\mu}_0\) bị bác bỏ, thừa nhận đối thuyết \(H_1\colon \boldsymbol{\mu}\neq\boldsymbol{\mu}_0\), ở mức ý nghĩa xấp xỉ \(\alpha\) nếu
 \begin{equation}\label{eq:kiem-dinh-mau-lon}
   n\,(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0) > \chi_p^2(\alpha).
 \end{equation}
@@ -49,7 +49,7 @@ Hệ thức~\eqref{eq:mau-lon-chi2} trực tiếp dẫn tới phép kiểm đị
   \small
   \begin{tabular}{@{}lcccccc@{}}
     \toprule
-    \(n\) & 15 & 30 & 50 & 96 & 200 & 1000 \\
+    \(n\) & 15 & 30 & 50 & 96 & 200 & 1\,000 \\
     \midrule
     Ngưỡng chính xác \(\frac{(n-1)p}{n-p}F_{p,n-p}(0{,}05)\) & 42,88 & 21,56 & 17,80 & 15,80 & 14,85 & 14,22 \\
     Ngưỡng mẫu lớn \(\chi^2_7(0{,}05)\) & \multicolumn{6}{c}{14,07} \\
@@ -61,23 +61,23 @@ Hệ thức~\eqref{eq:mau-lon-chi2} trực tiếp dẫn tới phép kiểm đị
 
 Cũng từ hệ thức~\eqref{eq:mau-lon-chi2}, ta xây dựng được các khoảng tin cậy đồng thời cho mọi tổ hợp tuyến tính của các thành phần trung bình. Kết quả dưới đây là phiên bản mẫu lớn của các khoảng \(T^2\) đồng thời trong Kết quả~5.3, nhận được bằng cách thay hằng số \((n-1)p\,F_{p,n-p}(\alpha)/(n-p)\) bởi \(\chi_p^2(\alpha)\).
 
-\medskip
-\noindent\textbf{Kết quả 5.5.} \textit{Cho \(\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n\) là một mẫu ngẫu nhiên từ một tổng thể có vectơ trung bình \(\boldsymbol{\mu}\) và ma trận hiệp phương sai xác định dương \(\boldsymbol{\Sigma}\). Nếu \(n-p\) lớn thì khoảng}
+\subsubsection*{Kết quả 5.5}
+Cho \(\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n\) là một mẫu ngẫu nhiên từ một tổng thể có vectơ trung bình \(\boldsymbol{\mu}\) và ma trận hiệp phương sai xác định dương \(\boldsymbol{\Sigma}\). Nếu \(n-p\) lớn thì khoảng
 \begin{equation}\label{eq:khoang-dong-thoi-mau-lon}
   \mathbf{a}'\bar{\mathbf{X}} \pm \sqrt{\chi_p^2(\alpha)}\,\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}
 \end{equation}
-\textit{chứa \(\mathbf{a}'\boldsymbol{\mu}\) đồng thời với mọi \(\mathbf{a}\in\mathbb{R}^p\) với xác suất xấp xỉ \(1-\alpha\). Đặc biệt, với độ tin cậy đồng thời xấp xỉ \(100(1-\alpha)\%\), ta có các phát biểu}
+chứa \(\mathbf{a}'\boldsymbol{\mu}\) đồng thời với mọi \(\mathbf{a}\in\mathbb{R}^p\) với xác suất xấp xỉ \(1-\alpha\). Đặc biệt, với độ tin cậy đồng thời xấp xỉ \(100(1-\alpha)\%\), ta có các phát biểu
 \[
   \bar{x}_i \pm \sqrt{\chi_p^2(\alpha)}\,\sqrt{\frac{s_{ii}}{n}} \quad \text{chứa } \mu_i, \qquad i=1,2,\dots,p,
 \]
-\textit{và với mọi cặp chỉ số \(i,k=1,2,\dots,p\), ellipse có tâm tại trung bình mẫu}
+và với mọi cặp chỉ số \(i,k=1,2,\dots,p\), elip có tâm tại trung bình mẫu
 \[
   n\,\bigl[\bar{x}_i-\mu_i,\ \bar{x}_k-\mu_k\bigr]
   \begin{bmatrix} s_{ii} & s_{ik} \\ s_{ik} & s_{kk} \end{bmatrix}^{-1}
   \begin{bmatrix}\bar{x}_i-\mu_i \\ \bar{x}_k-\mu_k\end{bmatrix}
   \le \chi_p^2(\alpha)
 \]
-\textit{chứa cặp \((\mu_i, \mu_k)\).}
+chứa cặp \((\mu_i, \mu_k)\).
 
 \medskip
 \noindent\textit{Chứng minh.} Theo bất đẳng thức Cauchy--Schwarz mở rộng, với mọi \(\mathbf{a}\neq\mathbf{0}\),
@@ -85,7 +85,7 @@ Cũng từ hệ thức~\eqref{eq:mau-lon-chi2}, ta xây dựng được các kho
   \frac{n\,\bigl[\mathbf{a}'(\bar{\mathbf{X}}-\boldsymbol{\mu})\bigr]^2}{\mathbf{a}'\mathbf{S}\mathbf{a}}
   \le n\,(\bar{\mathbf{X}}-\boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}}-\boldsymbol{\mu}),
 \]
-và dấu bằng đạt được khi \(\mathbf{a}\) tỉ lệ với \(\mathbf{S}^{-1}(\bar{\mathbf{X}}-\boldsymbol{\mu})\). Do đó, biến cố \(n(\bar{\mathbf{X}}-\boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}}-\boldsymbol{\mu}) \le \chi_p^2(\alpha)\) trùng với biến cố \(\bigl|\mathbf{a}'\bar{\mathbf{X}}-\mathbf{a}'\boldsymbol{\mu}\bigr| \le \sqrt{\chi_p^2(\alpha)}\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}/n}\) với mọi \(\mathbf{a}\). Theo~\eqref{eq:mau-lon-chi2}, biến cố này có xác suất xấp xỉ \(1-\alpha\), nên các khoảng~\eqref{eq:khoang-dong-thoi-mau-lon} đúng đồng thời với xác suất xấp xỉ \(1-\alpha\). Các khoảng cho từng \(\mu_i\) nhận được khi chọn \(\mathbf{a}\) là vectơ đơn vị thứ \(i\), tức \(\mathbf{a}'=[0,\dots,0,1,0,\dots,0]\). Các ellipse cho từng cặp \((\mu_i,\mu_k)\) là bóng của ellipsoid tin cậy lên mặt phẳng tọa độ tương ứng, được suy ra bằng lập luận tương tự với \(c^2=\chi_p^2(\alpha)\)~\cite{johnson-wichern}. Mức tin cậy chung xấp xỉ \(1-\alpha\) cho tất cả các phát biểu một lần nữa là hệ quả của~\eqref{eq:mau-lon-chi2}. \hfill\(\blacksquare\)
+và dấu bằng đạt được khi \(\mathbf{a}\) tỉ lệ với \(\mathbf{S}^{-1}(\bar{\mathbf{X}}-\boldsymbol{\mu})\). Do đó, biến cố \(n(\bar{\mathbf{X}}-\boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}}-\boldsymbol{\mu}) \le \chi_p^2(\alpha)\) trùng với biến cố \(\bigl|\mathbf{a}'\bar{\mathbf{X}}-\mathbf{a}'\boldsymbol{\mu}\bigr| \le \sqrt{\chi_p^2(\alpha)}\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}/n}\) với mọi \(\mathbf{a}\). Theo~\eqref{eq:mau-lon-chi2}, biến cố này có xác suất xấp xỉ \(1-\alpha\), nên các khoảng~\eqref{eq:khoang-dong-thoi-mau-lon} đúng đồng thời với xác suất xấp xỉ \(1-\alpha\). Các khoảng cho từng \(\mu_i\) nhận được khi chọn \(\mathbf{a}\) là vectơ đơn vị thứ \(i\), tức \(\mathbf{a}'=[0,\dots,0,1,0,\dots,0]\). Các elip cho từng cặp \((\mu_i,\mu_k)\) là bóng của ellipsoid tin cậy lên mặt phẳng tọa độ tương ứng, được suy ra bằng lập luận tương tự với \(c^2=\chi_p^2(\alpha)\)~\cite{johnson-wichern}. Mức tin cậy chung xấp xỉ \(1-\alpha\) cho tất cả các phát biểu một lần nữa là hệ quả của~\eqref{eq:mau-lon-chi2}.\dauKetThuc
 
 \subsection{Thế nào là cỡ mẫu lớn và việc kiểm tra giả định}
 
@@ -115,9 +115,8 @@ Bảng~\ref{tab:muc-sai-lam-thuc-te} trình bày kết quả tính toán cho hai
 
 Về mặt thực hành, khi áp dụng các thủ tục suy luận mẫu lớn, dữ liệu cần được kiểm tra với cùng mức độ cẩn trọng như khi áp dụng các phương pháp dựa trên lý thuyết chuẩn. Khi \(n\) lớn, các sai lệch nhỏ hoặc vừa phải so với phân phối chuẩn không gây trở ngại đáng kể; tuy nhiên, các sai lệch \textit{cực đoan} vẫn có thể khiến mức sai lầm thực tế khác xa mức danh nghĩa \(\alpha\). Vì vậy, nếu biểu đồ \(Q\)--\(Q\) và các công cụ khảo sát dữ liệu khác cho thấy sự xuất hiện của điểm ngoại lai hoặc những dạng sai lệch nghiêm trọng, cần áp dụng các biện pháp khắc phục thích hợp, chẳng hạn như phép biến đổi dữ liệu. Ngoài ra, đối với các phân phối nhiều chiều có tính đối xứng, có thể sử dụng những phương pháp kiểm định vectơ trung bình ít nhạy cảm hơn với sự vi phạm giả định chuẩn. Trong một số tình huống, Kết quả~5.4 và~5.5 chỉ thực sự đáng tin cậy khi cỡ mẫu \textit{rất} lớn.
 
-\subsection{Ví dụ minh họa: dữ liệu năng khiếu âm nhạc}
-
-\noindent\textbf{Ví dụ 5.7 (Khoảng tin cậy đồng thời với mẫu lớn).} Nhằm xây dựng chuẩn quốc gia về năng khiếu âm nhạc, một nhà giáo dục âm nhạc đã khảo sát hàng nghìn học sinh Phần Lan. Bảng~\ref{tab:nang-khieu-am-nhac} trình bày các thống kê tóm tắt của một phần bộ dữ liệu, gồm \(n=96\) học sinh lớp 12 với \(p=7\) biến đo các khía cạnh khác nhau của năng khiếu âm nhạc.
+\begin{viduBaoCao}{5.7}{Khoảng tin cậy đồng thời cho điểm năng khiếu âm nhạc}
+Nhằm xây dựng chuẩn quốc gia về năng khiếu âm nhạc, một nhà giáo dục âm nhạc đã khảo sát hàng nghìn học sinh Phần Lan. Bảng~\ref{tab:nang-khieu-am-nhac} trình bày các thống kê tóm tắt của một phần bộ dữ liệu, gồm \(n=96\) học sinh lớp 12 với \(p=7\) biến đo các khía cạnh khác nhau của năng khiếu âm nhạc.
 
 \begin{table}[!htbp]
   \centering
@@ -156,11 +155,12 @@ với \(\chi_7^2(0{,}10)=12{,}02\). Thay số, với độ tin cậy đồng th�
 
 Giả sử, dựa trên dữ liệu của hàng nghìn học sinh Mỹ, nhà nghiên cứu đặt giả thuyết rằng hồ sơ năng khiếu âm nhạc trung bình là
 \[
-  \boldsymbol{\mu}_0' = [31,\ 27,\ 34,\ 31,\ 23,\ 22,\ 22].
+  \boldsymbol{\mu}_0' = [31;\ 27;\ 34;\ 31;\ 23;\ 22;\ 22].
 \]
 Đối chiếu với các khoảng tin cậy đồng thời vừa thu được, các thành phần ứng với giai điệu (\(31 > 30{,}14\)), nhịp độ (\(34 < 34{,}05\)) và nhịp (\(31 < 32{,}39\)) đều nằm ngoài khoảng tương ứng. Do đó, các giá trị này không phải là những giá trị hợp lý cho trung bình điểm của học sinh Phần Lan, tức là hồ sơ năng khiếu âm nhạc trung bình của học sinh Phần Lan khác với hồ sơ giả thuyết ở ba khía cạnh này. Cần lưu ý rằng giá trị \(\mu_{03}=34\) chỉ nằm sát ngoài cận dưới \(34{,}05\), nên bằng chứng chống lại giá trị giả thuyết của thành phần nhịp độ yếu hơn so với hai thành phần còn lại.
 
-Do các khoảng trên là bóng của ellipsoid tin cậy \(90\%\) lên các trục tọa độ, việc có ít nhất một thành phần của \(\boldsymbol{\mu}_0\) nằm ngoài khoảng tương ứng kéo theo \(\boldsymbol{\mu}_0\) nằm ngoài ellipsoid tin cậy. Vì vậy, kiểm định của Kết quả~5.4 cũng bác bỏ \(H_0\colon\boldsymbol{\mu}=\boldsymbol{\mu}_0\) ở mức ý nghĩa xấp xỉ \(10\%\). Kết luận chung này có được nhờ tính đồng thời của các khoảng; nếu chỉ sử dụng các khoảng tin cậy từng biến thì không bảo đảm được độ tin cậy chung cho cả bảy phát biểu. \hfill\(\blacksquare\)
+Do các khoảng trên là bóng của ellipsoid tin cậy \(90\%\) lên các trục tọa độ, việc có ít nhất một thành phần của \(\boldsymbol{\mu}_0\) nằm ngoài khoảng tương ứng kéo theo \(\boldsymbol{\mu}_0\) nằm ngoài ellipsoid tin cậy. Vì vậy, kiểm định của Kết quả~5.4 cũng bác bỏ \(H_0\colon\boldsymbol{\mu}=\boldsymbol{\mu}_0\) ở mức ý nghĩa xấp xỉ \(10\%\). Kết luận chung này có được nhờ tính đồng thời của các khoảng; nếu chỉ sử dụng các khoảng tin cậy từng biến thì không bảo đảm được độ tin cậy chung cho cả bảy phát biểu.
+\end{viduBaoCao}
 
 \subsection{So sánh với khoảng tin cậy từng biến và khoảng Bonferroni}
 
