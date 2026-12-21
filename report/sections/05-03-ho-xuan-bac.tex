@@ -1,2 +1,515 @@
 % !TeX root = ../main.tex
 \section{Kiểm định Hotelling \texorpdfstring{\(T^2\)}{T²} và kiểm định tỷ số hợp lý}
+\label{sec:hotelling-lrt}
+
+Ở mục trước, thống kê \(T^2\) được đưa ra bằng cách tương tự hóa với bình phương
+khoảng cách một chiều \(t^2\). Có một nguyên lý tổng quát để xây dựng thủ tục kiểm định,
+gọi là \emph{phương pháp tỷ số hợp lý} (likelihood ratio method), và thống kê \(T^2\) có
+thể suy ra như kiểm định tỷ số hợp lý của \(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\).
+Kiểm định thu được từ phương pháp này gọi là \emph{kiểm định tỷ số hợp lý} (likelihood
+ratio test, viết tắt LRT). Lý thuyết tổng quát về kiểm định tỷ số hợp lý nằm ngoài phạm vi
+giáo trình~\cite{johnson-wichern}; có thể xem thêm trong sách của Bickel và
+Doksum\footnote{P.~J.~Bickel và K.~A.~Doksum, \textit{Mathematical Statistics: Basic
+Ideas and Selected Topics}, Vol.~I (2nd ed.), Prentice Hall, 2000. Đây là tài liệu [3] mà
+giáo trình dẫn ở mục 5.3.}. Các kiểm định tỷ số hợp lý có một số tính chất tối ưu khi cỡ
+mẫu đủ lớn và đặc biệt thuận tiện cho những giả thuyết phát biểu theo tham số của phân
+phối chuẩn nhiều chiều.
+
+Trong suốt mục này, \(\mathbf{X}_1,\mathbf{X}_2,\dots,\mathbf{X}_n\) là mẫu ngẫu nhiên
+từ tổng thể \(N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})\) với \(\boldsymbol{\Sigma}\)
+chưa biết, và ta xét bài toán
+\[
+  H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0
+  \qquad\text{so với}\qquad
+  H_1:\boldsymbol{\mu}\neq\boldsymbol{\mu}_0 .
+\]
+Ý tưởng của phương pháp là so sánh giá trị lớn nhất của hàm hợp lý khi tham số bị ràng
+buộc bởi \(H_0\) với giá trị lớn nhất khi không có ràng buộc nào. Vì
+\(\boldsymbol{\Sigma}\) chưa biết, cả hai lần cực đại hóa đều phải thực hiện theo
+\(\boldsymbol{\Sigma}\). Mục này lần lượt trình bày: cực đại hóa hàm hợp lý không ràng
+buộc và dưới \(H_0\), lập tỷ số hợp lý \(\Lambda\), chứng minh \(\Lambda\) là một hàm
+đơn điệu của \(T^2\), và cuối cùng mở rộng sang phương pháp tỷ số hợp lý tổng quát.
+
+Số hiệu công thức (5-10)--(5-16) và các Kết quả 5.1, 5.2 được giữ theo giáo trình để tiện
+đối chiếu. Những đoạn mở đầu bằng \emph{Nhận xét (nhóm bổ sung)} là phần nhóm thêm vào
+để giải thích hoặc minh họa, không có trong mục 5.3 của giáo trình.
+
+\subsection{Cực đại hóa hàm hợp lý}
+
+\paragraph{Hàm hợp lý và một bổ đề cực đại hóa.}
+Hàm hợp lý của mẫu chuẩn nhiều chiều, tính tại các giá trị quan sát
+\(\mathbf{x}_1,\dots,\mathbf{x}_n\), là
+\[
+  L(\boldsymbol{\mu},\boldsymbol{\Sigma})
+  = \frac{1}{(2\pi)^{np/2}\,|\boldsymbol{\Sigma}|^{n/2}}
+    \exp\!\left(-\frac{1}{2}\sum_{j=1}^{n}
+    (\mathbf{x}_j-\boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j-\boldsymbol{\mu})\right).
+\]
+Mỗi số hạng trong số mũ là một số thực nên bằng vết của chính nó. Theo các bước của
+(4-13) trong giáo trình, dùng tính chất
+\(\mathbf{a}'\mathbf{C}\mathbf{a}=\operatorname{tr}(\mathbf{C}\mathbf{a}\mathbf{a}')\)
+và tính tuyến tính của vết, với mọi vectơ \(\mathbf{m}\in\mathbb{R}^p\) cố định, ta có
+\begin{equation}
+  \tag{\(\ast\)}\label{eq:53-trace}
+  \sum_{j=1}^{n}(\mathbf{x}_j-\mathbf{m})'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j-\mathbf{m})
+  = \operatorname{tr}\!\left[\boldsymbol{\Sigma}^{-1}
+    \sum_{j=1}^{n}(\mathbf{x}_j-\mathbf{m})(\mathbf{x}_j-\mathbf{m})'\right].
+\end{equation}
+Cả hai lần cực đại hóa theo \(\boldsymbol{\Sigma}\) dưới đây đều dựa vào bổ đề sau
+(Kết quả 4.10 trong giáo trình).
+
+\par\medskip\noindent\textbf{Bổ đề (Kết quả 4.10).}\ \itshape
+Cho \(\mathbf{B}\) là ma trận đối xứng xác định dương cỡ \(p\times p\) và số thực
+\(b>0\). Khi đó, với mọi ma trận \(\boldsymbol{\Sigma}\) xác định dương cỡ \(p\times p\),
+\[
+  \frac{1}{|\boldsymbol{\Sigma}|^{b}}\,
+  e^{-\operatorname{tr}(\boldsymbol{\Sigma}^{-1}\mathbf{B})/2}
+  \;\le\;
+  \frac{1}{|\mathbf{B}|^{b}}\,(2b)^{pb}\,e^{-bp},
+\]
+và dấu bằng xảy ra khi và chỉ khi
+\(\boldsymbol{\Sigma}=\frac{1}{2b}\mathbf{B}\).
+\upshape\par\medskip
+
+\paragraph{Trường hợp không ràng buộc.}
+Theo (4-18) trong giáo trình, khi \(\boldsymbol{\mu}\) và \(\boldsymbol{\Sigma}\) biến
+thiên trên toàn bộ tập giá trị khả dĩ, hàm hợp lý đạt cực đại tại các ước lượng hợp lý
+cực đại
+\[
+  \hat{\boldsymbol{\mu}}=\bar{\mathbf{x}}=\frac{1}{n}\sum_{j=1}^{n}\mathbf{x}_j,
+  \qquad
+  \hat{\boldsymbol{\Sigma}}=\frac{1}{n}\sum_{j=1}^{n}
+  (\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})',
+\]
+và giá trị cực đại là
+\begin{equation}
+  \max_{\boldsymbol{\mu},\boldsymbol{\Sigma}} L(\boldsymbol{\mu},\boldsymbol{\Sigma})
+  = \frac{1}{(2\pi)^{np/2}\,|\hat{\boldsymbol{\Sigma}}|^{n/2}}\,e^{-np/2}.
+  \tag{5-10}\label{eq:5-10}
+\end{equation}
+Nhắc lại rằng \(\hat{\boldsymbol{\mu}}\) và \(\hat{\boldsymbol{\Sigma}}\) là những giá
+trị của \(\boldsymbol{\mu}\) và \(\boldsymbol{\Sigma}\) giải thích tốt nhất các giá trị
+quan sát được của mẫu.
+
+\emph{Nhận xét (nhóm bổ sung).} Có thể kiểm tra lại \eqref{eq:5-10} như sau. Thêm bớt
+\(\bar{\mathbf{x}}\) vào \eqref{eq:53-trace} với \(\mathbf{m}=\boldsymbol{\mu}\); do
+\(\sum_{j}(\mathbf{x}_j-\bar{\mathbf{x}})=\mathbf{0}\) nên các số hạng chéo triệt tiêu,
+và số mũ của \(L\) bằng
+\[
+  -\tfrac12\operatorname{tr}\bigl(\boldsymbol{\Sigma}^{-1}n\hat{\boldsymbol{\Sigma}}\bigr)
+  -\tfrac n2(\bar{\mathbf{x}}-\boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}).
+\]
+Với mọi \(\boldsymbol{\Sigma}\), số hạng thứ hai không dương và bằng \(0\) khi và chỉ khi
+\(\boldsymbol{\mu}=\bar{\mathbf{x}}\), nên cực đại theo \(\boldsymbol{\mu}\) đạt tại
+\(\bar{\mathbf{x}}\). Sau đó áp dụng Bổ đề với \(\mathbf{B}=n\hat{\boldsymbol{\Sigma}}\) và
+\(b=n/2\), ta được \eqref{eq:5-10}. Phép tính giá trị cực đại hoàn toàn tương tự trường
+hợp \(H_0\) được trình bày ngay sau đây.
+
+\paragraph{Trường hợp dưới \texorpdfstring{\(H_0\)}{H0}.}
+Dưới \(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\), hàm hợp lý trở thành
+\[
+  L(\boldsymbol{\mu}_0,\boldsymbol{\Sigma})
+  = \frac{1}{(2\pi)^{np/2}\,|\boldsymbol{\Sigma}|^{n/2}}
+    \exp\!\left(-\frac{1}{2}\sum_{j=1}^{n}
+    (\mathbf{x}_j-\boldsymbol{\mu}_0)'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j-\boldsymbol{\mu}_0)\right).
+\]
+Lúc này vectơ trung bình được cố định tại \(\boldsymbol{\mu}_0\), nhưng
+\(\boldsymbol{\Sigma}\) vẫn được phép thay đổi để tìm giá trị ``hợp lý nhất'', tức giá trị
+có khả năng cao nhất đã sinh ra mẫu quan sát được. Giá trị đó thu được bằng cách cực đại
+hóa \(L(\boldsymbol{\mu}_0,\boldsymbol{\Sigma})\) theo \(\boldsymbol{\Sigma}\). Theo
+\eqref{eq:53-trace} với \(\mathbf{m}=\boldsymbol{\mu}_0\), số mũ được viết lại thành
+\[
+  -\frac{1}{2}\sum_{j=1}^{n}
+  (\mathbf{x}_j-\boldsymbol{\mu}_0)'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j-\boldsymbol{\mu}_0)
+  = -\frac{1}{2}\operatorname{tr}\!\left[\boldsymbol{\Sigma}^{-1}
+    \left(\sum_{j=1}^{n}(\mathbf{x}_j-\boldsymbol{\mu}_0)(\mathbf{x}_j-\boldsymbol{\mu}_0)'\right)\right].
+\]
+Đặt
+\[
+  \hat{\boldsymbol{\Sigma}}_0=\frac{1}{n}\sum_{j=1}^{n}
+  (\mathbf{x}_j-\boldsymbol{\mu}_0)(\mathbf{x}_j-\boldsymbol{\mu}_0)'.
+\]
+Khi đó, với \(\mathbf{B}=n\hat{\boldsymbol{\Sigma}}_0\) và \(b=n/2\),
+\(L(\boldsymbol{\mu}_0,\boldsymbol{\Sigma})\) chính là vế trái của Bổ đề nhân với hằng số
+\((2\pi)^{-np/2}\). Cực đại đạt tại
+\(\boldsymbol{\Sigma}=\mathbf{B}/(2b)=\hat{\boldsymbol{\Sigma}}_0\). Thay \(2b=n\) và
+\(|\mathbf{B}|=n^p|\hat{\boldsymbol{\Sigma}}_0|\) vào vế phải, thừa số \(n^{np/2}\) giản
+ước, ta được
+\begin{equation}
+  \max_{\boldsymbol{\Sigma}} L(\boldsymbol{\mu}_0,\boldsymbol{\Sigma})
+  = \frac{1}{(2\pi)^{np/2}\,|\hat{\boldsymbol{\Sigma}}_0|^{n/2}}\,e^{-np/2}.
+  \tag{5-11}\label{eq:5-11}
+\end{equation}
+
+\emph{Nhận xét (nhóm bổ sung).} Để áp dụng được Bổ đề, các ma trận
+\(n\hat{\boldsymbol{\Sigma}}\) và \(n\hat{\boldsymbol{\Sigma}}_0\) phải xác định dương.
+Với dữ liệu từ phân phối chuẩn nhiều chiều, điều này xảy ra với xác suất \(1\) khi
+\(n>p\). Đây cũng là điều kiện để \(\mathbf{S}\) khả nghịch, do đó \(T^2\) xác định.
+
+\subsection{Thống kê tỷ số hợp lý và Lambda của Wilks}
+
+Để xác định xem \(\boldsymbol{\mu}_0\) có phải là một giá trị chấp nhận được của
+\(\boldsymbol{\mu}\) hay không, ta so sánh giá trị cực đại của
+\(L(\boldsymbol{\mu}_0,\boldsymbol{\Sigma})\) với giá trị cực đại không ràng buộc của
+\(L(\boldsymbol{\mu},\boldsymbol{\Sigma})\). Tỷ số thu được gọi là \emph{thống kê tỷ số
+hợp lý} (likelihood ratio statistic). Chia \eqref{eq:5-11} cho \eqref{eq:5-10} thì các
+thừa số \((2\pi)^{-np/2}\) và \(e^{-np/2}\) giản ước, ta được
+\begin{equation}
+  \text{Tỷ số hợp lý}=\Lambda
+  = \frac{\max\limits_{\boldsymbol{\Sigma}} L(\boldsymbol{\mu}_0,\boldsymbol{\Sigma})}
+         {\max\limits_{\boldsymbol{\mu},\boldsymbol{\Sigma}} L(\boldsymbol{\mu},\boldsymbol{\Sigma})}
+  = \left(\frac{|\hat{\boldsymbol{\Sigma}}|}{|\hat{\boldsymbol{\Sigma}}_0|}\right)^{n/2}.
+  \tag{5-12}\label{eq:5-12}
+\end{equation}
+Tử số là giá trị cực đại trên một tập con của miền lấy cực đại ở mẫu số, nên luôn có
+\(0<\Lambda\le 1\).
+
+Thống kê tương đương
+\(\Lambda^{2/n}=|\hat{\boldsymbol{\Sigma}}|/|\hat{\boldsymbol{\Sigma}}_0|\) được gọi là
+\emph{tiêu chuẩn Lambda của Wilks} (Wilks' lambda), gọi tắt là Lambda của Wilks. Nếu giá
+trị quan sát được của tỷ số hợp lý quá nhỏ thì giả thuyết
+\(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\) khó có khả năng đúng và bị bác bỏ. Cụ thể,
+kiểm định tỷ số hợp lý của \(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\) so với
+\(H_1:\boldsymbol{\mu}\neq\boldsymbol{\mu}_0\) bác bỏ \(H_0\) nếu
+\begin{equation}
+  \Lambda
+  = \left(\frac{|\hat{\boldsymbol{\Sigma}}|}{|\hat{\boldsymbol{\Sigma}}_0|}\right)^{n/2}
+  = \left(
+    \frac{\left|\sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'\right|}
+         {\left|\sum_{j=1}^{n}(\mathbf{x}_j-\boldsymbol{\mu}_0)(\mathbf{x}_j-\boldsymbol{\mu}_0)'\right|}
+    \right)^{n/2}
+  < c_\alpha,
+  \tag{5-13}\label{eq:5-13}
+\end{equation}
+trong đó \(c_\alpha\) là phân vị dưới mức \(100\alpha\%\) của phân phối của \(\Lambda\).
+Như vậy, thống kê kiểm định tỷ số hợp lý là một lũy thừa của tỷ số hai phương sai tổng
+quát. May mắn là, nhờ quan hệ giữa \(T^2\) và \(\Lambda\) trình bày dưới đây, ta không
+cần biết phân phối của \(\Lambda\) để thực hiện kiểm định.
+
+\subsection{Quan hệ giữa \texorpdfstring{\(T^2\)}{T²} và tỷ số hợp lý}
+
+Nhắc lại từ Mục~2 rằng
+\[
+  T^2=n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0),
+  \qquad
+  \mathbf{S}=\frac{1}{n-1}\sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})',
+\]
+và kiểm định \(T^2\) ở mức ý nghĩa \(\alpha\) bác bỏ \(H_0\) khi
+\[
+  T^2>\frac{(n-1)p}{n-p}\,F_{p,n-p}(\alpha),
+\]
+với \(F_{p,n-p}(\alpha)\) là phân vị trên mức \(100\alpha\%\) của phân phối \(F_{p,n-p}\)
+(các công thức (5-6) và (5-7) trong giáo trình).
+
+\par\medskip\noindent\textbf{Kết quả 5.1.}\ \itshape
+Cho \(\mathbf{X}_1,\mathbf{X}_2,\dots,\mathbf{X}_n\) là mẫu ngẫu nhiên từ tổng thể
+\(N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})\). Khi đó kiểm định dựa trên \(T^2\) tương
+đương với kiểm định tỷ số hợp lý của \(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\) so với
+\(H_1:\boldsymbol{\mu}\neq\boldsymbol{\mu}_0\), vì
+\[
+  \Lambda^{2/n}=\left(1+\frac{T^2}{n-1}\right)^{-1}.
+\]
+\upshape\par\medskip
+
+\par\noindent\textit{Chứng minh.}\
+Ta dùng công thức định thức của ma trận khối (Bài tập 4.11 trong giáo trình): với ma trận
+vuông
+\(\mathbf{A}=\begin{bmatrix}\mathbf{A}_{11}&\mathbf{A}_{12}\\ \mathbf{A}_{21}&\mathbf{A}_{22}\end{bmatrix}\),
+\[
+  |\mathbf{A}|
+  = |\mathbf{A}_{22}|\,|\mathbf{A}_{11}-\mathbf{A}_{12}\mathbf{A}_{22}^{-1}\mathbf{A}_{21}|
+  = |\mathbf{A}_{11}|\,|\mathbf{A}_{22}-\mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}|,
+\]
+trong đó đẳng thức thứ nhất cần \(\mathbf{A}_{22}\) khả nghịch, đẳng thức thứ hai cần
+\(\mathbf{A}_{11}\) khả nghịch. Xét ma trận cỡ \((p+1)\times(p+1)\)
+\[
+  \mathbf{A}=
+  \begin{bmatrix}
+    \sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'
+      & \sqrt{n}\,(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\\[4pt]
+    \sqrt{n}\,(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)' & -1
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    \mathbf{A}_{11}&\mathbf{A}_{12}\\
+    \mathbf{A}_{21}&\mathbf{A}_{22}
+  \end{bmatrix}.
+\]
+Ở đây \(\mathbf{A}_{11}=(n-1)\mathbf{S}\) khả nghịch, còn \(\mathbf{A}_{22}=-1\) là một
+số vô hướng nên \(|\mathbf{A}_{22}|=-1\) và \(\mathbf{A}_{22}^{-1}=-1\). Do đó
+\(\mathbf{A}_{11}-\mathbf{A}_{12}\mathbf{A}_{22}^{-1}\mathbf{A}_{21}
+=\mathbf{A}_{11}+n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\).
+Đồng nhất hai biểu thức của \(|\mathbf{A}|\), ta được
+\begin{multline*}
+  (-1)\left|\sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'
+    +n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\right|
+  = \left|\sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'\right| \\
+  \times\left|-1-n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'
+    \left[\sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'\right]^{-1}
+    (\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\right|.
+\end{multline*}
+Ta biến đổi từng vế.
+
+Ở vế trái, theo (4-14) trong giáo trình, thêm bớt \(\bar{\mathbf{x}}\) và dùng
+\(\sum_{j}(\mathbf{x}_j-\bar{\mathbf{x}})=\mathbf{0}\) để triệt tiêu các số hạng chéo:
+\begin{align*}
+  \sum_{j=1}^{n}(\mathbf{x}_j-\boldsymbol{\mu}_0)(\mathbf{x}_j-\boldsymbol{\mu}_0)'
+  &= \sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}}+\bar{\mathbf{x}}-\boldsymbol{\mu}_0)
+     (\mathbf{x}_j-\bar{\mathbf{x}}+\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\\
+  &= \sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'
+     + n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'.
+\end{align*}
+Vậy ma trận trong định thức ở vế trái chính là \(n\hat{\boldsymbol{\Sigma}}_0\).
+
+Ở vế phải, ma trận trong ngoặc vuông bằng \((n-1)\mathbf{S}\), nên
+\[
+  n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\bigl[(n-1)\mathbf{S}\bigr]^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)
+  = \frac{1}{n-1}\,n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)
+  = \frac{T^2}{n-1}.
+\]
+Thừa số thứ hai ở vế phải là định thức của một ma trận cỡ \(1\times1\), nên bằng chính
+phần tử đó: \(-1-T^2/(n-1)=(-1)\bigl(1+T^2/(n-1)\bigr)\). Đẳng thức định thức ở trên trở
+thành
+\[
+  (-1)\left|\sum_{j=1}^{n}(\mathbf{x}_j-\boldsymbol{\mu}_0)(\mathbf{x}_j-\boldsymbol{\mu}_0)'\right|
+  = \left|\sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'\right|
+    (-1)\left(1+\frac{T^2}{n-1}\right),
+\]
+hay
+\(|n\hat{\boldsymbol{\Sigma}}_0|=|n\hat{\boldsymbol{\Sigma}}|\bigl(1+T^2/(n-1)\bigr)\).
+Chia hai vế cho \(n^p\) rồi lấy nghịch đảo, ta được
+\begin{equation}
+  \Lambda^{2/n}
+  = \frac{|\hat{\boldsymbol{\Sigma}}|}{|\hat{\boldsymbol{\Sigma}}_0|}
+  = \left(1+\frac{T^2}{n-1}\right)^{-1}.
+  \tag{5-14}\label{eq:5-14}
+\end{equation}
+Hàm \(t\mapsto(1+t/(n-1))^{-1}\) giảm ngặt trên \([0,\infty)\), nên bác bỏ \(H_0\) khi
+\(\Lambda^{2/n}\) nhỏ tương đương với bác bỏ \(H_0\) khi \(T^2\) lớn. Giá trị tới hạn của
+\(T^2\) là \(\frac{(n-1)p}{n-p}F_{p,n-p}(\alpha)\) như đã nhắc ở trên.
+\hfill\(\blacksquare\)\par\medskip
+
+\emph{Nhận xét (nhóm bổ sung): giá trị tới hạn của kiểm định tỷ số hợp lý.}
+Kết quả 5.1 cho phép viết tường minh giá trị tới hạn \(c_\alpha\) trong \eqref{eq:5-13}.
+Đặt \(c_T=\frac{(n-1)p}{n-p}F_{p,n-p}(\alpha)\). Vì \(\Lambda\) là hàm giảm ngặt của
+\(T^2\),
+\[
+  T^2>c_T
+  \iff
+  \Lambda^{2/n}<\left(1+\frac{c_T}{n-1}\right)^{-1}
+  \iff
+  \Lambda<\left(1+\frac{c_T}{n-1}\right)^{-n/2}.
+\]
+Do \(\mathrm{P}[T^2>c_T]=\alpha\) dưới \(H_0\), vế phải của bất đẳng thức cuối chính là
+phân vị dưới mức \(100\alpha\%\) của \(\Lambda\), tức
+\(c_\alpha=\bigl(1+c_T/(n-1)\bigr)^{-n/2}\). Kiểm định tỷ số hợp lý với giá trị tới hạn
+này có mức ý nghĩa đúng bằng \(\alpha\) với mọi cỡ mẫu \(n>p\), không cần đến xấp xỉ.
+
+\paragraph{Tính \texorpdfstring{\(T^2\)}{T²} từ hai định thức.}
+Quan hệ \eqref{eq:5-14} cho phép tính \(T^2\) từ hai định thức mà không cần tính
+\(\mathbf{S}^{-1}\). Giải \eqref{eq:5-14} theo \(T^2\), ta có
+\begin{equation}
+  T^2
+  = \frac{(n-1)\,|\hat{\boldsymbol{\Sigma}}_0|}{|\hat{\boldsymbol{\Sigma}}|}-(n-1)
+  = \frac{(n-1)\left|\sum_{j=1}^{n}(\mathbf{x}_j-\boldsymbol{\mu}_0)(\mathbf{x}_j-\boldsymbol{\mu}_0)'\right|}
+         {\left|\sum_{j=1}^{n}(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'\right|}
+    -(n-1).
+  \tag{5-15}\label{eq:5-15}
+\end{equation}
+
+\emph{Nhận xét (nhóm bổ sung): ví dụ minh họa.} Giáo trình không có ví dụ riêng cho mục
+5.3, nên nhóm kiểm tra các công thức trên bằng số. Dùng lại dữ liệu của Ví dụ 5.1 trong
+giáo trình: \(n=3\), \(p=2\),
+\[
+  \mathbf{x}_1=\begin{bmatrix}6\\9\end{bmatrix},\quad
+  \mathbf{x}_2=\begin{bmatrix}10\\6\end{bmatrix},\quad
+  \mathbf{x}_3=\begin{bmatrix}8\\3\end{bmatrix},\qquad
+  \boldsymbol{\mu}_0=\begin{bmatrix}9\\5\end{bmatrix}.
+\]
+Trong ví dụ đó, giáo trình đã tính được \(\bar{\mathbf{x}}=[8,\,6]'\),
+\(\mathbf{S}=\begin{bmatrix}4&-3\\-3&9\end{bmatrix}\) và \(T^2=7/9\). Ta có
+\(\bar{\mathbf{x}}-\boldsymbol{\mu}_0=[-1,\,1]'\) và
+\[
+  n\hat{\boldsymbol{\Sigma}}=2\mathbf{S}=\begin{bmatrix}8&-6\\-6&18\end{bmatrix},
+  \qquad
+  n\hat{\boldsymbol{\Sigma}}_0
+  =n\hat{\boldsymbol{\Sigma}}+3\begin{bmatrix}-1\\1\end{bmatrix}\begin{bmatrix}-1&1\end{bmatrix}
+  =\begin{bmatrix}11&-9\\-9&21\end{bmatrix}.
+\]
+Suy ra \(|n\hat{\boldsymbol{\Sigma}}|=144-36=108\) và
+\(|n\hat{\boldsymbol{\Sigma}}_0|=231-81=150\). Theo \eqref{eq:5-15},
+\[
+  T^2=\frac{2\cdot150}{108}-2=\frac{7}{9},
+\]
+trùng với kết quả tính trực tiếp qua \(\mathbf{S}^{-1}\). Lambda của Wilks bằng
+\(\Lambda^{2/n}=108/150=0.72\), và đúng như \eqref{eq:5-14},
+\(\bigl(1+\tfrac{7/9}{2}\bigr)^{-1}=\tfrac{18}{25}=0.72\).
+
+Với dữ liệu mồ hôi của Ví dụ 5.2 trong giáo trình (\(n=20\), \(p=3\),
+\(\boldsymbol{\mu}_0'=[4,\,50,\,10]\)), tính toán bằng số cho
+\(|n\hat{\boldsymbol{\Sigma}}|\approx 8.109\times10^{6}\) và
+\(|n\hat{\boldsymbol{\Sigma}}_0|\approx 1.226\times10^{7}\). Khi đó
+\(\Lambda^{2/n}\approx0.661\) và theo \eqref{eq:5-15},
+\(T^2=19\,(1/0.661-1)\approx9.74\), trùng với giá trị trong giáo trình. Ở mức ý nghĩa
+\(\alpha=.10\), giá trị tới hạn của \(T^2\) là
+\(\frac{19\cdot3}{17}F_{3,17}(.10)=3.353\times2.44=8.18\), tương ứng với giá trị tới hạn
+của \(\Lambda^{2/n}\) là \((1+8.18/19)^{-1}\approx0.699\). Vì \(T^2=9.74>8.18\), hay
+tương đương \(\Lambda^{2/n}=0.661<0.699\), cả hai cách đều dẫn đến bác bỏ \(H_0\) ở mức
+ý nghĩa \(\alpha=.10\).
+
+\subsection{Phương pháp tỷ số hợp lý tổng quát}
+
+Các kiểm định tỷ số hợp lý phổ biến trong phân tích đa biến. Các tính chất tối ưu khi cỡ
+mẫu lớn của chúng đúng trong những bối cảnh rất tổng quát, như sẽ nêu ngay sau đây, và
+chúng phù hợp với các bài toán kiểm định được xét trong giáo trình. Trong trường hợp một
+biến, phương pháp tỷ số hợp lý dẫn đến các thống kê kiểm định quy về các thống kê \(F\)
+và \(t\) quen thuộc.
+
+\paragraph{Tham số và không gian tham số.}
+Gọi \(\boldsymbol{\theta}\) là vectơ gồm tất cả các tham số chưa biết của tổng thể, và
+\(L(\boldsymbol{\theta})\) là hàm hợp lý, thu được bằng cách tính hàm mật độ đồng thời
+của \(\mathbf{X}_1,\mathbf{X}_2,\dots,\mathbf{X}_n\) tại các giá trị quan sát
+\(\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_n\). Vectơ \(\boldsymbol{\theta}\) nhận giá
+trị trong không gian tham số \(\boldsymbol{\Theta}\). Chẳng hạn, với phân phối chuẩn
+\(p\) chiều,
+\[
+  \boldsymbol{\theta}'=[\mu_1,\dots,\mu_p,\ \sigma_{11},\dots,\sigma_{1p},\
+  \sigma_{22},\dots,\sigma_{2p},\ \dots,\ \sigma_{p-1,p},\ \sigma_{pp}],
+\]
+và \(\boldsymbol{\Theta}\) gồm không gian \(p\) chiều của các trung bình, với
+\(-\infty<\mu_1<\infty,\dots,-\infty<\mu_p<\infty\), kết hợp với không gian
+\(p(p+1)/2\) chiều của các phương sai và hiệp phương sai sao cho
+\(\boldsymbol{\Sigma}\) xác định dương. Do đó \(\boldsymbol{\Theta}\) có số chiều
+\(\nu=p+p(p+1)/2\).
+
+Dưới giả thuyết \(H_0:\boldsymbol{\theta}\in\boldsymbol{\Theta}_0\), vectơ
+\(\boldsymbol{\theta}\) bị giới hạn trong một tập con \(\boldsymbol{\Theta}_0\) của
+\(\boldsymbol{\Theta}\). Với trường hợp chuẩn nhiều chiều, khi
+\(\boldsymbol{\mu}=\boldsymbol{\mu}_0\) còn \(\boldsymbol{\Sigma}\) chưa biết (chỉ cần
+xác định dương), ta có
+\[
+  \begin{aligned}
+    \boldsymbol{\Theta}_0=\bigl\{&\mu_1=\mu_{10},\,\mu_2=\mu_{20},\,\dots,\,\mu_p=\mu_{p0};\\
+    &\sigma_{11},\dots,\sigma_{1p},\,\sigma_{22},\dots,\sigma_{2p},\,\dots,\,
+    \sigma_{p-1,p},\,\sigma_{pp}\ \text{với } \boldsymbol{\Sigma}\text{ xác định dương}\bigr\},
+  \end{aligned}
+\]
+nên \(\boldsymbol{\Theta}_0\) có số chiều \(\nu_0=0+p(p+1)/2=p(p+1)/2\).
+
+\paragraph{Kiểm định tỷ số hợp lý tổng quát.}
+Kiểm định tỷ số hợp lý của \(H_0:\boldsymbol{\theta}\in\boldsymbol{\Theta}_0\) so với
+\(H_1:\boldsymbol{\theta}\notin\boldsymbol{\Theta}_0\) bác bỏ \(H_0\) nếu
+\begin{equation}
+  \Lambda
+  = \frac{\max\limits_{\boldsymbol{\theta}\in\boldsymbol{\Theta}_0} L(\boldsymbol{\theta})}
+         {\max\limits_{\boldsymbol{\theta}\in\boldsymbol{\Theta}} L(\boldsymbol{\theta})}
+  < c,
+  \tag{5-16}\label{eq:5-16}
+\end{equation}
+trong đó \(c\) là một hằng số được chọn thích hợp. Một cách trực giác, ta bác bỏ \(H_0\)
+nếu giá trị lớn nhất của hàm hợp lý khi cho \(\boldsymbol{\theta}\) biến thiên trong
+\(\boldsymbol{\Theta}_0\) nhỏ hơn nhiều so với giá trị lớn nhất khi cho
+\(\boldsymbol{\theta}\) biến thiên trên toàn bộ \(\boldsymbol{\Theta}\). Khi đó
+\(\boldsymbol{\Theta}_0\) không chứa các giá trị chấp nhận được của
+\(\boldsymbol{\theta}\). Thống kê \eqref{eq:5-12} chính là trường hợp riêng của
+\eqref{eq:5-16} với \(\boldsymbol{\Theta}_0\) nêu trên.
+
+Trong mỗi ứng dụng của phương pháp tỷ số hợp lý, ta phải tìm phân phối mẫu của thống kê
+\(\Lambda\); khi đó có thể chọn \(c\) để kiểm định có mức ý nghĩa \(\alpha\) cho trước.
+Tuy nhiên, khi cỡ mẫu lớn và một số điều kiện chính quy được thỏa mãn, phân phối mẫu của
+\(-2\ln\Lambda\) được xấp xỉ tốt bởi phân phối khi bình phương. Đặc điểm hấp dẫn này phần
+nào giải thích sự phổ biến của các thủ tục tỷ số hợp lý.
+
+\par\medskip\noindent\textbf{Kết quả 5.2.}\ \itshape
+Khi cỡ mẫu \(n\) lớn, dưới giả thuyết không \(H_0\), đại lượng
+\[
+  -2\ln\Lambda
+  = -2\ln\left(
+    \frac{\max\limits_{\boldsymbol{\theta}\in\boldsymbol{\Theta}_0} L(\boldsymbol{\theta})}
+         {\max\limits_{\boldsymbol{\theta}\in\boldsymbol{\Theta}} L(\boldsymbol{\theta})}
+  \right)
+\]
+có phân phối xấp xỉ \(\chi^2_{\nu-\nu_0}\). Ở đây số bậc tự do là
+\[
+  \nu-\nu_0=(\text{số chiều của }\boldsymbol{\Theta})-(\text{số chiều của }\boldsymbol{\Theta}_0).
+\]
+\upshape\par\medskip
+
+\emph{Nhận xét (nhóm bổ sung).} Bài toán vectơ trung bình là một trường hợp thuận lợi:
+phân phối chính xác của \(\Lambda\) suy ra được từ phân phối của \(T^2\), nên không cần
+đến Kết quả 5.2. Dù vậy, có thể so sánh hai cách. Với
+\(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\), số bậc tự do là \(\nu-\nu_0=p\), vì mỗi
+thành phần của \(\boldsymbol{\mu}\) được cố định làm số chiều giảm đúng một. Từ
+\eqref{eq:5-14},
+\[
+  -2\ln\Lambda=n\ln\left(1+\frac{T^2}{n-1}\right).
+\]
+Khi \(n\) lớn, dưới \(H_0\) thì \(x=T^2/(n-1)\) nhỏ nên \(\ln(1+x)\approx x\), do đó
+\(-2\ln\Lambda\approx\frac{n}{n-1}T^2\approx T^2\). Điều này phù hợp với kết quả ở Mục~5
+(suy luận khi cỡ mẫu lớn): \(T^2\) có phân phối xấp xỉ \(\chi^2_p\).
+
+Với cỡ mẫu vừa phải, xấp xỉ khi bình phương có thể khá thô. Với dữ liệu mồ hôi nêu trên
+(\(n=20\)), \(-2\ln\Lambda=-20\ln(0.661)\approx8.28\), lớn hơn
+\(\chi^2_3(.10)=6.25\), nên kết luận vẫn là bác bỏ \(H_0\). Tuy vậy, giá trị \(p\) theo
+xấp xỉ \(\chi^2_3\) là khoảng \(0.041\), nhỏ hơn đáng kể so với giá trị \(p\) chính xác
+khoảng \(0.065\) theo phân phối \(F_{3,17}\). Điều này là do giá trị tới hạn
+\(\chi^2_3(.10)=6.25\) nhỏ hơn giá trị tới hạn chính xác của \(-2\ln\Lambda\) là
+\(20\ln(1+8.18/19)\approx7.16\). Do đó, với \(n=20\), kiểm định dùng xấp xỉ \(\chi^2\) ở
+mức danh nghĩa \(\alpha=.10\) trên thực tế có mức ý nghĩa khoảng \(.14\). Như vậy, với bài
+toán vectơ trung bình của tổng thể chuẩn, nên dùng phân phối chính xác của \(T^2\).
+
+\paragraph{Lực kiểm định và tính tối ưu.}
+Các kiểm định thống kê được so sánh dựa trên \emph{lực kiểm định} (power), là đường cong
+hoặc mặt cong có độ cao
+\(\mathrm{P}[\text{kiểm định bác bỏ }H_0\mid\boldsymbol{\theta}]\), tính tại mỗi vectơ
+tham số \(\boldsymbol{\theta}\). Lực kiểm định đo khả năng bác bỏ \(H_0\) khi \(H_0\)
+không đúng.
+\begin{itemize}
+  \item Trong trường hợp hiếm gặp mà \(H_0\) xác định hoàn toàn
+  \(\boldsymbol{\theta}=\boldsymbol{\theta}_0\) và đối thuyết \(H_1\) chỉ gồm một giá trị
+  xác định \(\boldsymbol{\theta}=\boldsymbol{\theta}_1\), kiểm định tỷ số hợp lý có lực
+  kiểm định cao nhất trong mọi kiểm định có cùng mức ý nghĩa
+  \(\alpha=\mathrm{P}[\text{kiểm định bác bỏ }H_0\mid\boldsymbol{\theta}=\boldsymbol{\theta}_0]\).
+  \item Trong nhiều trường hợp một tham số (\(\boldsymbol{\theta}\) chỉ có một thành phần),
+  kiểm định tỷ số hợp lý là kiểm định mạnh nhất đồng đều (uniformly most powerful) đối với
+  mọi đối thuyết nằm về một phía của \(H_0:\theta=\theta_0\).
+  \item Trong các trường hợp khác, tính chất này đúng xấp xỉ khi cỡ mẫu lớn.
+\end{itemize}
+Giáo trình không trình bày chi tiết kỹ thuật về tính tối ưu của kiểm định tỷ số hợp lý
+trong trường hợp nhiều chiều. Về mặt ứng dụng, các tính chất này có nghĩa là: khi cỡ mẫu
+lớn, kiểm định tỷ số hợp lý có lực kiểm định (trung bình) cao nhất có thể.
+
+\subsection{Tóm tắt}
+
+Bảng~\ref{tab:53-tom-tat} đối chiếu hai cách nhìn về cùng một kiểm định. Với mẫu chuẩn
+nhiều chiều và \(\boldsymbol{\Sigma}\) chưa biết, kiểm định Hotelling \(T^2\) và kiểm
+định tỷ số hợp lý của \(H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0\) so với
+\(H_1:\boldsymbol{\mu}\neq\boldsymbol{\mu}_0\) cho cùng một quyết định.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đối chiếu kiểm định Hotelling \(T^2\) và kiểm định tỷ số hợp lý}
+  \label{tab:53-tom-tat}
+  \small
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}
+      >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    & \textbf{Hotelling \(T^2\)} & \textbf{Tỷ số hợp lý} \\
+    \midrule
+    Thống kê
+      & \(T^2=n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\)
+      & \(\Lambda=\bigl(|\hat{\boldsymbol{\Sigma}}|/|\hat{\boldsymbol{\Sigma}}_0|\bigr)^{n/2}\) \\
+    Liên hệ
+      & \(T^2=(n-1)\bigl(\Lambda^{-2/n}-1\bigr)\)
+      & \(\Lambda^{2/n}=\bigl(1+T^2/(n-1)\bigr)^{-1}\) \\
+    Bác bỏ \(H_0\) khi
+      & \(T^2\) lớn
+      & \(\Lambda\) (hay \(\Lambda^{2/n}\)) nhỏ \\
+    Phân phối dưới \(H_0\)
+      & Chính xác: \(\frac{n-p}{(n-1)p}T^2\sim F_{p,n-p}\)
+      & Chính xác qua \(T^2\); khi cỡ mẫu lớn, \(-2\ln\Lambda\) có phân phối xấp xỉ
+        \(\chi^2_p\) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
